@@ -157,7 +157,7 @@ async function detail(id) {
             vod_id: id,
             vod_name: data.Name,
             vod_pic: decodeData(data.TnId),
-            vod_remarks: `评分：${data.Rating}`,
+            vod_remarks: `▶️ +${data.Rating}`,
             vod_year: data.ReleaseYear,
             vod_area: data.Region,
             vod_actor: Array.isArray(data.Actor) ? data.Actor.join(',') : data.Actor,

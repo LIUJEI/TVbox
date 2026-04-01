@@ -114,7 +114,7 @@ class Spider(Spider):
                                 "vod_id": f"/drama/{book_id}",
                                 "vod_name": book_name,
                                 "vod_pic": cover_url,
-                                "vod_remarks": f▶️"{status} {total_chapters}集" if total_chapters else status
+                                "vod_remarks": f"{status} {total_chapters}集" if total_chapters else status
                             })
                 
                 # SEO分类下的推荐
@@ -133,7 +133,7 @@ class Spider(Spider):
                                     "vod_id": f"/drama/{book_id}",
                                     "vod_name": book_name,
                                     "vod_pic": cover_url,
-                                    "vod_remarks": f▶️"{status} {total_chapters}集" if total_chapters else status
+                                    "vod_remarks": f"{status} {total_chapters}集" if total_chapters else status
                                 })
                  
             # # 去重
@@ -183,7 +183,7 @@ class Spider(Spider):
                         "vod_id": f"/drama/{book_id}",
                         "vod_name": book_name,
                         "vod_pic": cover_url,
-                        "vod_remarks": f▶️"{status_desc} {total_chapters}集" if total_chapters else status_desc
+                        "vod_remarks": f"{status_desc} {total_chapters}集" if total_chapters else status_desc
                     })
             # 构建返回结果
             result = {
@@ -239,7 +239,7 @@ class Spider(Spider):
                     "vod_id": f"/drama/{book_id}",
                     "vod_name": book_name,
                     "vod_pic": cover_url,
-                    "vod_remarks": f▶️"{status_desc} {total_chapters}集"
+                    "vod_remarks": f"{status_desc} {total_chapters}集"
                 }
                 search_results.append(vod)
         result = {

@@ -351,8 +351,7 @@ async function detail(id) {
         const aShow = a.show.toLowerCase();
         const bShow = b.show.toLowerCase();
         const getPriority = (show) => {
-            if (show.includes('4k')) return 1;
-            if (show.includes('K')) return 2;
+        
             if (show.includes('独家')) return 3;
             if (show.includes('秒播')) return 4;
             if (show.includes('自建')) return 5;

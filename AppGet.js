@@ -314,7 +314,7 @@ async function detail(id) {
         vod_director: info.vod.vod_director,
         vod_actor: info.vod.vod_actor,
         vod_pic: info.vod.vod_pic,
-        vod_content: info.vod.vod_content,
+        vod_content: '【琉🔹芸❤广告勿信👉剧情】📢' +info.vod.vod_content,
         type_name: info.vod.vod_class,
         vod_year: info.vod.vod_year 
     };

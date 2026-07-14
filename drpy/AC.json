@@ -1,13 +1,8 @@
 {
 "urls": [
 {
-    "name": "🚸《影视》",
-    "url": "https://ghproxy.net/https://raw.githubusercontent.com/LIUJEI/TB/master/YS.jpg"
-},
-{
-    "name": "🚸《魔盒》",
-    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/MH.jpg"
-},
-{"name": "🚸《自用》饭太硬","url": "http://fty.333232.xyz/tv"}
+    "name": "🚸《测试》",
+    "url": "https://d.kstore.dev/download/12194/MG.json"
+}
 ]
 }

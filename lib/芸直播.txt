@@ -268,9 +268,5 @@ CH8综合Pdtv,http://rihou.cc:555/tv/[Pd]CH8综合
 江苏卫视4K,https://gitee.com/suxuang/logo/raw/master/mylogo/江苏卫视4K.png
 江苏卫视4K,http://8.138.7.223/tv/jsws4k.php #http://101.35.240.114:88/live.php?id=
 南国都市4K,https://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=550af55c0ea34ce492748481415b6dfa&txTime=1903e7b17de
-♥私密頻道♥_0001,#genre#
-🥩高清无码,https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/高清.txt
-🌀天美传媒,https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/天美传媒.txt
-🌃果冻传媒,https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/果冻传媒.txt
-🌃麻豆传媒,https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/麻豆传媒.txt
+
 

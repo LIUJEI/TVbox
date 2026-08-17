@@ -28,19 +28,19 @@
 },
 {
     "name": "小草助手",
-    "url": "https://v6.gh-proxy.org/https://github.com/redscarful/xpg/download/123/xiaocao_8.6.apk",
+    "url": "https://gcore.jsdelivr.net/gh/LIUJEI/TS@main/lib/xiaocao.apk",
     "icon": "https://gitee.com/lyun_1_0/TS/raw/main/lib/小草.png",
     "version": "8.6.3"
 },
 {
     "name": "二狗助手",
-    "url": "https://v6.gh-proxy.org/https://github.com/redscarful/xpg/releases/download/123/ergou.apk",
+    "url": "https://gcore.jsdelivr.net/gh/LIUJEI/TS@main/lib/ergou.apk",
     "icon": "https://gitee.com/lyun_1_0/TS/raw/main/lib/ig.png",
     "version": "应用大全"
 },
 {
     "name": "欢视助手",
-    "url": "https://v6.gh-proxy.org/https://github.com/redscarful/xpg/releases/download/123/huanshi.apk",
+    "url": "https://gcore.jsdelivr.net/gh/LIUJEI/TS@main/lib/huanshi.apk",
     "icon": "https://gitee.com/lyun_1_0/TS/raw/main/lib/vw.jpg",
     "version": "应用投送"
 },

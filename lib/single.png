@@ -58,13 +58,13 @@
 },
 {
     "name": "千寻直播",
-    "url": "https://v6.gh-proxy.org/https://github.com/redscarful/xpg/releases/download/123/qianxun.apk",
+    "url": "https://gitee.com/lyun_1_0/TS/raw/main/lib/qianxun.apk",
     "icon": "https://gitee.com/lyun_1_0/TS/raw/main/lib/千寻.jpg",
     "version": "支持语音换台"
 },
 {
     "name": "小苹果音乐TV版",
-    "url": "https://v6.gh-proxy.org/https://github.com/redscarful/xpg/releases/download/123/music.apk",
+    "url": "https://gitee.com/lyun_1_0/TS/raw/main/lib/music.apk",
     "icon": "https://gitee.com/lyun_1_0/TS/raw/main/lib/音乐.jpg",
     "version": "TV听歌"
 },
@@ -100,7 +100,7 @@
 },
 {
     "name": "当贝市场",
-    "url": "https://v6.gh-proxy.org/https://github.com/redscarful/xpg/releases/download/123/dangbei.apk",
+    "url": "https://gitee.com/lyun_1_0/TS/raw/main/lib/dangbei.apk",
     "icon": "https://gitee.com/lyun_1_0/TS/raw/main/lib/当贝.jpg",
     "version": "软件管家"
 }

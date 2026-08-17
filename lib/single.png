@@ -35,7 +35,7 @@
 {
     "name": "二狗助手",
     "url": "https://gcore.jsdelivr.net/gh/LIUJEI/TS@main/lib/ergou.apk",
-    "icon": "https://gitee.com/lyun_1_0/TS/raw/main/lib/ig.png",
+    "icon": "https://gitee.com/lyun_1_0/TS/raw/main/lib/星海.png",
     "version": "应用大全"
 },
 {
@@ -79,18 +79,6 @@
     "url": "https://v6.gh-proxy.org/https://github.com/redscarful/xpg/releases/download/123/kanke.apk",
     "icon": "https://gitee.com/lyun_1_0/TS/raw/main/lib/看客.jpg",
     "version": "影视点播"
-},
-{
-    "name": "星海体育",
-    "url": "https://v6.gh-proxy.org/https://github.com/redscarful/xpg/releases/download/123/xinghai.apk",
-    "icon": "https://gitee.com/lyun_1_0/TS/raw/main/lib/星海.jpg",
-    "version": "足球篮球"
-},
-{
-    "name": "大强影视",
-    "url": "https://v6.gh-proxy.org/https://github.com/redscarful/xpg/releases/download/123/daqiang.apk",
-    "icon": "https://gitee.com/lyun_1_0/TS/raw/main/lib/大强.jpg",
-    "version": "软件管家"
 },
 {
     "name": "艺华直播",

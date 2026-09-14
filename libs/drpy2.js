@@ -2,7 +2,13 @@ import {
     cheerio,
     模板
 } from "./drpy-core-lite.min.js";
-
+const DESC_PREFIX = "【琉🔹璃❤广告勿信👉剧情】📢";
+function withPrefix(s) {
+    if (s === null || s === undefined) s = "";
+    s = "" + s;
+    if (!s || s.startsWith(DESC_PREFIX)) return s;
+    return DESC_PREFIX + s;
+}
 let vercode = typeof pdfl === "function" ? "drpy2.1" : "drpy2";
 const VERSION = vercode + " 3.9.52beta3 20260915";
 const UpdateInfo = [{
@@ -2122,13 +2128,6 @@ function searchParse(searchObj) {
                     if (rule.二级 === "*") {
                         vod_id = vod_id + "@@" + vod_name + "@@" + vod_pic
                     }
-    const DESC_PREFIX = "【琉🔹璃❤广告勿信👉剧情】📢";
-    function withPrefix(s) {
-    if (s === null || s === undefined) s = "";
-    s = "" + s;
-    if (!s || s.startsWith(DESC_PREFIX)) return s;
-    return DESC_PREFIX + s;
-}
                     let ob = {
                         vod_id: vod_id,
                         vod_name: vod_name,

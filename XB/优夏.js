@@ -1,7 +1,7 @@
 import cheerio from 'assets://js/lib/cheerio.min.js';
 
 const appConfig = {
-    siteName: "伦理专题影片",
+    siteName: "影视专题影片",
     siteUrl: "http://yoxayg.com"
 };
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";

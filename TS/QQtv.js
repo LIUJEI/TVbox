@@ -959,7 +959,7 @@ var rule = {
     },
     timeout: 5000,
     cate_exclude: '会员|游戏|全部',
-  	class_name: '🐧电影&🐧电视剧&🐧短剧&🐧综艺&🐧动漫&🐧少儿&🐧纪录片',
+  	class_name: '电影&电视剧&短剧&综艺&动漫&少儿&纪录片',
     class_url: 'movie&tv&mini_series&variety&cartoon&child&doco',
     limit: 20,
     play_parse: true,

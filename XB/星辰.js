@@ -5,7 +5,12 @@ const appConfig = {
     siteUrl: "https://www.xyys798.com"
 };
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
-
+const DESC_PREFIX = "【琉🔹芸❤广告勿信👉剧情】📢";
+function withPrefix(s) {
+    s = s || "";
+    if (!s || s.startsWith(DESC_PREFIX)) return s;
+    return DESC_PREFIX + s;
+}
 async function init(ext) {
     console.log("初始化爬虫:", appConfig.siteName);
 }

@@ -2122,12 +2122,19 @@ function searchParse(searchObj) {
                     if (rule.二级 === "*") {
                         vod_id = vod_id + "@@" + vod_name + "@@" + vod_pic
                     }
+    const DESC_PREFIX = "【琉🔹璃❤广告勿信👉剧情】📢";
+    function withPrefix(s) {
+    if (s === null || s === undefined) s = "";
+    s = "" + s;
+    if (!s || s.startsWith(DESC_PREFIX)) return s;
+    return DESC_PREFIX + s;
+}
                     let ob = {
                         vod_id: vod_id,
                         vod_name: vod_name,
                         vod_pic: vod_pic,
                         vod_remarks: _pdfh(it, p3).replace(/\n|\t/g, "").trim(),
-                        vod_content:'【琉🔹璃❤广告勿信👉剧情】📢'+ content.replace(/\n|\t/g, "").trim()
+                        vod_content: content.replace(/\n|\t/g, "").trim()
                     };
                     d.push(ob)
                 })

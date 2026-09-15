@@ -1411,7 +1411,7 @@ var rule = {
         });
 
         if (zp.length > 0) {
-            playFrom.push("腾讯");
+            playFrom.push("腾讯原画");
             playUrl.push(zp.map(it => it.title + "$" + it.url).join("#"));
         }
 

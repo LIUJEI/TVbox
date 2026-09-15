@@ -816,7 +816,7 @@ var rule = {
         } else {
             print(input + "暂无片源")
         }
-        VOD.vod_play_from = "蓝光4k-原画60帧";
+        VOD.vod_play_from = "芒果-原画60帧";
         VOD.vod_play_url = d.map(function(it) {
             return it.title + "$" + it.url
         }).join("#");

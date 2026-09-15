@@ -10,11 +10,11 @@ function withPrefix(s) {
     return DESC_PREFIX + s;
 }
 let vercode = typeof pdfl === "function" ? "drpy2.1" : "drpy2";
-const VERSION = vercode + " 3.9.52beta3 20260915";
+const VERSION = vercode + " 4.0.02beta3 20260915";
 const UpdateInfo = [{
-    date: "20250801",
+    date: "20260915",
     title: "drpy依赖更新，使用drpy-core-lite.min.js",
-    version: "3.9.52beta3 20260915",
+    version: "4.0.02beta3 20260915",
     msg: `
 drpy-core.min.js 更换为更小的drpy-core-lite.min.js
       `

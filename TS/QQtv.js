@@ -1411,7 +1411,7 @@ var rule = {
         });
 
         if (zp.length > 0) {
-            playFrom.push("正片");
+            playFrom.push("腾讯");
             playUrl.push(zp.map(it => it.title + "$" + it.url).join("#"));
         }
 

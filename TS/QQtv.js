@@ -959,7 +959,7 @@ var rule = {
     },
     timeout: 5000,
     cate_exclude: '会员|游戏|全部',
-  	class_name: '电影&电视剧&短剧&综艺&动漫&少儿&纪录片',
+  	class_name: '腾讯电影&腾讯电视剧&腾讯短剧&腾讯综艺&腾讯动漫&腾讯少儿&腾讯纪录片',
     class_url: 'movie&tv&mini_series&variety&cartoon&child&doco',
     limit: 20,
     play_parse: true,
@@ -1411,17 +1411,17 @@ var rule = {
         });
 
         if (zp.length > 0) {
-            playFrom.push("腾讯原画");
+            playFrom.push("正片");
             playUrl.push(zp.map(it => it.title + "$" + it.url).join("#"));
         }
 
         if (yg.length > 0) {
-            let 预告 = yg.filter(it => it.type && it.type.includes("精彩预告"));
+            let 预告 = yg.filter(it => it.type && it.type.includes("预告"));
             let 花絮片花 = yg.filter(it => it.type && (it.type.includes("花絮") || it.type.includes("片花")));
             let 特辑 = yg.filter(it => it.type && (it.type.includes("特辑") || it.type.includes("幕后")));
 
             if (预告.length > 0) {
-                playFrom.push("精彩预告");
+                playFrom.push("预告");
                 playUrl.push(预告.map(it => it.title + "$" + it.url).join("#"));
             }
             if (花絮片花.length > 0) {

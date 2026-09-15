@@ -1416,12 +1416,12 @@ var rule = {
         }
 
         if (yg.length > 0) {
-            let 预告 = yg.filter(it => it.type && it.type.includes("预告"));
+            let 预告 = yg.filter(it => it.type && it.type.includes("精彩预告"));
             let 花絮片花 = yg.filter(it => it.type && (it.type.includes("花絮") || it.type.includes("片花")));
             let 特辑 = yg.filter(it => it.type && (it.type.includes("特辑") || it.type.includes("幕后")));
 
             if (预告.length > 0) {
-                playFrom.push("预告");
+                playFrom.push("精彩预告");
                 playUrl.push(预告.map(it => it.title + "$" + it.url).join("#"));
             }
             if (花絮片花.length > 0) {

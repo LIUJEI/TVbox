@@ -17,22 +17,6 @@
 {"name": "🚸《自用》EasyTV","url": "https://ghproxy.net/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/easytv.jpg"},
 {"name": "🚸《自用》南风","url": "https://ghproxy.net/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json"},
 {"name": "🚸《自用》福利","url": "https://ghproxy.net/https://raw.githubusercontent.com/LIUJEI/TS/main/XX.php"},
-{
-      "name": "🚸《自用》肥猫接口",
-      "url": "http://肥猫.net"
-    },
-    {
-      "name": "🚸《自用》动漫专线",
-      "url": "https://www.yingm.cc/dm/dm.json"
-    },
-    {
-      "name": "🚸《自用》夏夏YE",
-      "url": "https://11405.kstore.space/xiaye/qk4k.json"
-    },
-    {
-      "name": "🚸《自用》Easy接口",
-      "url": "https://gh-proxy.com/raw.githubusercontent.com/EasyXC/EasyTVbox/main/easytv.jpg"
-    },
     {
       "name": "🚸《自用》玄珠接口",
       "url": "https://jihulab.com/xuanzhuapp/xzys/-/raw/main/xzvip.json"
@@ -58,10 +42,6 @@
       "url": "https://dxawi.github.io/0/0.json"
     },
     {
-      "name": "🚸《自用》哈基米",
-      "url": "https://17264.kstore.space/哈基米1.png"
-    },
-    {
       "name": "🚸《自用》俊哥接口",
       "url": "http://home.jundie.top:81/top98.json"
     },
@@ -78,36 +58,8 @@
       "url": "https://盒子迷.top/禁止贩卖"
     },
     {
-      "name": "🚸《自用》小白接口",
-      "url": "https://api.52xiaobai.cn/api/config.php?token=d94b980a46d594ca5fa00a87ce519c8a"
-    },
-    {
-      "name": "🚸《自用》嗷呜",
-      "url": "https://9763.kstore.space/aowu.json"
-    },
-    {
-      "name": "🚸《自用》潇洒",
-      "url": "https://qist.ugigc.dpdns.org/xiaosa/api.json"
-    },
-    {
-      "name": "🚸《自用》哈基米",
-      "url": "https://17264.kstore.space/哈基米.png"
-    },
-    {
-      "name": "🚸《自用》小米",
-      "url": "https://cnb.cool/xiaomi666888/devcontainer/-/git/raw/main/gege.json"
-    },
-    {
       "name": "🚸《自用》晚秋",
       "url": "http://150.158.52.248/tgyg/bbm.json"
-    },
-    {
-      "name": "🚸《自用》陆城",
-      "url": "https://jianhancloud.cn/lcys/lcjk.json"
-    },
-    {
-      "name": "🚸《自用》白描",
-      "url": "https://wp.v6x8.com/down.php/686212a83cc05575a2cb4da72791ad1d.json"
     },
     {
       "name": "🚸《自用》影音天堂",
@@ -122,10 +74,6 @@
       "url": "https://qist.ugigc.dpdns.org/jsm.json"
     },
     {
-      "name": "🚸《自用》qist/api",
-      "url": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/api.json"
-    },
-    {
       "name": "🚸《自用》666",
       "url": "https://jihulab.com/kgsp/tv/raw/box/666.json"
     },
@@ -134,16 +82,8 @@
       "url": "https://xmbjm.github.io/ck.json"
     },
     {
-      "name": "🚸《自用》0826",
-      "url": "https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/0826.json"
-    },
-    {
       "name": "🚸《自用》gh-proxy",
       "url": "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json"
-    },
-    {
-      "name": "🚸《自用》dxawi",
-      "url": "http://dxawi.github.io/0/0.json"
     },
     {
       "name": "🚸《自用》t",
@@ -336,10 +276,6 @@
     {
       "name": "🚸《自用》非凡小小",
       "url": "https://raw.githubusercontent.com/jigedos/1024/master/jsm.json"
-    },
-    {
-      "name": "🚸《自用》荷城接口",
-      "url": "https://raw.githubusercontent.com/XiaoYiChaHang/tvbox/main/ysj.json"
     },
     {
       "name": "🚸《自用》redscarful/tbs",

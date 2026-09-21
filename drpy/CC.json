@@ -98,10 +98,6 @@
       "url": "https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/0825.json"
     },
     {
-      "name": "🚸《自用》js",
-      "url": "https://ghproxy.net/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json"
-    },
-    {
       "name": "🚸《自用》hucongrong",
       "url": "http://hucongrong.web3v.work/风水/fxz/fxz.json"
     },
@@ -124,10 +120,6 @@
     {
       "name": "🚸《自用》700sjro44343.vicp.fun/eggp",
       "url": "https://700sjro44343.vicp.fun/eggp/qzku/tv.json"
-    },
-    {
-      "name": "🚸《自用》box.ufuzi.com/tv",
-      "url": "http://box.ufuzi.com/tv/qq/短剧频道/api.json"
     },
     {
       "name": "🚸《自用》11516",
@@ -254,10 +246,6 @@
       "url": "https://cdn.githubraw.com/xuexuguang/tvbox_spider/main/tv/kk/heroaku_dtes.json"
     },
     {
-      "name": "🚸《自用》老白接口",
-      "url": "https://raw.githubusercontent.com/zqs1qiwan/laobaitv/refs/heads/main/test/test/tvbox/laobaitvbox.json"
-    },
-    {
       "name": "🚸《自用》拾光接口",
       "url": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json"
     },
@@ -338,10 +326,6 @@
       "url": "https://raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj.json"
     },
     {
-      "name": "🚸《自用》CandyMuj/candymuj1",
-      "url": "https://raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj1.json"
-    },
-    {
       "name": "🚸《自用》cyao2q/m",
       "url": "https://raw.githubusercontent.com/cyao2q/files/master/m.json"
     },
@@ -358,22 +342,6 @@
       "url": "https://raw.githubusercontent.com/Grovin720/My/main/A.json"
     },
     {
-      "name": "🚸《自用》Grovin720/G",
-      "url": "https://raw.githubusercontent.com/Grovin720/My/main/G.json"
-    },
-    {
-      "name": "🚸《自用》Grovin720/m",
-      "url": "https://raw.githubusercontent.com/Grovin720/My/main/m.json"
-    },
-    {
-      "name": "🚸《自用》Grovin720/T",
-      "url": "https://raw.githubusercontent.com/Grovin720/My/main/T.txt"
-    },
-    {
-      "name": "🚸《自用》gyfandzd/m",
-      "url": "https://raw.githubusercontent.com/gyfandzd/gyf/main/m.json"
-    },
-    {
       "name": "🚸《自用》hhqqwwjj/XC",
       "url": "https://raw.githubusercontent.com/hhqqwwjj/tvb1/main/XC.json"
     },
@@ -388,14 +356,6 @@
     {
       "name": "🚸《自用》niubihu1/1",
       "url": "https://raw.githubusercontent.com/niubihu1/tvbox-/main/1.json"
-    },
-    {
-      "name": "🚸《自用》niubihu1/2",
-      "url": "https://raw.githubusercontent.com/niubihu1/tvbox-/main/2.json"
-    },
-    {
-      "name": "🚸《自用》niubihu1/3",
-      "url": "https://raw.githubusercontent.com/niubihu1/tvbox-/main/3.json"
     },
     {
       "name": "🚸《自用》niuo0/tvbox",
@@ -422,20 +382,12 @@
       "url": "https://raw.githubusercontent.com/wlcmc1972/tvbox/main/t1.json"
     },
     {
-      "name": "🚸《自用》wlcmc1972/t2",
-      "url": "https://raw.githubusercontent.com/wlcmc1972/tvbox/main/t2.json"
-    },
-    {
       "name": "🚸《自用》Wuxiao139/api",
       "url": "https://raw.githubusercontent.com/Wuxiao139/Tvbox/main/api.json"
     },
     {
       "name": "🚸《自用》xiaolong69/1",
       "url": "https://raw.githubusercontent.com/xiaolong69/tv/main/1.json"
-    },
-    {
-      "name": "🚸《自用》xuewuhen999/sj2",
-      "url": "https://raw.githubusercontent.com/xuewuhen999/mybox/main/sj2.json"
     },
     {
       "name": "🚸《自用》yueer521/yueer",
@@ -448,46 +400,6 @@
     {
       "name": "🚸《自用》gaotianliuyun/XYQ",
       "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/XYQ.json"
-    },
-    {
-      "name": "🚸《自用》qist/jsm",
-      "url": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/jsm.json"
-    },
-    {
-      "name": "🚸《自用》xzqcsa/fty",
-      "url": "https://raw.githubusercontent.com/xzqcsa/ysc/master/xzqzy/fty.json"
-    },
-    {
-      "name": "🚸《自用》maoystv/000",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/000.json"
-    },
-    {
-      "name": "🚸《自用》vcloudc/api",
-      "url": "https://raw.githubusercontent.com/vcloudc/tvbox/main/tw/api.json"
-    },
-    {
-      "name": "🚸《自用》jiushizhe/index",
-      "url": "https://raw.githubusercontent.com/jiushizhe/daozhang/main/drpy_dzlive6.21/index.json"
-    },
-    {
-      "name": "🚸《自用》vbskycn/MY探探",
-      "url": "https://raw.githubusercontent.com/vbskycn/tvbox/a244f6f5c08565a9a0e319d6a3cc2e919d05d893/MY%E6%8E%A2%E6%8E%A2.txt"
-    },
-    {
-      "name": "🚸《自用》guot55/jsm",
-      "url": "https://raw.githubusercontent.com/guot55/yg/main/pg/jsm.json"
-    },
-    {
-      "name": "🚸《自用》supermeguo/catcr",
-      "url": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/catcr.json"
-    },
-    {
-      "name": "🚸《自用》guot55/ysdc",
-      "url": "https://raw.githubusercontent.com/guot55/yg/main/ysdc.json"
-    },
-    {
-      "name": "🚸《自用》guot55/vip2",
-      "url": "https://raw.githubusercontent.com/guot55/YGBH/main/vip2.json"
     },
     {
       "name": "🚸《自用》wwb521/video",

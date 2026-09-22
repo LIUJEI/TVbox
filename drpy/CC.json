@@ -1,8 +1,7 @@
 {"urls":[
-{"name": "🚸《自用》饭太硬","url": "http://www.饭太硬.cc/tv"},
+{"name": "🚸《自用》饭佬","url": "http://www.饭太硬.cc/tv"},
 {"name": "🚸《自用》嗷呜","url": "https://9763.kstore.space/aowu.json"}, 
 {"name": "🚸《自用》潇洒","url": "https://9877.kstore.space/sun.json"},
-{"name": "🚸《自用》潇洒1","url": "https://qist.ugigc.dpdns.org/xiaosa/api.json"},	
 {"name": "🚸《自用》基米","url": "https://17264.kstore.space/哈基米.png"}, 
 {"name": "🚸《自用》宝盒","url": "http://宝盒接口.top"},
 {"name": "🚸《自用》小米","url": "https://cnb.cool/xiaomi666888/devcontainer/-/git/raw/main/gege.json"}, 
@@ -10,59 +9,15 @@
 {"name": "🚸《自用》幸福","url": "http://150.158.52.248/tgyg/bbm.json"}, 
 {"name": "🚸《自用》夏夏","url": "https://11405.kstore.space/xiaye/qk4k.json"},
 {"name": "🚸《自用》陆城","url": "https://jianhancloud.cn/lcys/lcjk.json"},
-{"name": "🚸《集多》小白","url": "https://api.52xiaobai.cn/api/config.php?token=d94b980a46d594ca5fa00a87ce519c8a"},
-{"name": "🚸《自用》XPG","url": "https://gh-proxy.org/https://raw.githubusercontent.com/redscarful/xpg/main/tbs.json"},
+{"name": "🚸《自用》网络","url": "https://8815.kstore.vip/tvbox/wmz"},
+{"name": "🚸《自用》东曦","url": "http://box.iqinu.com"},
+{"name": "🚸《自用》王二","url": "https://www.iyouhun.com/tv/newwex"},
+{"name": "🚸《自用》空间","url": "https://qist.ugigc.dpdns.org/xiaosa/api.json"},	
 {"name": "🚸《绿豆》白猫","url": "https://wp.v6x8.com/down.php/686212a83cc05575a2cb4da72791ad1d.json"},
 {"name": "🚸《绿豆》小米","url": "https://gh-proxy.org/https://raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/main/json/demo.json"},
-{"name": "🚸《自用》EasyTV","url": "https://ghproxy.net/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/easytv.jpg"},
 {"name": "🚸《自用》南风","url": "https://ghproxy.net/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json"},
-    {
-      "name": "🚀游魂┃肥猫",
-      "url": "https://www.iyouhun.com/tv/fm"
-    },
-    {
-      "name": "🚀游魂┃多多",
-      "url": "https://www.iyouhun.com/tv/duo"
-    },
-    {
-      "name": "🚀游魂┃东篱",
-      "url": "https://www.iyouhun.com/tv/dongli"
-    },
-    {
-      "name": "🚀游魂┃真心",
-      "url": "https://www.iyouhun.com/tv/zx"
-    },
-    {
-      "name": "🚀游魂┃摸鱼",
-      "url": "https://www.iyouhun.com/tv/my"
-    },
-    {
-      "name": "🚀游魂┃王二小",
-      "url": "https://www.iyouhun.com/tv/wex"
-    },
-    {
-      "name": "🚀游魂┃王二小(新)",
-      "url": "https://www.iyouhun.com/tv/newwex"
-    },
-    {
-      "name": "🚀游魂┃小虎斑",
-      "url": "https://www.iyouhun.com/tv/xhb"
-    },
-    {
-      "name": "🚀游魂┃驸马",
-      "url": "https://www.iyouhun.com/tv/fuma"
-    },
-    {
-      "name": "😹游魂┃余生",
-      "url": "https://www.iyouhun.com/tv/ys"
-    },
-    {
-      "name": "🚀游魂┃牛播一",
-      "url": "https://www.iyouhun.com/tv/nb"
-    },
-    {
-      "name": "🚀游魂┃高天流云",
-      "url": "https://www.iyouhun.com/tv/gtly"
-    },
+{"name": "🚸《自用》分享","url": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/000.json"},
+{"name": "🚸《自用》XPG","url": "https://gh-proxy.org/https://raw.githubusercontent.com/redscarful/xpg/main/tbs.json"},
+{"name": "🚸《自用》EasyTV","url": "https://ghproxy.net/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/easytv.jpg"},
 {"name": "🚸《自用》福利","url": "https://ghproxy.net/https://raw.githubusercontent.com/LIUJEI/TS/main/XX.php"}
 ]}

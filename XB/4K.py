@@ -787,7 +787,7 @@ class Spider(_BaseSpider):
             "vod_area": vod.get("vod_area", ""),
             "vod_actor": vod.get("vod_actor", ""),
             "vod_director": vod.get("vod_director", ""),
-            "vod_content":'【琉🔹璃❤广告勿信👉剧情】📢'+ (vod.get("vod_blurb") or "").replace("\\n", "\n"),
+            "vod_content": (vod.get("vod_blurb") or "").replace("\\n", "\n"),
             "vod_remarks": vod.get("vod_remarks", ""),
             "vod_play_from": "$$$".join(froms),
             "vod_play_url": "$$$".join(urls),

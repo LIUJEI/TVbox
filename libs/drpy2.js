@@ -2,14 +2,56 @@ import {
     cheerio,
     模板
 } from "./drpy-core-lite.min.js";
-const DESC_PREFIX = "【琉🔹璃❤广告勿信👉剧情】📢";
-function withPrefix(s) {
-    if (s === null || s === undefined) s = "";
-    s = "" + s;
-    if (!s || s.startsWith(DESC_PREFIX)) return s;
-    return DESC_PREFIX + s;
-}
 let vercode = typeof pdfl === "function" ? "drpy2.1" : "drpy2";
+const VERSION = vercode + " 3.9.52beta3 20250801";
+const UpdateInfo = [{
+    date: "20250801",
+    title: "drpy依赖更新，使用drpy-core-lite.min.js",
+    version: "3.9.52beta3 20250801",
+    msg: `
+drpy-core.min.js 更换为更小的drpy-core-lite.min.js
+ 
+       `
+}, {
+    date: "20250729",
+    title: "drpy更新，所有依赖打包成一个js文件",
+    version: "3.9.52beta2 20250729",
+    msg: `
+ 1. wasm支持
+ 2. 引入 TextEncoder、TextDecoder对象
+ 3. 引入 WXXH 加解密库
+ 4. 所有依赖打包成一个js
+ 5. 增加 buildQueryString
+ 
+       `
+}, {
+    date: "20250728",
+    title: "drpy更新，增加tab_order线路模糊排序，优化解密算法支持文件头",
+    version: "3.9.52beta1 20250728",
+    msg: `
+ 1. 增加tab_order线路模糊排序 
+ 2. 优化解密算法支持文件头
+ 3. wasm支持
+ 4. 增加 removeHeader 函数可用于清除js/py文件的头信息及所有头注释
+ 5. 引入 TextEncoder、TextDecoder对象
+ 6. 引入 WXXH 加解密库
+       `
+}, {
+    date: "20241126",
+    title: "drpy更新，优化去广告算法",
+    version: "3.9.51beta6 20241126",
+    msg: `
+ 1. 更新龙头大佬提供的去广告算法  
+       `
+}, {
+    date: "20241104",
+    title: "drpy更新，增加新特性",
+    version: "3.9.51beta5 20241104",
+    msg: `
+ 1. rule增加 搜索验证标识 属性,可以不定义，默认为 '系统安全验证|请输入验证码' 
+ 2. rule增加 searchNoPage 属性，可以不定义，如果定义 1 将关闭该源的搜索翻页功能，超过1页直接返回空     
+       `
+}];
 
 function getUpdateInfo() {
     return UpdateInfo.map(_o => {
@@ -17,6 +59,7 @@ function getUpdateInfo() {
         return _o
     })
 }
+
 
 function init_test() {
     console.log("init_test_start");

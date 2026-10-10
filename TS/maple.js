@@ -66,12 +66,24 @@ function fixPic(u) {
     return u.replace(/&amp;/g, "&");
 }
 
-function checkOnline(url) {
-    return new Promise(function (resolve) {
-        req(url, { headers: headers() }).then(function (r) {
-            resolve(r && r.content && r.content.length > 500);
-        }).catch(function () { resolve(false); });
-    });
+// 兼容老版 QuickJS 的 matchAll 替代(全局正则循环 exec)
+function matchAllStr(str, re) {
+    const out = [];
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(str)) !== null) {
+        out.push(m);
+        if (m.index === re.lastIndex) re.lastIndex++;
+    }
+    return out;
+}
+
+async function checkOnline(url) {
+    try {
+        const r = await req(url, { headers: headers(), timeout: 5000 });
+        const c = (r && r.content) || "";
+        return c.length > 500;
+    } catch (e) { return false; }
 }
 
 async function getOnlineHost() {
@@ -104,7 +116,7 @@ async function ensureHost() {
 function parseZzzList(html) {
     const videos = [], seen = {};
     // 新结构: <a class="module-poster-item module-item" title="名" href="/detail/x.html">
-    const am = html.matchAll(/<a[^>]*class="module-poster-item[^"]*"[^>]*>([\s\S]*?)<\/a>/g);
+    const am = matchAllStr(html, /<a[^>]*class="module-poster-item[^"]*"[^>]*>([\s\S]*?)<\/a>/g);
     for (const m of am) {
         const b = m[0];
         const idm = b.match(/\/detail\/(\d+)\.html/);
@@ -164,7 +176,7 @@ function parseFyList(html, isSearch) {
     const videos = [], seen = {};
     const titleMap = {};
     if (isSearch) {
-        const rm = html.matchAll(/<a[^>]*class="thumb-txt"[^>]*href="[^"]*?\/detail\/(\d+)\.html"[^>]*>([\s\S]*?)<\/a>/g);
+        const rm = matchAllStr(html, /<a[^>]*class="thumb-txt"[^>]*href="[^"]*?\/detail\/(\d+)\.html"[^>]*>([\s\S]*?)<\/a>/g);
         for (const m of rm) titleMap[m[1]] = m[2].replace(/<[^>]+>/g, "").trim();
     }
     const blocks = html.split(/class="public-list-exp[" ]/);
@@ -381,6 +393,8 @@ async function detail(ids) {
     if (isZzz) {
         let m = html.match(/class="module-info-heading[^>]*>\s*<h1[^>]*>([^<]+)</);
         if (m) vodName = m[1].trim();
+        if (!vodName) { m = html.match(/<h1[^>]*>([^<]+)<\/h1>/); if (m) vodName = m[1].trim(); }
+        if (!vodName) { m = html.match(/<img[^>]*alt="([^"]+)"[^>]*onerror=/); if (m) vodName = m[1].trim(); }
         m = html.match(/class="module-item-pic[^>]*>\s*<img[^>]*(?:data-src|src)="([^"]+)"/);
         if (m) vodPic = fixPic(m[1]);
         const blocks = html.match(/<div class="module-info-item[\s\S]*?<\/div>\s*<\/div>/g) || [];
@@ -395,9 +409,9 @@ async function detail(ids) {
         const cm2 = html.match(/class="module-info-introduction-content[^>]*>\s*<p[^>]*>([\s\S]*?)<\/p>/);
         if (cm2) vodContent = cm2[1].replace(/<[^>]+>/g, "").trim();
         const nameCounts = {};
-        const tabs = html.matchAll(/class="mx-anthology-tab-label"[^>]*>([^<]*)</g);
+        const tabs = matchAllStr(html, /class="mx-anthology-tab-label"[^>]*>([^<]*)</g);
         for (const t of tabs) {
-            const raw = (t[1] || "").trim();
+            const raw = (t[1] || "").replace(/(?:&amp;|&)nbsp;/gi, " ").replace(/\s+/g, " ").trim().replace(/\d+$/, "").trim();
             if (!raw) continue;
             nameCounts[raw] = (nameCounts[raw] || 0) + 1;
             playFrom.push(nameCounts[raw] > 1 ? raw + "-" + nameCounts[raw] : raw);
@@ -405,7 +419,7 @@ async function detail(ids) {
         const panels = html.split(/class="mx-anthology-panel[" ]/).slice(1);
         for (const p of panels) {
             const eps = [];
-            const am = p.matchAll(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g);
+            const am = matchAllStr(p, /<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g);
             for (const a of am) {
                 const title = a[2].replace(/<[^>]+>/g, "").trim();
                 if (title && a[1]) eps.push(title + "$" + a[1]);
@@ -415,6 +429,14 @@ async function detail(ids) {
     } else {
         let m = html.match(/class="slide-info-title[^"]*"[^>]*>([^<]+)</);
         if (m) vodName = m[1].trim();
+        if (!vodName) { m = html.match(/<h1[^>]*>([^<]+)<\/h1>/); if (m) vodName = m[1].trim(); }
+        if (!vodName) {
+            m = html.match(/<title>([^<]+)<\/title>/);
+            if (m) {
+                const bm = m[1].match(/《([^》]+)》/);
+                vodName = (bm ? bm[1] : m[1].split("_")[0]).trim();
+            }
+        }
         m = html.match(/<img[^>]*class="[^"]*lazy[^"]*"[^>]*data-src="([^"]+)"/) || html.match(/<img[^>]*data-src="([^"]+)"[^>]*class="[^"]*lazy[^"]*"/);
         if (m) vodPic = fixPic(m[1]);
         const sblocks = html.match(/<div class="slide-info[\s\S]*?<\/div>/g) || [];
@@ -428,7 +450,7 @@ async function detail(ids) {
         const nameCounts = {};
         const tabs = html.match(/<a[^>]*class="swiper-slide[^"]*"[^>]*>[\s\S]*?<\/a>/g) || [];
         for (const t of tabs) {
-            let raw = t.replace(/<[^>]+>/g, "").trim();
+            let raw = t.replace(/<span class="badge">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, "").replace(/(?:&amp;|&)nbsp;/gi, " ").replace(/\s+/g, " ").trim().replace(/[（(]\d+[）)]$/, "").replace(/\d+$/, "").trim();
             if (!raw) continue;
             nameCounts[raw] = (nameCounts[raw] || 0) + 1;
             playFrom.push(nameCounts[raw] > 1 ? raw + "-" + nameCounts[raw] : raw);
@@ -436,7 +458,7 @@ async function detail(ids) {
         const blocks = html.split(/class="anthology-list-box[" ]/).slice(1);
         for (const b of blocks) {
             const eps = [];
-            const am = b.matchAll(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g);
+            const am = matchAllStr(b, /<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g);
             for (const a of am) {
                 const pm = a[1].match(/\/play\/(.*?)\.html/);
                 if (pm) {
@@ -549,9 +571,15 @@ async function play(flag, id, flags) {
                 return JSON.stringify({ parse: 0, url: videoUrl, header: headers(baseUrl) });
             }
             const finalUrl = await resolveVideoUrl(videoUrl, playId);
-            return JSON.stringify({ parse: 0, url: finalUrl, header: headers(baseUrl) });
+            // 解析站直链: Referer 用解析站自身域名, 其余不带 Referer 避免 CDN 校验失败
+            let ref = "";
+            const om = finalUrl.match(/^https?:\/\/[^\/]+/);
+            if (om && (finalUrl.indexOf("playproxy") >= 0 || om[0].indexOf("mfdyvip") >= 0 || om[0].indexOf("hzqingshan") >= 0)) ref = om[0];
+            const ph = { "User-Agent": UA };
+            if (ref) ph.Referer = ref;
+            return JSON.stringify({ parse: 0, url: finalUrl, header: ph });
         }
-        // 网页型地址交壳嗅探
+        // 网页型地址交壳内置嗅探
         return JSON.stringify({ parse: 1, url: videoUrl, header: headers(baseUrl) });
     } catch (e) {
         return JSON.stringify({ parse: 1, url: /^http/.test(playPath) ? playPath : baseUrl + "/play/" + playPath + ".html", msg: String(e.message || e) });

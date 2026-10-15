@@ -1,5 +1,5 @@
-// 360影视 www.360kan.com
-//作者 琉芸 js版
+
+// 360影视 (api.web.360kan.com 官方API) - 琉芸JS 版
 const appConfig = {
     siteName: "360影视",
     siteUrl: "https://www.360kan.com",

@@ -1,7 +1,7 @@
 // 咪咕视频 xyz/php
 //作者  琉芸  js版
 const appConfig = {
-    siteName: "咪咕视频",
+    siteName: "小咕｜星源",
     apiUrl: "https://xy.183933.xyz/php/咪咕.php",
     parseUrl: "https://183933.xyz/xiaye.php?url="
 };
@@ -163,9 +163,10 @@ async function play(flag, id, flags) {
             console.error("解析器调用失败:", e.message);
         }
 
-        // 解析失败回退壳内置嗅探
+        // 解析失败走外部全局解析(jx:1), 可手动切换解析口
         return JSON.stringify({
             parse: 1,
+            jx: 1,
             header: { "User-Agent": UA },
             url: url
         });

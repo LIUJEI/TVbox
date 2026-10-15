@@ -66,10 +66,10 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/XB/人人.js"
 },
 {
-    "key": "dr_真狼视频",
-    "name": "🆘┃真狼┃RJS",
+    "key": "dr_咪咕视频",
+    "name": "🆘┃咪咕┃RJS",
     "type": 3,
-    "api": "https://gitee.com/kevin0973/lc/raw/master/lib/真狼影视.py"
+    "api": "https://gitee.com/lyun_1_0/TS/raw/main/TS/咪咕.js"
 },
 {
     "key": "dr_maple",

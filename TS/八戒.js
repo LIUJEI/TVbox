@@ -3,7 +3,12 @@
 const DOMAIN_CFG = "http://osstexll.oss-rg-china-mainland.aliyuncs.com/domainPath.json";
 const DEVICE_ID = "2d590b9842d064a1";
 const PLAY_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1";
-
+const DESC_PREFIX = "【琉🔹芸❤广告勿信👉剧情】📢";
+function withPrefix(s) {
+    s = s || "";
+    if (!s || s.startsWith(DESC_PREFIX)) return s;
+    return DESC_PREFIX + s;
+}
 let HOST = "";
 let USERID = "";
 let TOKEN = "";

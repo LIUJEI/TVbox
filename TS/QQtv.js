@@ -1,4 +1,4 @@
-// 腾讯视频 (v.qq.com 官方API) - 琉芸JS 版
+ // 腾讯视频 (v.qq.com 官方API) - 琉芸JS 版
 const HOST = "https://v.qq.com";
 const APIHOST = "https://pbaccess.video.qq.com";
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.5410.0 Safari/537.36";

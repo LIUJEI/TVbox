@@ -1,7 +1,7 @@
 // 咪咕视频 xyz/php
 //作者  琉芸  js版
 const appConfig = {
-    siteName: "小咕｜星源",
+    siteName: "咪咕视频",
     apiUrl: "https://xy.183933.xyz/php/咪咕.php",
     parseUrl: "https://183933.xyz/xiaye.php?url="
 };
@@ -123,6 +123,11 @@ async function detail(id) {
         const v = (data.list || [])[0];
         if (!v || !v.vod_name) return JSON.stringify({ list: [] });
 
+        // 双线路: 咪咕视频(内置xiaye解析) + 琉芸(外部全局解析), 共享同一批真实播放页地址
+        const episodes = String(v.vod_play_url || "").split("#").filter(s => s.indexOf("$") > 0);
+        const vod_play_from = "咪咕视频$$$琉芸";
+        const vod_play_url = episodes.join("#") + "$$$" + episodes.join("#");
+
         return JSON.stringify({
             list: [{
                 vod_id: String(v.vod_id),
@@ -134,8 +139,8 @@ async function detail(id) {
                 vod_year: String(v.vod_year || "").trim(),
                 vod_remarks: v.vod_remarks || "",
                 vod_content: withPrefix(v.vod_content || ""),
-                vod_play_from: v.vod_play_from || "咪咕视频",
-                vod_play_url: v.vod_play_url || ""
+                vod_play_from: vod_play_from,
+                vod_play_url: vod_play_url
             }]
         });
     } catch (error) {
@@ -149,7 +154,17 @@ async function play(flag, id, flags) {
         const url = String(id || "");
         if (!url.startsWith("http")) return JSON.stringify({ parse: 0, url: "" });
 
-        // 走解析器出直链
+        // 琉芸线路: 直接走外部全局解析
+        if (flag === "琉芸") {
+            return JSON.stringify({
+                parse: 1,
+                jx: 1,
+                header: { "User-Agent": UA },
+                url: url
+            });
+        }
+
+        // 咪咕视频线路: 内置xiaye解析器出直链
         try {
             const data = await fetchJson(appConfig.parseUrl + encodeURIComponent(url));
             if (data && data.code === 200 && data.url) {
@@ -163,7 +178,7 @@ async function play(flag, id, flags) {
             console.error("解析器调用失败:", e.message);
         }
 
-        // 解析失败走外部全局解析(jx:1), 可手动切换解析口
+        // 内置解析失败走外部全局解析(jx:1), 可手动切换解析口
         return JSON.stringify({
             parse: 1,
             jx: 1,

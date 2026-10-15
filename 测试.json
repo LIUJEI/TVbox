@@ -60,10 +60,10 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/XB/优酷.py"
 },
 {
-    "key": "dr_人人视频",
-    "name": "🆘┃人人┃RJS",
+    "key": "dr_哔哩视频",
+    "name": "🆘┃哔哩┃RJS",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/XB/人人.js"
+    "api": "https://gitee.com/lyun_1_0/TS/raw/main/TS/bili.js"
 },
 {
     "key": "dr_咪咕视频",

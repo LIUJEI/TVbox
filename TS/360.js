@@ -1,3 +1,5 @@
+// 360影视 www.360kan.com
+//作者 琉芸 js版
 const appConfig = {
     siteName: "360影视",
     siteUrl: "https://www.360kan.com",

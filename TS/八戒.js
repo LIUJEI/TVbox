@@ -1,4 +1,5 @@
-// 八戒影视 - QuickJS 版（APP JSON API）
+
+// 八戒影视 （APP JSON API） - 琉芸JS 版
 const DOMAIN_CFG = "http://osstexll.oss-rg-china-mainland.aliyuncs.com/domainPath.json";
 const DEVICE_ID = "2d590b9842d064a1";
 const PLAY_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1";

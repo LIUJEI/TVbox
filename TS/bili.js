@@ -7,6 +7,12 @@ const appConfig = {
 };
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.127 Safari/537.36";
 const DESC_PREFIX = "【琉🔹芸❤广告勿信👉剧情】📢";
+function withPrefix(s) {
+    s = s || "";
+    if (!s || s.startsWith(DESC_PREFIX)) return s;
+    return DESC_PREFIX + s;
+}
+
 async function init(ext) {
     // ext 可传入B站Cookie字符串 (bili_jct/DedeUserID/SESSDATA), 提升搜索可用性与清晰度
     if (ext) {
@@ -172,7 +178,7 @@ async function detail(id) {
                 vod_remarks: (jo.new_ep && jo.new_ep.desc) || "",
                 vod_actor: status,
                 vod_director: score,
-                vod_content: jo.evaluate || "",
+                vod_content: withPrefix(jo.evaluate || ""),
                 vod_play_from: "B站$$$琉芸",
                 vod_play_url: playurls1.join("#") + "$$$" + playurls2.join("#")
             }]

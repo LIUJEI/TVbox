@@ -1,5 +1,5 @@
-// 哔哩影视[官] bilibili.com
-//作者  琉芸  js版
+
+// 哔哩影视 (api.bilibili.com 官方API) - 琉芸JS 版
 const appConfig = {
     siteName: "哔哩影视[官]",
     apiUrl: "https://api.bilibili.com",

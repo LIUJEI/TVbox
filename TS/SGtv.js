@@ -1,4 +1,4 @@
-// 搜狗视频·菜狗 (v.sogou.com) - 琉芸JS 版
+ // 搜狗视频·菜狗 (v.sogou.com) - 琉芸JS 版
 const WAPT = "https://waptv.sogou.com";
 const VSG = "https://v.sogou.com";
 const PC_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";

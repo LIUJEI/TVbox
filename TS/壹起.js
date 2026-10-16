@@ -1,9 +1,9 @@
-// 一起影视 yqk1.app —— 由 壹起.py 移植为 qjs 单文件（与 LiuLi.js 同引擎：export default + 全局 req）
+// 一起影视 (yqk1.app 官方API) - 琉芸JS 版
 // JSON POST + MD5 签名（字段顺序敏感，纯 JS MD5，无外部依赖）
 const HOST = 'https://yzy0916.n0z6fkpuk.com';
 const APP_ID = 'e6ddefe09e0349739874563459f56c54';
 const APP_KEY = '3359de478f8d45638125e446a10ec541';
-const DESC_PREFIX = '【琉🔹璃❤广告勿信👉剧情】📢';
+const DESC_PREFIX = '【琉🔹芸❤广告勿信👉剧情】📢';
 const DART_UA = 'Dart/3.1 (dart:io)';
 const CH = [
     { type_id: '2', type_name: '电影' },

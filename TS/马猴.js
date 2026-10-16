@@ -1,8 +1,7 @@
-// 大马猴影视 dmhyy.com 
-//作者  琉芸  js版
+// 大马猴影视 (dmhyy.com 官方API) - 琉芸JS 版
 // 纯 JSON API：分类(23/22/24/25) + 聚合直链线路优先
 const host0 = 'https://dmhyy.com';
-const DESC_PREFIX = '【琉🔹璃❤广告勿信👉剧情】📢';
+const DESC_PREFIX = '【琉🔹芸❤广告勿信👉剧情】📢';
 const VIDEO_RE = /\.(m3u8|mp4|flv|mkv|avi)(\?|#|$|\s)/i;
 
 let host = host0;

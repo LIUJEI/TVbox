@@ -1,4 +1,4 @@
-// 麥田（麦田appXBPQ）TVBox 爬虫（由 麥田.php 转换）
+// 麥田 TVBox 爬虫（ mtys.php/v6 - 琉芸JS 版）
 // MacCMS 风格 app JSON 接口（mtys.php/v6），直连 IP，无签名。
 // 播放源数据在详情的 vod_url_with_player：直链源直接播放，加密源（NBY）走各自 parse_api 换取 m3u8。
 const HOSTS = [

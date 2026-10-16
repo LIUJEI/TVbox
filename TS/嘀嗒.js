@@ -1,4 +1,4 @@
-// 嘀嗒影视 (didahd.xyz) - QuickJS 版
+// 嘀嗒影视 (didahd.xyz) - 琉芸JS 版
 const HOST = "https://www.didahd.xyz";
 const UA = "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36";
 

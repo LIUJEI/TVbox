@@ -1,4 +1,4 @@
-// 韩小圈 (jennyhow.com) - QuickJS 版
+// 韩小圈 (jennyhow.com) - 琉芸JS 版
 const HOST = "https://www.jennyhow.com";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
@@ -187,7 +187,7 @@ async function detail(ids) {
             vod_director: director,
             vod_actor: actor,
             vod_year: year,
-            vod_content: content,
+            vod_content:"【琉🔹芸❤广告勿信👉剧情】📢" + content,
             vod_play_from: playFrom.join("$$$"),
             vod_play_url: playUrl.join("$$$")
         }]

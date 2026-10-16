@@ -1,4 +1,4 @@
-// 努努影院 TVBox QuickJS 爬虫（由 drpy 规则 努努影院.js 转换，mxpro 模板正则移植）
+// 努努影院 TVBox  爬虫（www.ijianpin.com 琉芸js版  模板正则移植）
 // 站点 www.ijianpin.com（http 自动 301 到 https，直接用 https）
 // 播放页 player_aaaa JSON encrypt:0=明文/1=URL编码/2=base64，解出直链 parse:0，失败回退嗅探
 const HOST = "https://www.ijianpin.com";

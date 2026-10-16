@@ -201,7 +201,7 @@ async function detail(ids) {
         vod_remarks: episodes.length > 1 ? "共" + episodes.length + "集" : ((fe.duration || "") || "电影"),
         vod_actor: actors.slice(0, 8).join(" "),
         vod_director: directors.slice(0, 3).join(" "),
-        vod_content: "【琉🔹璃❤广告勿信👉剧情】📢" + albumDesc,
+        vod_content: "【琉🔹芸❤广告勿信👉剧情】📢" + albumDesc,
         vod_play_from: "爱奇艺",
         vod_play_url: playUrls.join("#")
     });

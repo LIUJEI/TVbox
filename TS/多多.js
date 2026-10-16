@@ -1,11 +1,11 @@
-// 多多视频 duoduosdf12223234334.top —— 由 多多.py 移植为 qjs 单文件（与 LiuLi.js 同引擎：export default + 全局 req）
+// 多多视频 (duoduosdf12223234334.top 官方API) - 琉芸JS 版
 // Vue SPA + 苹果CMS API；播放地址经 protobuf /decode/url 接口解码（SHA256 签名，纯 JS 实现，无外部依赖）
 const host = 'https://duoduosdf12223234334.top';
 const api = host + '/api.php/web';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const WEB_SIGN = 'ddtvf65f3a83d6d9ad6f';
 const X_CLIENT = '8f3d2a1c7b6e5d4c9a0b1f2e3d4c5b6a';
-const DESC_PREFIX = '【琉🔹璃❤广告勿信👉剧情】📢';
+const DESC_PREFIX = '【琉🔹芸❤广告勿信👉剧情】📢';
 
 // ---- 签名常量（逆向自 web_app_wasm）----
 const DEV = 'com.web.player';

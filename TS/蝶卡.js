@@ -1,4 +1,4 @@
-// 蝶卡影视 (diekawang.com) - QuickJS 版
+// 蝶卡影视 (diekawang.com) - 琉芸JS 版
 const HOST = "https://www.diekawang.com";
 const UA = "Mozilla/5.0 (Linux; Android 14; 22127RK46C) AppleWebKit/537.36";
 
@@ -262,7 +262,7 @@ async function detail(ids) {
             vod_director: vodDirector,
             vod_score: vodScore,
             vod_remarks: oldRemark || vodScore,
-            vod_content: oldRemark,
+            vod_content:"【琉🔹芸❤广告勿信👉剧情】📢" + oldRemark,
             vod_play_from: playFrom.join("$$$"),
             vod_play_url: playUrl.join("$$$")
         }]

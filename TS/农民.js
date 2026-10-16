@@ -1,4 +1,4 @@
-// 农民影视 TVBox QuickJS 爬虫（由 drpy 规则 农民影视[优].js 转换）
+// 农民影视 TVBox  爬虫（vip.wwgz.cn:5200 琉芸JS版）
 // 站点 vip.wwgz.cn:5200，正则移植 drpy CSS 选择器逻辑
 // 播放链路：播放页 mac_url 取地址 → api.wwgz.cn:520/player 换直链（失败回退直链/内置嗅探）
 const HOST = "https://vip.wwgz.cn:5200";

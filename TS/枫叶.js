@@ -1,4 +1,4 @@
-// 枫叶影院/枫叶4K 合并版 - QuickJS 版
+// 枫叶影院/枫叶4K 合并版 - 琉芸JS 版
 const PUBLISH_URL = "https://www.vip1949.com/";
 const DEFAULT_SITES = ["https://www.zzztool.com", "https://maihaolian.com", "https://www.cd-zj.com"];
 const UA = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/150.0.0.0 Mobile";

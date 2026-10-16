@@ -1,4 +1,4 @@
-// 王子TV TVBox QuickJS 爬虫（由 drpy 规则 王子TV.js 转换，mxpro 模板正则移植）
+// 王子TV TVBox  爬虫（www.wangzitv.com/index.html 琉芸JS版）
 // 发布页 www.wangzitv.com/index.html 动态解析真实站域名（hostJs 逻辑），兜底 www.202799.xyz
 // 播放页 player_aaaa JSON encrypt:0=明文/1=URL编码/2=base64，解出直链 parse:0，失败回退嗅探
 const PUBLISH_URL = "https://www.wangzitv.com/index.html";

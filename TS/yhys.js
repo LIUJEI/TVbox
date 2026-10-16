@@ -1,4 +1,4 @@
-// 硬核影视 TVBox QuickJS 爬虫（由 drpy 规则 硬核影视.js 转换，mxpro 模板正则移植）
+// 硬核影视 TVBox  爬虫（www.iyouxiu.com 琉芸JS版）
 // 站点 www.iyouxiu.com；播放页 player_aaaa JSON encrypt:1=URL编码/2=base64，解出直链 parse:0，失败回退嗅探
 const HOST = "https://www.iyouxiu.com";
 const UA = "Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";

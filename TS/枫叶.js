@@ -478,7 +478,7 @@ async function detail(ids) {
             vod_pic: vodPic,
             vod_director: director,
             vod_actor: actor,
-            vod_content: "【琉🔹璃❤广告勿信👉剧情】📢" + vodContent,
+            vod_content: "【琉🔹芸❤广告勿信👉剧情】📢" + vodContent,
             vod_play_from: validFrom.join("$$$"),
             vod_play_url: playUrl.join("$$$")
         }]

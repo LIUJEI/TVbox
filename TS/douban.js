@@ -14,13 +14,10 @@ const HEADERS = {
 const PIC_SUFFIX = "@Referer=https://api.douban.com/@User-Agent=Mozilla/5.0%20(Windows%20NT%2010.0;%20Win64;%20x64)%20AppleWebKit/537.36%20(KHTML,%20like%20Gecko)%20Chrome/113.0.0.0%20Safari/537.36";
 
 const classes = [
-    { type_id: "interests", type_name: "我的豆瓣" },
+    { type_id: "rank_list_movie", type_name: "魔盒首页" },
     { type_id: "hot_gaia", type_name: "热门电影" },
     { type_id: "tv_hot", type_name: "热播剧集" },
     { type_id: "show_hot", type_name: "热播综艺" },
-    { type_id: "movie", type_name: "电影筛选" },
-    { type_id: "tv", type_name: "电视筛选" },
-    { type_id: "rank_list_movie", type_name: "电影榜单" },
     { type_id: "rank_list_tv", type_name: "电视榜单" }
 ];
 

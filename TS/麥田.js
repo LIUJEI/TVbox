@@ -1,6 +1,8 @@
 // 麥田 TVBox 爬虫（ mtys.php/v6 - 琉芸JS 版）
 // MacCMS 风格 app JSON 接口（mtys.php/v6），直连 IP，无签名。
-// 播放源数据在详情的 vod_url_with_player：直链源直接播放，加密源（NBY）走各自 parse_api 换取 m3u8。
+// 播放源数据在详情的 vod_url_with_player：直链源直接播放。
+// 注意：NB源（NBY-XMYAES 加密）经其 parse_api 解析后返回的 m3u8 分片为 44 字节 webp 占位图（假视频），
+// 且链接秒级过期，TVBox 默认播第一条线路会黑屏空白，故详情中直接剔除该源。
 const HOSTS = [
     "http://172.247.227.203:25321",
     "http://172.247.31.147:25321"
@@ -171,6 +173,18 @@ function buildPlayerHeaders(player) {
     return header;
 }
 
+// NBY-XMYAES 加密源为假视频源（解析后分片是 webp 占位图），剔除
+function isDecoySource(p) {
+    return /NBY-XMYAES/i.test(String(p.url || ""));
+}
+
+// 播放器对 URL 中的非 ASCII 字符（如中文集名）兼容性差，统一百分号编码
+function encodeNonAscii(url) {
+    try {
+        return String(url).replace(/[^\x00-\x7F]/g, function (ch) { return encodeURIComponent(ch); });
+    } catch (e) { return url; }
+}
+
 async function detail(id) {
     try {
         const vodId = String(id);
@@ -182,6 +196,7 @@ async function detail(id) {
         const fromList = [];
         const urlList = [];
         for (const p of players) {
+            if (isDecoySource(p)) continue;
             const raw = String(p.url || "");
             if (!raw) continue;
             const episodes = raw.split("#");
@@ -252,7 +267,7 @@ async function play(flag, id, vipFlags) {
 
         // 直链直接播放
         if (/^https?:\/\//i.test(rawUrl) && MEDIA_RE.test(rawUrl)) {
-            return JSON.stringify({ parse: 0, playUrl: "", url: rawUrl, header: header });
+            return JSON.stringify({ parse: 0, playUrl: "", url: encodeNonAscii(rawUrl), header: header });
         }
 
         // 加密/中转地址：调用该源自带的 parse_api 换取直链
@@ -269,12 +284,15 @@ async function play(flag, id, vipFlags) {
                     const t = body.trim();
                     if (/^https?:\/\//i.test(t)) finalUrl = t.split(/[\r\n]/)[0].trim();
                 }
-                if (finalUrl) {
-                    return JSON.stringify({ parse: 0, playUrl: "", url: finalUrl, header: header });
+                if (finalUrl && MEDIA_RE.test(finalUrl)) {
+                    return JSON.stringify({ parse: 0, playUrl: "", url: encodeNonAscii(finalUrl), header: header });
                 }
-                // 解析接口返回网页/iframe 时交给 TVBox 二次解析
-                return JSON.stringify({ parse: 1, jx: 1, playUrl: jxUrl, url: "", header: header });
             }
+        }
+
+        // 网页地址交给 TVBox 内置嗅探兜底
+        if (/^https?:\/\//i.test(rawUrl)) {
+            return JSON.stringify({ parse: 1, playUrl: "", url: rawUrl, header: header });
         }
         return JSON.stringify({ parse: 0, playUrl: "", url: "" });
     } catch (e) {

@@ -1,7 +1,7 @@
-// 可可影视 kkys20.com —— 由 可可.py 移植为 qjs 单文件（与 LiuLi.js 同引擎：export default + 全局 req）
+// 可可影视 (kkys20.com 官方API) - 琉芸JS 版
 // 纯文本正则解析 HTML，不依赖 cheerio/pdfa 等宿主注入；仅依赖全局 req(url,{headers}) -> {content}
 const host = 'https://www.kkys20.com';
-const DESC_PREFIX = '【琉🔹璃❤广告勿信👉剧情】📢';
+const DESC_PREFIX = '【琉🔹芸❤广告勿信👉剧情】📢';
 const PLAY_SRC_RE = /playSource\s*=\s*\{[^}]*?src:\s*"([^"]+)"/;
 const MEDIA_RE = /https?:\/\/[^\s"'<>]+\.(?:m3u8|mp4|flv|mkv|webm)[^\s"'<>]*/i;
 const M3U8_RE = /\.m3u8/i;

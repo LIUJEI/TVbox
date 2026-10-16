@@ -1,3 +1,4 @@
+// 影探 (cms.lyyytv.cn 官方API) - 琉芸JS 版
 const appConfig = {
     siteName: "影探",
     host: "http://cms.lyyytv.cn",

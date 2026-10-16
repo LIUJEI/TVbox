@@ -1,4 +1,4 @@
-// 饭团影院 TVBox 爬虫（由香雅情配置 https://www.fantuantva.com 转换而来）
+// 饭团影院 TVBox 爬虫（ https://www.fantuantva.com 官方API - 琉芸JS 版）
 // 站点入口 fantuantva.com 会 302 跳到镜像 www.bzpos.com（HTTP）。镜像池模板/ID 不一致，
 // 因此 HOST 固定为已验证模板的 www.bzpos.com，避免解析抖动。
 const HOST = "http://www.bzpos.com";

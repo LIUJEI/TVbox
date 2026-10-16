@@ -203,7 +203,7 @@ async function detail(ids) {
             vod_remarks: (d.style || "") + " 评分:" + score + "," + (d.update_wordstr || ""),
             vod_actor: starring,
             vod_director: director,
-            vod_content:"【琉🔹璃❤广告勿信👉剧情】📢" + d.introduction || "",
+            vod_content:"【琉🔹芸❤广告勿信👉剧情】📢" + d.introduction || "",
             vod_play_from: playFrom.join("$$$"),
             vod_play_url: playUrl.join("$$$")
         }]

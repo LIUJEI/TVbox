@@ -328,7 +328,7 @@ async function getWangyiDetail(type, id) {
                 vod_id: `wangyi@playlist@${id}`,
                 vod_name: data.name || '未知歌单',
                 vod_pic: defaultPic,
-                vod_content: '【天神IY】'+data.description || data.name,
+                vod_content: '【琉🔹芸❤广告勿信👉剧情】📢'+data.description || data.name,
                 vod_remarks: `${formatNumber(data.playCount || 0)} | 共${tracks.length}首`,
                 vod_play_from: playFrom,
                 vod_play_url: playUrl,

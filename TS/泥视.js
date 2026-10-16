@@ -1,4 +1,4 @@
-// 泥视频 (nivod.cc) - QuickJS 版
+// 泥视频 (nivod.cc) - 琉芸JS 版
 const HOST = "https://www.nivod.cc";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36";
 const PLACEHOLDER = "https://image.tmdb.org/t/p/w600_and_h900_bestv2/placeholder.jpg";

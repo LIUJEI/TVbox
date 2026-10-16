@@ -147,7 +147,7 @@ class Spider(Spider):
                 'vod_year': v.get('lastUpdate'),
                 'vod_remarks': v.get('rc_title'),
                 'vod_actor': v.get('_personNameStr'),
-                'vod_content':'【琉🔹璃❤广告勿信👉剧情】📢'+ v.get('showdesc'),
+                'vod_content':'【琉🔹芸❤广告勿信👉剧情】📢'+ v.get('showdesc'),
                 'vod_play_from': '优酷',
                 'vod_play_url': ''
             }

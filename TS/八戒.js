@@ -3,12 +3,7 @@
 const DOMAIN_CFG = "http://osstexll.oss-rg-china-mainland.aliyuncs.com/domainPath.json";
 const DEVICE_ID = "2d590b9842d064a1";
 const PLAY_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1";
-const DESC_PREFIX = "【琉🔹芸❤广告勿信👉剧情】📢";
-function withPrefix(s) {
-    s = s || "";
-    if (!s || s.startsWith(DESC_PREFIX)) return s;
-    return DESC_PREFIX + s;
-}
+
 let HOST = "";
 let USERID = "";
 let TOKEN = "";
@@ -293,7 +288,7 @@ async function detail(ids) {
             vod_id: String(d2.id || videoId),
             vod_name: d2.name || data.name || "未知影片",
             vod_pic: d2.cover || data.cover || "",
-            vod_content: d2.introduce || data.introduce || "",
+            vod_content:"【琉🔹芸❤广告勿信👉剧情】📢" + d2.introduce || data.introduce || "",
             vod_year: d2.year || data.year || "",
             vod_area: d2.area || data.area || "",
             vod_remarks: "",

@@ -190,7 +190,7 @@ async function detail(ids) {
         vod_remarks: divText(html, "updateTxt"),
         vod_actor: divText(html, "actors"),
         vod_director: divText(html, "director"),
-        vod_content: divText(html, "show-desc")
+        vod_content:"【琉🔹芸❤广告勿信👉剧情】📢" + divText(html, "show-desc")
     };
 
     // 剧集: div#list-jj > a

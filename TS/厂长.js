@@ -1,7 +1,8 @@
-// 厂长影视 hebeigoogle.com —— 由 厂长.py 移植为 qjs 单文件（与 LiuLi.js 同引擎：export default + 全局 req）
+
+// 厂长影视 (hebeigoogle.com 官方API) - 琉芸JS 版
 // 纯 HTML 站：lxml xpath 已改写为正则解析；播放页提取 var player_aaaa JSON
 const host = 'https://www.hebeigoogle.com';
-const DESC_PREFIX = '【琉🔹璃❤广告勿信👉剧情】📢';
+const DESC_PREFIX = '【琉🔹芸❤广告勿信👉剧情】📢';
 const VIDEO_RE = /\.(m3u8|mp4|flv|avi|mkv|mov)(\?|$)/i;
 const HEAD = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',

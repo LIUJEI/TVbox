@@ -240,7 +240,7 @@ function buildVod(vdata, actors, plist, ylist, names) {
         vod_area: d.area_name || "",
         vod_remarks: d.holly_online_time || d.hotval || "",
         vod_actor: actors.join(","),
-        vod_content: "【琉🔹璃❤广告勿信👉剧情】📢" + (d.cover_description || ""),
+        vod_content: "【琉🔹芸❤广告勿信👉剧情】📢" + (d.cover_description || ""),
         vod_play_from: names.join("$$$"),
         vod_play_url: urls.join("$$$")
     };

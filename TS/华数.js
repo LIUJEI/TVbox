@@ -166,6 +166,17 @@ function pickPic(vod) {
     return vod.hPic || vod.vPic || vod.poster || vod.coverImg || "";
 }
 
+// QuickJS 无 URLSearchParams, 手动拼 query
+function buildQuery(obj) {
+    const parts = [];
+    for (const k in obj) {
+        if (obj[k] !== undefined && obj[k] !== null) {
+            parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(obj[k]));
+        }
+    }
+    return parts.join("&");
+}
+
 // ===================== TVBox接口 =====================
 async function init(ext) {
     console.log("初始化爬虫:", appConfig.siteName);
@@ -246,7 +257,7 @@ async function category(tid, pg, filter, extend) {
     extend = extend || {};
     try {
         const sign = await getSign();
-        const params = new URLSearchParams({
+        const qs = buildQuery({
             functionName: "getNewsSearchedByCondition",
             nodeId: tid,
             nodeTag: extend["类型"] || "全部",
@@ -258,7 +269,7 @@ async function category(tid, pg, filter, extend) {
             keyword: "",
             siteId: appConfig.siteId
         });
-        const res = await req(`${appConfig.searchUrl}?${params}`, {
+        const res = await req(`${appConfig.searchUrl}?${qs}`, {
             method: "GET",
             headers: getCommonHeaders(sign),
             timeout: 20000
@@ -283,14 +294,14 @@ async function detail(id) {
         const parts = String(id).split("@");
         if (parts.length < 2) return JSON.stringify({ list: [] });
         const sign = await getSign();
-        const params = new URLSearchParams({
+        const qs = buildQuery({
             siteId: appConfig.siteId,
             functionName: "getCurrentNews",
             nodeId: parts[0],
             newsId: parts[1],
             platform: "web"
         });
-        const res = await req(`${appConfig.detailUrl}?${params}`, {
+        const res = await req(`${appConfig.detailUrl}?${qs}`, {
             method: "GET",
             headers: getCommonHeaders(sign),
             timeout: 20000
@@ -363,7 +374,7 @@ async function search(wd, quick, page) {
     page = page || 1;
     try {
         const sign = await getSign();
-        const params = new URLSearchParams({
+        const qs = buildQuery({
             functionName: "getNewsSearched",
             searchNewsType: "3,4,5",
             keyword: wd,
@@ -371,7 +382,7 @@ async function search(wd, quick, page) {
             page: String(page),
             siteId: appConfig.siteId
         });
-        const res = await req(`${appConfig.searchUrl}?${params}`, {
+        const res = await req(`${appConfig.searchUrl}?${qs}`, {
             method: "GET",
             headers: getCommonHeaders(sign),
             timeout: 20000

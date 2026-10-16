@@ -1,6 +1,7 @@
+// 茶杯狐影视 (www.cupfox.in 官方API) - 琉芸JS 版
 const HOST = "https://www.cupfox.in";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36";
-const DESC_PREFIX = "【琉🔹璃❤广告勿信👉剧情】📢";
+const DESC_PREFIX = "【琉🔹芸❤广告勿信👉剧情】📢";
 
 const classes = [
     { type_id: "tv", type_name: "电视剧" },

@@ -1,3 +1,4 @@
+// 华数TV (www.wasu.cn 官方API) - 琉芸JS 版
 const appConfig = {
     siteName: "华数",
     indexUrl: "https://www.wasu.cn",

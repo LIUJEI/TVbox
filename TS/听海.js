@@ -1,3 +1,4 @@
+// 酷我音乐 (wapi.kuwo.cn 官方API) - 琉芸JS 版
 let siteName = '听海',
     siteKey = '',
     siteType = 0;

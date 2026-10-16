@@ -1,4 +1,4 @@
-// 极速追剧 TVBox 爬虫（由 极速追剧.py 转换）
+// 极速追剧 TVBox 爬虫（ jisuzhuiju.com 官方API - 琉芸JS 版）
 // 自定义 PHP 站（非 MacCMS），服务端渲染 + 播放解析接口，无签名。
 // HOST: https://jisuzhuiju.com
 const HOST = "https://jisuzhuiju.com";

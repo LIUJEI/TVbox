@@ -3,7 +3,7 @@
 // 播放链：原始地址 → /admin/jiexi.php 解析（可选）→ 直链 parse:0
 
 let host = '', jiexi = '', playua = '', key = '', iv = '';
-const headers = { 'User-Agent': 'okhttp/4.12.0', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip' };
+const headers = { 'User-Agent': 'okhttp/4.12.0', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'identity' };
 
 function init(ext) {
   try {
@@ -22,8 +22,8 @@ function init(ext) {
     // 若 host 非标准 URL，可能是 API 网关地址，需请求获取真实 server.url
     if (host && !/^https?:\/\/[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*(:\d+)?\/?$/.test(host)) {
       try {
-        const r = req(host, { headers: { 'User-Agent': 'XinJieApp/1.0', 'Accept-Encoding': 'gzip', 'cache-control': 'no-cache' }, timeout: 10000 });
-        const j = JSON.parse(r.content);
+        const r = req(host, { headers: { 'User-Agent': 'XinJieApp/1.0', 'Accept-Encoding': 'identity', 'cache-control': 'no-cache' }, timeout: 10000 });
+        const j = JSON.parse(maybeGunzip(r.content));
         host = j.server && j.server.url ? j.server.url : host;
       } catch (e) {}
     }
@@ -39,7 +39,7 @@ function init(ext) {
 function home(filter) {
   if (!host) return JSON.stringify({ class: [], list: [] });
   const r = req(host + '/admin/duanjuc.php?page=1&limit=30', { headers, timeout: 15000 });
-  const resp = JSON.parse(r.content);
+  const resp = JSON.parse(maybeGunzip(r.content));
   let data = resp.data;
   if (isEncrypted(resp)) {
     data = JSON.parse(decrypt(data)).data;
@@ -58,7 +58,7 @@ function category(tid, pg, filter, extend) {
   if (!host) return JSON.stringify({ list: [], pagecount: 0 });
   pg = parseInt(pg) || 1;
   const r = req(host + '/admin/duanjusy.php?limit=20&page=' + pg + '&type_id=' + tid, { headers, timeout: 15000 });
-  const j = JSON.parse(r.content);
+  const j = JSON.parse(maybeGunzip(r.content));
   let data = j.data;
   let pagecount = 1;
   if (isEncrypted(j)) {
@@ -77,7 +77,7 @@ function search(wd, quick, pg) {
   if (!host) return JSON.stringify({ list: [], pagecount: 0 });
   pg = parseInt(pg) || 1;
   const r = req(host + '/admin/duanjusy.php?suggest=' + encodeURIComponent(wd) + '&limit=20&page=' + pg, { headers, timeout: 15000 });
-  const j = JSON.parse(r.content);
+  const j = JSON.parse(maybeGunzip(r.content));
   let data = j.data;
   let pagecount = 1;
   if (isEncrypted(j)) {
@@ -95,7 +95,7 @@ function search(wd, quick, pg) {
 function detail(tid) {
   if (!host) return JSON.stringify({ list: [] });
   const r = req(host + '/admin/duanju.php?vod_id=' + tid, { headers, timeout: 15000 });
-  const j = JSON.parse(r.content);
+  const j = JSON.parse(maybeGunzip(r.content));
   let data = j.data;
   if (isEncrypted(j)) {
     data = JSON.parse(decrypt(data)).data;
@@ -134,9 +134,9 @@ function play(flag, id, vipFlags) {
   if (!host) return JSON.stringify({ parse: isWebPage(raw_url) ? 1 : 0, url: raw_url, header: { 'User-Agent': playua } });
   if (jiexi) {
     try {
-      const h2 = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip' };
+      const h2 = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'identity' };
       const r = req(host + '/admin/jiexi.php?url=' + encodeURIComponent(raw_url) + '&source=' + play_from, { headers: h2, timeout: 15000 });
-      const j = JSON.parse(r.content);
+      const j = JSON.parse(maybeGunzip(r.content));
       let data = j;
       if (isEncrypted(j)) {
         data = JSON.parse(decrypt(j.data));
@@ -158,6 +158,122 @@ function isWebPage(u) {
 // encrypted 字段兼容数字1/布尔true/字符串"1"（原 Python '== 1' 在 Python 中 True==1 成立）
 function isEncrypted(j) {
   return !!j && (j.encrypted === 1 || j.encrypted === true || j.encrypted === '1');
+}
+
+// gzip 兜底：部分 req 桥接层拿到 gzip 二进制不解压，检测到魔数 1F 8B 时本地解压
+function maybeGunzip(content) {
+  if (!content || content.length < 18) return content;
+  if (content.charCodeAt(0) !== 0x1F || content.charCodeAt(1) !== 0x8B) return content;
+  try {
+    const bytes = [];
+    for (let i = 0; i < content.length; i++) bytes.push(content.charCodeAt(i) & 0xFF);
+    let off = 10;
+    const flg = bytes[3];
+    if (flg & 4) { const xlen = bytes[off] | (bytes[off + 1] << 8); off += 2 + xlen; }
+    if (flg & 8) { while (bytes[off] !== 0) off++; off++; }
+    if (flg & 16) { while (bytes[off] !== 0) off++; off++; }
+    if (flg & 2) off += 2;
+    return utf8Decode(rawInflate(bytes, off));
+  } catch (e) { return content; }
+}
+
+// 纯 JS raw deflate 解压（puff 算法）
+function rawInflate(src, startOff) {
+  let pos = startOff;
+  let bitbuf = 0, bitcnt = 0;
+  const out = [];
+  function bits(n) {
+    while (bitcnt < n) {
+      if (pos >= src.length) throw 'inflate EOF';
+      bitbuf |= src[pos++] << bitcnt;
+      bitcnt += 8;
+    }
+    const v = bitbuf & ((1 << n) - 1);
+    bitbuf = Math.floor(bitbuf / Math.pow(2, n));
+    bitcnt -= n;
+    return v;
+  }
+  const LEN_BASE = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+  const LEN_EXT = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  const DIST_BASE = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+  const DIST_EXT = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  function huffBuild(lengths) {
+    const count = new Array(16).fill(0);
+    for (let i = 0; i < lengths.length; i++) count[lengths[i]]++;
+    count[0] = 0;
+    const offs = new Array(17).fill(0);
+    for (let i = 1; i < 16; i++) offs[i + 1] = offs[i] + count[i];
+    const sym = new Array(lengths.length);
+    for (let i = 0; i < lengths.length; i++) if (lengths[i]) sym[offs[lengths[i]]++] = i;
+    return { count, sym };
+  }
+  function huffDec(h) {
+    let code = 0, first = 0, index = 0;
+    for (let len = 1; len <= 15; len++) {
+      code |= bits(1);
+      const cnt = h.count[len];
+      if (code - first < cnt) return h.sym[index + (code - first)];
+      index += cnt;
+      first = (first + cnt) << 1;
+      code <<= 1;
+    }
+    throw 'inflate bad code';
+  }
+  const CLC_ORDER = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+  let fixedLit = null, fixedDist = null;
+  let last = 0;
+  while (!last) {
+    last = bits(1);
+    const type = bits(2);
+    if (type === 0) {
+      bitbuf = 0; bitcnt = 0;
+      const len = src[pos] | (src[pos + 1] << 8);
+      pos += 4;
+      for (let i = 0; i < len; i++) out.push(src[pos++]);
+    } else if (type === 1 || type === 2) {
+      let litH, distH;
+      if (type === 1) {
+        if (!fixedLit) {
+          const ll = new Array(288);
+          for (let i = 0; i < 144; i++) ll[i] = 8;
+          for (let i = 144; i < 256; i++) ll[i] = 9;
+          for (let i = 256; i < 280; i++) ll[i] = 7;
+          for (let i = 280; i < 288; i++) ll[i] = 8;
+          fixedLit = huffBuild(ll);
+          fixedDist = huffBuild(new Array(32).fill(5));
+        }
+        litH = fixedLit; distH = fixedDist;
+      } else {
+        const HLIT = bits(5) + 257, HDIST = bits(5) + 1, HCLEN = bits(4) + 4;
+        const clLen = new Array(19).fill(0);
+        for (let i = 0; i < HCLEN; i++) clLen[CLC_ORDER[i]] = bits(3);
+        const clH = huffBuild(clLen);
+        const lens = [];
+        while (lens.length < HLIT + HDIST) {
+          const s = huffDec(clH);
+          if (s < 16) lens.push(s);
+          else if (s === 16) { const r = bits(2) + 3, v = lens[lens.length - 1]; for (let i = 0; i < r; i++) lens.push(v); }
+          else if (s === 17) { const r = bits(3) + 3; for (let i = 0; i < r; i++) lens.push(0); }
+          else { const r = bits(7) + 11; for (let i = 0; i < r; i++) lens.push(0); }
+        }
+        litH = huffBuild(lens.slice(0, HLIT));
+        distH = huffBuild(lens.slice(HLIT, HLIT + HDIST));
+      }
+      for (;;) {
+        const s = huffDec(litH);
+        if (s < 256) out.push(s);
+        else if (s === 256) break;
+        else {
+          const li = s - 257;
+          const len = LEN_BASE[li] + bits(LEN_EXT[li]);
+          const ds = huffDec(distH);
+          const dist = DIST_BASE[ds] + bits(DIST_EXT[ds]);
+          for (let i = 0; i < len; i++) out.push(out[out.length - dist]);
+        }
+      }
+    } else throw 'inflate bad type';
+  }
+  return out;
 }
 
 // AES-256-CBC 解密（key 不足32位补'0'，iv 16字节）

@@ -1,4 +1,4 @@
-// 青柠影院 TVBox QuickJS 爬虫（由 jak0099/dr js/影视/青柠影院.js mxpro 规则转换）
+// 青柠影院 TVBox QuickJS 爬虫（琉芸JS版）
 // 站点：https://www.hspf520.com（苹果CMS 青柠定制模板，详情 /vod/{id}/，播放 /go/{id}/{sid}-{nid}.html）
 // 播放链：播放页 player_aaaa（encrypt 0/1/2）→ 明文直链 parse:0，失败回退 parse:1 内置嗅探
 const HOST = 'https://www.hspf520.com';

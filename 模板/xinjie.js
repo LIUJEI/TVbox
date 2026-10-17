@@ -39,8 +39,9 @@ function init(ext) {
 function home(filter) {
   if (!host) return JSON.stringify({ class: [], list: [] });
   const r = req(host + '/admin/duanjuc.php?page=1&limit=30', { headers, timeout: 15000 });
-  let data = JSON.parse(r.content).data;
-  if (JSON.parse(r.content).encrypted === 1) {
+  const resp = JSON.parse(r.content);
+  let data = resp.data;
+  if (isEncrypted(resp)) {
     data = JSON.parse(decrypt(data)).data;
   }
   const classes = [], videos = [];
@@ -60,7 +61,7 @@ function category(tid, pg, filter, extend) {
   const j = JSON.parse(r.content);
   let data = j.data;
   let pagecount = 1;
-  if (j.encrypted === 1) {
+  if (isEncrypted(j)) {
     const d1 = JSON.parse(decrypt(data));
     data = d1.data;
     pagecount = d1.pagination ? d1.pagination.total_pages : 1;
@@ -79,7 +80,7 @@ function search(wd, quick, pg) {
   const j = JSON.parse(r.content);
   let data = j.data;
   let pagecount = 1;
-  if (j.encrypted === 1) {
+  if (isEncrypted(j)) {
     const d1 = JSON.parse(decrypt(data));
     data = d1.data;
     pagecount = d1.pagination ? d1.pagination.total_pages : 1;
@@ -96,10 +97,11 @@ function detail(tid) {
   const r = req(host + '/admin/duanju.php?vod_id=' + tid, { headers, timeout: 15000 });
   const j = JSON.parse(r.content);
   let data = j.data;
-  if (j.encrypted === 1) {
+  if (isEncrypted(j)) {
     data = JSON.parse(decrypt(data)).data;
   }
-  jiexi = data.jiexi || '';
+  const jx = data.jiexi || '';
+  jiexi = (typeof jx === 'string' && jx.startsWith('http')) ? jx : '';
   const play_from = [], play_urls = [];
   for (const source of (data.play_sources || [])) {
     play_from.push(source.name + ' (' + source.source_key + ')');
@@ -129,39 +131,39 @@ function play(flag, id, vipFlags) {
   const parts = id.split('@');
   const play_from = parts[0];
   const raw_url = parts.slice(1).join('@');
-  if (!host) return JSON.stringify({ parse: 0, url: raw_url, header: { 'User-Agent': playua } });
+  if (!host) return JSON.stringify({ parse: isWebPage(raw_url) ? 1 : 0, url: raw_url, header: { 'User-Agent': playua } });
   if (jiexi) {
     try {
       const h2 = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip' };
       const r = req(host + '/admin/jiexi.php?url=' + encodeURIComponent(raw_url) + '&source=' + play_from, { headers: h2, timeout: 15000 });
       const j = JSON.parse(r.content);
       let data = j;
-      if (j.encrypted === 1) {
+      if (isEncrypted(j)) {
         data = JSON.parse(decrypt(j.data));
       }
       const play_url = data.url || raw_url;
       const url = play_url.startsWith('http') ? play_url : raw_url;
       const ua = data.UA || playua;
-      return JSON.stringify({ jx: '0', parse: '0', url, header: { 'User-Agent': ua } });
+      return JSON.stringify({ jx: '0', parse: isWebPage(url) ? '1' : '0', url, header: { 'User-Agent': ua } });
     } catch (e) {}
   }
-  return JSON.stringify({ jx: '0', parse: '0', url: raw_url, header: { 'User-Agent': playua } });
+  return JSON.stringify({ jx: '0', parse: isWebPage(raw_url) ? '1' : '0', url: raw_url, header: { 'User-Agent': playua } });
+}
+
+// 网页地址（.html）不是直链，需 parse:1 走壳内置嗅探，否则播放器拿到 HTML 空白
+function isWebPage(u) {
+  return /\.html?([?#]|$)/i.test(u || '');
+}
+
+// encrypted 字段兼容数字1/布尔true/字符串"1"（原 Python '== 1' 在 Python 中 True==1 成立）
+function isEncrypted(j) {
+  return !!j && (j.encrypted === 1 || j.encrypted === true || j.encrypted === '1');
 }
 
 // AES-256-CBC 解密（key 不足32位补'0'，iv 16字节）
 function decrypt(str, k, v) {
   k = k || key; v = v || iv;
   k = k.padEnd(32, '0');
-  // QuickJS 无原生 crypto，用内置 aesX（若环境支持）或纯 JS 实现
-  // FongMi TVBox 暴露 aesX(mode,encrypt,input,inBase64,key,iv,outBase64)
-  try {
-    if (typeof aesX === 'function') {
-      // mode: 0=CBC, encrypt: 0=decrypt, inBase64: 1, outBase64: 0
-      const plain = aesX(0, 0, str, 1, k, v, 0);
-      return plain;
-    }
-  } catch (e) {}
-  // 纯 JS AES-256-CBC 解密 fallback
   return aesCbcDecrypt(str, k, v);
 }
 

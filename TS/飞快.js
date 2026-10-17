@@ -1,4 +1,4 @@
-// 飞快 TVBox QuickJS 爬虫（由 gitee lyun_1_0/TS TY/飞快.py 转换）
+// 飞快 TVBox QuickJS 爬虫（琉芸JS版）
 // 站点：https://feikuai.tv（苹果CMS mxpro 模板，网盘 push:// 推送线路特色）
 // 播放链：播放页 player_aaaa（encrypt 0/1/2）→ m3u8 直链 parse:0，失败回退 parse:1 内置嗅探；网盘线路 push:// 直推
 const HOST = 'https://feikuai.tv';

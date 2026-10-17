@@ -45,19 +45,13 @@ RR_IV = b'b1da7878016e4e2b'
 RR_REF = 'https://mh.yichengwlkj.com/'
 RR_UA = ('Mozilla/5.0 (Linux; Android 16; PJX110) AppleWebKit/537.36 '
          '(KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36')
-AREA_C = [{'n': '全部', 'v': ''}, {'n': '大陆', 'v': '大陆'},
-          {'n': '香港', 'v': '香港'}, {'n': '台湾', 'v': '台湾'},
-          {'n': '美国', 'v': '美国'}, {'n': '韩国', 'v': '韩国'},
-          {'n': '日本', 'v': '日本'}, {'n': '英国', 'v': '英国'},
-          {'n': '泰国', 'v': '泰国'}]
-ORDER_C = [{'n': '最新', 'v': '最新'}, {'n': '最热', 'v': '最热'},
-           {'n': '评分', 'v': '评分'}]
 FILTERS = {}
 for _t in CATES:
     if _t[2] == 'c':
-        FILTERS[_t[1]] = [{'key': 'area', 'name': '地区', 'value': AREA_C},
-                          {'key': 'vodOrderBy', 'name': '排序',
-                           'value': ORDER_C}]
+        FILTERS[_t[1]] = [{'key': 'vodOrderBy', 'name': '排序',
+                           'value': [{'n': '最新', 'v': '最新'},
+                                     {'n': '最热', 'v': '最热'},
+                                     {'n': '评分', 'v': '评分'}]}]
 FILTERS['117'] = [{'key': 'grp', 'name': '分组',
                    'value': [{'n': '全部', 'v': ''},
                              {'n': '4K大片', 'v': '4K大片'},
@@ -287,8 +281,6 @@ class Spider(_Base):
         page = int(pg) if str(pg).isdigit() else 1
         mode = CATE_BY_ID.get(str(tid), ('', 'c'))[1]
         ex = extend or {}
-        if isinstance(ex, str):
-            ex = dict(urllib.parse.parse_qsl(ex))
         try:
             if mode == 't':
                 if str(tid) == '117':
@@ -323,9 +315,6 @@ class Spider(_Base):
             else:
                 kvs = {'pagesize': '21', 'typeId1': str(tid), 'page': str(page),
                        'vodOrderBy': ex.get('vodOrderBy', '最新')}
-                area = ex.get('area', '')
-                if area:
-                    kvs['vodArea'] = area
                 vids = self._v5list(self._post('/api/proto/v5/drama/category', kvs))
             pc = 1 if str(tid) == '117' else 9999
             return {'list': vids, 'page': page, 'pagecount': pc, 'limit': 21,
@@ -391,7 +380,7 @@ class Spider(_Base):
                               'vod_remarks': head.get(26, ''),
                               'vod_actor': head.get(25, ''),
                               'vod_director': head.get(12, ''),
-                              'vod_content': head.get(6, ''),
+                              'vod_content':'【琉🔹芸❤广告勿信👉剧情】📢'+ head.get(6, ''),
                               'vod_play_from': '$$$'.join(order),
                               'vod_play_url': '$$$'.join(
                                   '#'.join(line[k]) for k in order)}]}

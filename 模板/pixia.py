@@ -70,7 +70,7 @@ class Spider(Spider):
         videos.append({
             'vod_id': data3.get('vod_id'),
             'vod_name': data3.get('vod_name'),
-            'vod_content':'【琉🔹璃❤广告勿信👉剧情】📢'+ data3.get('vod_content'),
+            'vod_content':'【琉🔹芸❤广告勿信👉剧情】📢'+ data3.get('vod_content'),
             'vod_remarks': data3.get('vod_remarks'),
             'vod_director': data3.get('vod_director'),
             'vod_actor': data3.get('vod_actor'),

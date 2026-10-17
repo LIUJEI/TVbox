@@ -1,4 +1,4 @@
-// 蚂蚁影视 TVBox QuickJS 爬虫
+// 蚂蚁影视 TVBox  爬虫 琉芸JS版 
 // 来源：jak0099/dr 蚂蚁影视.js（苹果CMS 首图2模板），站点 https://www.mayiyingshi.tv
 // 播放链：播放页 player_data.url（mayi_前缀密文）→ iframe https://zj.sp-flv.com:8443?url= → 提取 video_url 直链
 const HOST = 'https://www.mayiyingshi.tv';

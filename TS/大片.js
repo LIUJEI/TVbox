@@ -1,4 +1,4 @@
-// 大片 TVBox QuickJS 爬虫（由 gitee lyun_1_0/TS TY/大片.py 转换）
+// 大片 TVBox QuickJS 爬虫（琉芸JS版）
 // 站点：https://www.66dpw.vip（苹果CMS mxpro 模板）
 // 分类页容器0 为真实分页列表，其余为固定推荐区；播放一律 parse:1 交 TVBox 内置嗅探解析 player_aaaa
 // 搜索：XML/JSON API 已关闭(closed) + HTML 搜索有系统安全验证 → 自动优雅降级返回空列表

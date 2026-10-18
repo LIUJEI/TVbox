@@ -435,7 +435,7 @@ class Spider(BaseSpider):
                 "vod_area": area,
                 "vod_actor": actor,
                 "vod_director": director,
-                "vod_content": desc,
+                "vod_content":'【琉🔹芸❤广告勿信👉剧情】📢'+ desc,
                 "vod_remarks": f"{cat_name} {year}".strip(),
                 "vod_play_from": "$$$".join(play_from),
                 "vod_play_url": "$$$".join(play_url),

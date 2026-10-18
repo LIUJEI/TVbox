@@ -1,4 +1,4 @@
-// 加菲猫影视 (菲猫.py v2.1) - maccms + 海螺模板(Conch v3.5) HTML 解析
+// 加菲猫影视 (菲猫.py v2.1) - maccms + 海螺模板(Conch v3.5) HTML 解析（琉芸JS版）
 // 播放: player_aaaa/player_data JSON; encrypt:1 unquote, encrypt:2 AES-128-ECB
 // 剧集ID格式: {vid}___{sid}___{nid} -> /vplay/{vid}-{sid}-{nid}.html
 

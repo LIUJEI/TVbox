@@ -1,6 +1,6 @@
 /**
- * 蝴蝶影视 TVBox QuickJS 爬虫
- * 移植自 蝴蝶.py：12 路采集 API 聚合 + 4 路解析器链 + 跨源线路聚合 + 画质分级排序
+ * 蝴蝶影视 TVBox QuickJS 爬虫（琉芸JS版）
+ * 12 路采集 API 聚合 + 4 路解析器链 + 跨源线路聚合 + 画质分级排序
  * QuickJS 无线程，跨源搜索/聚合改为按画质优先级顺序串行探测，凑满 9 条线路即止
  * ext 可传 JSON 字符串：{"site":"源名","sort":"quality|playable"}
  */

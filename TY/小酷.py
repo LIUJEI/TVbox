@@ -131,7 +131,7 @@ class Spider(Spider):
         videos.append({
             "vod_id": str(info.get('id', album_id)),
             "vod_remarks": f"共{info.get('total', 0)}集",
-            "vod_content": sub_title or info.get('title', ''),
+            "vod_content":'【琉🔹芸❤广告勿信👉剧情】📢'+ sub_title or info.get('title', ''),
             "vod_play_from": xianlu,
             "vod_play_url": bofang
         })

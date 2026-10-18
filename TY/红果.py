@@ -3648,7 +3648,7 @@ def _item(x):
         "vod_name": name,
         "vod_pic": pic,
         "vod_remarks": ("全%s集" % count) if count else "",
-        "vod_content": intro,
+        "vod_content":'【琉🔹芸❤广告勿信👉剧情】📢'+ intro,
     }
 
 def _cat_item(x):

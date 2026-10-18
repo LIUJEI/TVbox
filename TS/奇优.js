@@ -1,6 +1,6 @@
 /**
- * 奇优影院 TVBox QuickJS 爬虫
- * 移植自 奇优.py：单站 HTML 解析（stui 模板）+ 二级播放解析（iframe -> videoUrl / api.php）
+ * 奇优影院 TVBox QuickJS 爬虫（琉芸JS版）
+ * 单站 HTML 解析（stui 模板）+ 二级播放解析（iframe -> videoUrl / api.php）
  * 实站适配：
  *  1. 封面图位于 a 标签 style="background:url(...)"，原版 xpath 取不到，已补充提取
  *  2. 搜索 GET /search.php 会被 302 回首页，已改为 POST 表单提交

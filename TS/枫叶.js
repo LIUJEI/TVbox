@@ -300,9 +300,6 @@ async function home(filter) {
     await ensureHost();
     return JSON.stringify({
         class: [
-            { type_id: "/label/qq", type_name: "腾讯VIP精选" },
-            { type_id: "/label/bli", type_name: "B站VIP精选" },
-            { type_id: "/label/youku", type_name: "优酷VIP精选" },
             { type_id: "2", type_name: "电视剧" },
             { type_id: "1", type_name: "电影" },
             { type_id: "4", type_name: "动漫" },

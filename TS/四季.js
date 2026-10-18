@@ -1,7 +1,7 @@
 /**
- * 四季（1234影视）TVBox QuickJS 爬虫
+ * 四季（1234影视）TVBox QuickJS 爬虫（琉芸JS版）
  * 源站: https://www.1234sp.cc （镜像: qiushui.vip / qiushuitv.cn / qiushuiying.cn）
- * 移植自 四季.py：HTML 解析 + 滑块人形验证（搜索）+ iframe 双模式播放解析
+ * HTML 解析 + 滑块人形验证（搜索）+ iframe 双模式播放解析
  * ext 可传入自定义域名覆盖默认 HOST
  */
 

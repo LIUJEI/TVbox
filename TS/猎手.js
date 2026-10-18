@@ -1,4 +1,4 @@
-// 电影猎手  - QuickJS（琉芸JS版）
+ // 电影猎手  - QuickJS（琉芸JS版）
 // 签名: RSA-2048(JSON参数)->pack + HMAC-MD5(pack)->signature
 // 首页配置: AES-128-CBC 解密; host 从 domain_v5.json 动态获取
 // MD5 使用硬编码常量表(Math.sin 在不同 QuickJS 版本结果不一致)

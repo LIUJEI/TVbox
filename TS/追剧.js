@@ -1,4 +1,4 @@
-// 追剧影视(来看剧 zjuba) - maccms HTML 解析
+// 追剧影视(来看剧 zjuba) - maccms HTML 解析（琉芸JS版）
 // 源规则: 追剧影视.json (zjuba.vip 已迁移至 www.zjuba4.com)
 // 分类url: /index.php/vod/show/by/{by}/class/{class}/id/{cateId}/page/{catePg}.html
 // 播放: player_aaaa 直链解析, encrypt 非0回退 parse:1 嗅探

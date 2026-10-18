@@ -108,7 +108,8 @@ function fixHost(h) {
     return String(h).replace(/\/+$/, "");
 }
 // 顺序回退: 配置host优先, 再BASE_URLS, 返回第一个含 "code" 的响应
-function postAuto(path, body, contentType) {
+// 注意: data 必须传普通对象 + postType, 预序列化字符串 body 在 QuickJS req 中会丢失参数
+function postAuto(path, data, postType) {
     const urls = [];
     const h = fixHost(_host);
     if (urls.indexOf(h) < 0) urls.push(h);
@@ -117,8 +118,8 @@ function postAuto(path, body, contentType) {
     for (const u of urls) {
         try {
             const opts = { method: "POST", headers: { "User-Agent": UA }, timeout: TIMEOUT };
-            if (body != null) opts.data = body;
-            if (contentType) opts.headers["Content-Type"] = contentType;
+            if (data != null) opts.data = data;
+            if (postType) opts.postType = postType;
             const r = req(u + path, opts);
             last = (r && r.content) || "{}";
             if (last.indexOf('"code"') >= 0) return last;
@@ -148,8 +149,10 @@ function postForm(path, params) {
     const items = sortedEntries(params);
     const concat = items.map(kv => kv[0] + "=" + quotePlus(kv[1])).join("&");
     const ds = aesEcbEncB64(concat, AES_KEY);
-    const form = concat + "&datasign=" + quotePlus(ds);
-    return postAuto(path, form, "application/x-www-form-urlencoded");
+    const obj = {};
+    for (const kv of items) obj[kv[0]] = String(kv[1]);
+    obj.datasign = ds;
+    return postAuto(path, obj, "form");
 }
 function postJson(path, params) {
     params.timestamp = String(Math.floor(Date.now() / 1000));
@@ -159,7 +162,7 @@ function postJson(path, params) {
     const obj = {};
     for (const kv of items) obj[kv[0]] = kv[1];
     obj.datasign = ds;
-    return postAuto(path, JSON.stringify(obj), "application/json;charset=UTF-8");
+    return postAuto(path, obj, "json");
 }
 
 // ==================== 业务 ====================
@@ -243,7 +246,7 @@ function analysisUrl(sourceCode, pc) {
 }
 
 // ==================== TVBox 接口 ====================
-async function init(ext) {
+function init(ext) {
     if (ext) {
         const s = String(ext).trim();
         if (s.indexOf("http") === 0) _host = fixHost(s);
@@ -251,7 +254,7 @@ async function init(ext) {
     }
 }
 
-async function home(filter) {
+function home(filter) {
     const resp = postAuto("/api/v1/video/classifies", null, null);
     let data = [];
     try { data = JSON.parse(resp).data || []; } catch (e) {}
@@ -268,7 +271,7 @@ async function home(filter) {
     return JSON.stringify({ class: cls, filters: {} });
 }
 
-async function homeVod() {
+function homeVod() {
     // 原版 _reco: 推荐 = 分类 22016 第1页
     try {
         const c = doCategory("22016", "1", null);
@@ -276,7 +279,7 @@ async function homeVod() {
     } catch (e) {}
     // 降级: 第一个分类第1页
     try {
-        const h = JSON.parse(await home(false));
+        const h = JSON.parse(home(false));
         const cls = (h.class || []).filter(c => c.type_id !== String(LIVE_TYPE_ID));
         if (cls.length) {
             const c2 = doCategory(cls[0].type_id, "1", null);
@@ -286,7 +289,7 @@ async function homeVod() {
     return JSON.stringify({ list: [] });
 }
 
-async function category(tid, pg, filter, extend) {
+function category(tid, pg, filter, extend) {
     const tidS = String(tid);
     const page = parseInt(pg) || 1;
     if (page === 1) _catSeen[tidS] = {}; // 回到第1页重置记忆
@@ -296,7 +299,7 @@ async function category(tid, pg, filter, extend) {
     return JSON.stringify(res);
 }
 
-async function detail(ids) {
+function detail(ids) {
     const vid = Array.isArray(ids) ? ids[0] : ids;
     const data = fetchDetail(vid);
     if (!data || !data.id) return JSON.stringify({ list: [] });
@@ -333,7 +336,7 @@ async function detail(ids) {
     }] });
 }
 
-async function play(flag, id, vipFlags) {
+function play(flag, id, vipFlags) {
     const pid = String(id);
     const idx = pid.lastIndexOf("_");
     let vid = null, ep = 0;
@@ -378,7 +381,7 @@ async function play(flag, id, vipFlags) {
     return JSON.stringify({ parse: 0, url: "", header: { "User-Agent": UA } });
 }
 
-async function search(key, quick, pg) {
+function search(key, quick, pg) {
     key = String(key || "").trim().replace(/^["']+|["']+$/g, "");
     if (!key) return JSON.stringify({ page: 1, pagecount: 0, limit: 20, total: 0, list: [] });
     if (key.indexOf("%") >= 0) {

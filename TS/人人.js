@@ -1,4 +1,4 @@
-// 小苹果 (122.228.193.211:18008) - QuickJS 版 (原 小苹果.py)
+// 人人 (122.228.193.211:18008) - QuickJS 版 (琉芸js版)
 // 原生App协议: protobuf + AES-128/256 + RSA + HMAC-SHA256, 全部纯JS实现
 // 依赖 TVBox req 能力: postType:"base64" (二进制body), buffer:2 (base64响应)
 

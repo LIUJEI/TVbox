@@ -156,7 +156,7 @@ class Spider(Spider):
             "vod_id": did,
             "vod_name": title_tag.get_text(strip=True) if title_tag else '',
             "vod_pic": pic_tag.get('data-original', '') if pic_tag else '',
-            "vod_content": content_tag.get_text(strip=True) if content_tag else '',
+            "vod_content":'【琉🔹芸❤广告勿信👉剧情】📢'+ content_tag.get_text(strip=True) if content_tag else '',
             "vod_play_from": '花生短剧',
             "vod_play_url": "#".join(play_urls)
         })

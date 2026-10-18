@@ -338,7 +338,7 @@ class Spider(Spider):
         videos.append({
             "vod_id": did,
             "vod_remarks": remarks,
-            "vod_content": content,
+            "vod_content":'【琉🔹芸❤广告勿信👉剧情】📢'+ content,
             "vod_play_from": xianlu,
             "vod_play_url": bofang
         })

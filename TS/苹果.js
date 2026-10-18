@@ -1,4 +1,4 @@
-// 小苹果 (苹果.py v1.0.0.3) - QuickJS （琉芸JS版）
+ // 小苹果 (苹果.py v1.0.0.3) - QuickJS （琉芸JS版）
 // 原生App协议: protobuf + AES-128/256 + RSA(BigInt), 纯JS实现
 // host 从腾讯云COS配置动态获取; 加密核心与已验证的人人.js一致(同密钥同服务端)
 // 二进制POST: body传Latin-1字符串, Content-Type带charset=ISO-8859-1; buffer:2收base64

@@ -2,7 +2,7 @@
 /*-----------------------JAR包接口&壁纸接口(可替换)-----------------------*/
 
   "warningText":"💕永久完全免费，切勿付费购买💕",  
-  "spider": "https://gitee.com/lyun_1_0/TS/raw/main/JAR/MX.jar;md5;838FBE72364335C3380C810C4BEEF2C7",
+  "spider": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/JAR/MX.jar;md5;838FBE72364335C3380C810C4BEEF2C7",
   "danmaku": "http://127.0.0.1:2525/danmu?name={name}&epid={episode}",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=AowuWapper&mode=2",
 
@@ -52,25 +52,25 @@
     "key": "dr_快映",
     "name": "🆚┃快映┃秒播",
     "type": 3,
-    "api": "https://gitee.com/lyun_1_0/TS/raw/main/YS/快映.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/快映.js"
 },
 {
     "key": "dr_咕噜",
     "name": "🆚┃咕噜┃秒播",
     "type": 3,
-    "api": "https://gitee.com/lyun_1_0/TS/raw/main/YS/咕噜.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/咕噜.js"
 },
 {
     "key": "dr_半日",
     "name": "🆚┃半日┃秒播",
     "type": 3,
-    "api": "https://gitee.com/lyun_1_0/TS/raw/main/YS/半日.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/半日.js"
 },
 {
     "key": "dr_剧圈",
     "name": "🆚┃剧圈┃秒播",
     "type": 3,
-    "api": "https://gitee.com/lyun_1_0/TS/raw/main/YS/剧圈.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/剧圈.js"
 },
 {
     "key": "dr_MTYY",
@@ -238,31 +238,31 @@
     "key": "dr_葫芦",
     "name": "🆚┃葫芦┃秒播",
     "type": 3,
-    "api": "https://gitee.com/lyun_1_0/TS/raw/main/YS/葫芦.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/葫芦.js"
 },
 {
     "key": "dr_蓝鸟",
     "name": "🆚┃蓝鸟┃秒播",
     "type": 3,
-    "api": "https://gitee.com/lyun_1_0/TS/raw/main/YS/蓝鸟.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/蓝鸟.js"
 },
 {
     "key": "dr_蓝鹰",
     "name": "🆚┃蓝鹰┃秒播",
     "type": 3,
-    "api": "https://gitee.com/lyun_1_0/TS/raw/main/YS/蓝鹰.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/蓝鹰.js"
 },
 {
     "key": "dr_好看",
     "name": "🆚┃好看┃秒播",
     "type": 3,
-    "api": "https://gitee.com/lyun_1_0/TS/raw/main/YS/好看.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/好看.js"
 },
 {
     "key": "dr_欣欣",
     "name": "🆚┃欣欣┃秒播",
     "type": 3,
-    "api": "https://gitee.com/lyun_1_0/TS/raw/main/YS/欣欣.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/欣欣.js"
 },
 {
     "key": "dr_豆花",

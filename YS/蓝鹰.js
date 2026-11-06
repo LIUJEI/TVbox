@@ -1,4 +1,4 @@
-// 蓝鹰秒播 (qijiappapi族) - QuickJS 独立版
+// 蓝鹰秒播 (qijiappapi族) - Quick琉芸JS 独立版
 // 由原 cat.js 通用引擎同步化重写, 配置已固化, 接口无需 ext
 // 协议: AES-128-CBC(key=iv) 加密通信, initV122 初始化, vodParse 解析链, 搜索滑块/验证码OCR回退
 
@@ -28,14 +28,13 @@ function b64enc(bytes) {
     }
     return out;
 }
+const B64REV = (function () { const t = {}; for (let i = 0; i < 64; i++) t[B64C[i]] = i; return t; })();
 function b64dec(s) {
-    const rev = {};
-    for (let i = 0; i < 64; i++) rev[B64C[i]] = i;
     s = String(s).replace(/[^A-Za-z0-9+/]/g, "");
     const out = [];
     let acc = 0, bits = 0;
     for (let i = 0; i < s.length; i++) {
-        acc = (acc << 6) | rev[s[i]];
+        acc = (acc << 6) | (B64REV[s.charAt(i)] | 0);
         bits += 6;
         if (bits >= 8) { bits -= 8; out.push((acc >> bits) & 255); }
     }
@@ -109,17 +108,22 @@ function aesMix(s) {
         s[3 + 4 * c] = (xtime(a[0]) ^ a[0]) ^ a[1] ^ a[2] ^ xtime(a[3]);
     }
 }
+// 预计算 GF(2^8) 乘法表, 避免每块重复计算
+const MUL9 = [], MUL11 = [], MUL13 = [], MUL14 = [];
+(function () {
+    for (let x = 0; x < 256; x++) {
+        const x2 = xtime(x), x4 = xtime(x2), x8 = xtime(x4);
+        MUL9[x] = x8 ^ x; MUL11[x] = x8 ^ x2 ^ x; MUL13[x] = x8 ^ x4 ^ x; MUL14[x] = x8 ^ x4 ^ x2;
+    }
+})();
 function aesInvMix(s) {
     for (let c = 0; c < 4; c++) {
-        const a = [s[4 * c], s[1 + 4 * c], s[2 + 4 * c], s[3 + 4 * c]];
-        const m9 = (x) => xtime(xtime(xtime(x))) ^ x;
-        const m11 = (x) => xtime(xtime(xtime(x))) ^ xtime(x) ^ x;
-        const m13 = (x) => xtime(xtime(xtime(x))) ^ xtime(xtime(x)) ^ x;
-        const m14 = (x) => xtime(xtime(xtime(x))) ^ xtime(xtime(x)) ^ xtime(x);
-        s[4 * c] = m14(a[0]) ^ m11(a[1]) ^ m13(a[2]) ^ m9(a[3]);
-        s[1 + 4 * c] = m9(a[0]) ^ m14(a[1]) ^ m11(a[2]) ^ m13(a[3]);
-        s[2 + 4 * c] = m13(a[0]) ^ m9(a[1]) ^ m14(a[2]) ^ m11(a[3]);
-        s[3 + 4 * c] = m11(a[0]) ^ m13(a[1]) ^ m9(a[2]) ^ m14(a[3]);
+        const i0 = 4 * c, i1 = 1 + 4 * c, i2 = 2 + 4 * c, i3 = 3 + 4 * c;
+        const a0 = s[i0], a1 = s[i1], a2 = s[i2], a3 = s[i3];
+        s[i0] = MUL14[a0] ^ MUL11[a1] ^ MUL13[a2] ^ MUL9[a3];
+        s[i1] = MUL9[a0] ^ MUL14[a1] ^ MUL11[a2] ^ MUL13[a3];
+        s[i2] = MUL13[a0] ^ MUL9[a1] ^ MUL14[a2] ^ MUL11[a3];
+        s[i3] = MUL11[a0] ^ MUL13[a1] ^ MUL9[a2] ^ MUL14[a3];
     }
 }
 function pkcs7pad(bytes) { const n = 16 - (bytes.length % 16), out = bytes.slice(); for (let i = 0; i < n; i++) out.push(n); return out; }
@@ -231,6 +235,19 @@ let homeInited = false;
 
 // ==================== 加解密封装 ====================
 function aesDecode(str) {
+    // 优先原生 aesX（Java 端解密，大报文比纯 JS 快很多）
+    if (typeof aesX === "function") {
+        const modes = ["AES/CBC/PKCS5Padding", "AES/CBC/PKCS7Padding"];
+        for (let i = 0; i < modes.length; i++) {
+            try {
+                const r = aesX(modes[i], false, String(str), true, key, iv, false);
+                if (r && typeof r === "string" && r.length) {
+                    const t = r.replace(/^\s+/, "").replace(/\s+$/, "");
+                    if (t.charAt(0) === "{" || t.charAt(0) === "[" || t.charAt(0) === '"') return r;
+                }
+            } catch (e) {}
+        }
+    }
     // base64密文 -> AES-CBC解密 -> utf8明文
     return utf8dec(aesCbcDec(utf8enc(key), utf8enc(iv), b64dec(str)));
 }

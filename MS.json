@@ -436,46 +436,28 @@
     "http://38.76.197.172:12521"]}
 },
 {
-    "key": "dr_腾迅",
-    "name": "🆚┃騰訊┃ TV",
+    "key": "dr_txvm",
+    "name": "🆚┃腾讯┃RTV",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/QQtv.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/QQtv.js"
 },
 {
-    "key": "dr_芒果",
-    "name": "🆚┃芒果┃ TV",
+    "key": "dr_iqiyi",
+    "name": "🆚┃奇艺┃RTV",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/MGtv.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/AQItv.js"
 },
 {
-    "key": "dr_奇异",
-    "name": "🆚┃奇藝┃ TV",
+    "key": "dr_MGtv",
+    "name": "🆚┃芒果┃RTV",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/AQItv.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/MGtv.js"
 },
 {
-    "key": "dr_优酷",
-    "name": "🆚┃優酷┃ TV",
+    "key": "dr_360",
+    "name": "🆚┃叁陆┃RTV",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/yKtv.py"
-},
-{
-    "key": "dr_哔哩视频",
-    "name": "🆚┃嗶哩┃ TV",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/bili.js"
- },
- {
-    "key": "dr_搜狗",
-    "name": "🆚┃搜狗┃ TV",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/SGtv.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/360.js"
 },
 {
     "key": "liuliys",

@@ -566,10 +566,12 @@
     "ext": "https://subocaiji.com/api.php/provide/vod/"
 },
 {
-    "key": "dr_皮虾",
-    "name": "🆑┃皮虾┃秒播",
+    "key": "t1_爱奇艺",
+    "name": "🍃爱奇艺┃采集",
     "type": 3,
-    "api": "https://gitee.com/lyun_1_0/TS/raw/main/YS/皮虾.js"
+    "api": "csp_CAiys",
+    "ext": "https://www.iqiyizyapi.com/api.php/provide/vod/?ac=list",
+    "style": {"type": "rect","ratio": 0.7}
 },
 {
     "key":"spider_2097848346373787648",

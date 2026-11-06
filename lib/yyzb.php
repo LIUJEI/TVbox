@@ -1,7 +1,6 @@
 🇨🇳魔盒公告🇨🇳,#genre#
-更新时间：2026.10.7,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$劉氏影業•IPV4K
-更新公告：看心情,https://gcalic.v.myalicdn.com/gc/wgw05_1/index.m3u8$劉氏影業•IPV4K
-湖南4K,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+更新时间：2026.11.07,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$劉氏影業•IPV4K
+更新公告：看心情,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8$劉氏影業•IPV4K
 苏州4K,https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8$劉氏影業•IPV4K
 河北4K,https://event.pull.hebtv.com:443/live/live101.m3u8$劉氏影業•IPV4K
 浙江4K,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8$劉氏影業•IPV4K

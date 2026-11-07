@@ -328,8 +328,7 @@
     "key": "开心影视",
     "name": "🆚┃开心┃影視",
     "type": 3,
-    "api": "csp_XBPQ",
-    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/开心.php"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/开心.js"
 },
 {
     "key": "dr_南瓜",

@@ -576,7 +576,7 @@
     "name": "🍃爱奇艺┃采集",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://www.iqiyizyapi.com/api.php/provide/vod/?ac=list"
+    "ext": "https://www.iqiyizyapi.com/api.php/provide/vod/"
 },
 {
     "key":"spider_2097848346373787648",

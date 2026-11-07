@@ -277,12 +277,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/爱影.js"
 },
 {
-    "key": "dr_66大片网",
-    "name": "🆚┃大片┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/大片.js"
-},
-{
     "key": "dr_fk",
     "name": "🆚┃飞快┃影視",
     "type": 3,
@@ -549,13 +543,6 @@
     "type": 3,
     "api": "csp_CAiys",
     "ext": "https://api.wujinapi.me/api.php/provide/vod/"
-},
-{
-    "key": "csp_金鹰资源",
-    "name": "🆑┃金鹰┃影院",
-    "type": 3,
-    "api": "csp_CAiys",
-    "ext": "https://jyzyapi.com/provide/vod/"
 },
 {
     "key": "csp_360资源",

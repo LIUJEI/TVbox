@@ -13,8 +13,8 @@ var INTRO_PREFIX = '【琉🔹芸❤广告勿信👉剧情】📢';
 var TIMEOUT = 20000; // 毫秒
 
 var CATEGORIES = [
-    { type_id: '1', type_name: '电影' },
     { type_id: '2', type_name: '电视剧' },
+    { type_id: '1', type_name: '电影' },
     { type_id: '3', type_name: '动漫' },
     { type_id: '4', type_name: '综艺' }
 ];

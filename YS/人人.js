@@ -1,7 +1,7 @@
-// 人人 (122.228.193.211:18008) - QuickJS 版 (琉芸js版)
+// ================== 人人视频 · TVBox QuickJS ==================
+// 源：人人视频 (122.228.193.211:18008) 
 // 原生App协议: protobuf + AES-128/256 + RSA + HMAC-SHA256, 全部纯JS实现
 // 依赖 TVBox req 能力: postType:"base64" (二进制body), buffer:2 (base64响应)
-
 // ==================== 基础编码 ====================
 const B64C = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 function b64enc(bytes) {

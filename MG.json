@@ -271,6 +271,12 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/豆花.js"
 },
 {
+    "key": "py_爱电影",
+    "name": "🍑爱电影[影][PY]",
+    "type": 3,
+    "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jak0099/dr/master/py/html/爱电影.py"
+},
+{
     "key": "dr_66大片网",
     "name": "🆚┃大片┃影視",
     "type": 3,

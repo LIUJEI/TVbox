@@ -173,8 +173,14 @@ const classList = [
     { type_id: "2", type_name: "电视剧" },
     { type_id: "3", type_name: "综艺" },
     { type_id: "4", type_name: "动漫" },
-    { type_id: "5", type_name: "热门短剧" }
+    { type_id: "5", type_name: "热门短剧" },
+    { type_id: "qq", type_name: "腾讯VIP精选" },
+    { type_id: "bli", type_name: "B站VIP精选" },
+    { type_id: "youku", type_name: "优酷VIP精选" }
 ];
+
+// VIP 精选标签页（HTML 分页，24 条/页，不受验证码墙影响）
+const LABELS = { qq: "腾讯VIP精选", bli: "B站VIP精选", youku: "优酷VIP精选" };
 
 function buildFilters() {
     const area = [{ n: "全部", v: "" }, { n: "大陆", v: "大陆" }, { n: "香港", v: "香港" }, { n: "台湾", v: "台湾" }, { n: "美国", v: "美国" }, { n: "韩国", v: "韩国" }, { n: "日本", v: "日本" }, { n: "泰国", v: "泰国" }, { n: "新加坡", v: "新加坡" }, { n: "马来西亚", v: "马来西亚" }, { n: "印度", v: "印度" }, { n: "英国", v: "英国" }, { n: "法国", v: "法国" }, { n: "加拿大", v: "加拿大" }, { n: "西班牙", v: "西班牙" }, { n: "俄罗斯", v: "俄罗斯" }, { n: "其它", v: "其它" }];
@@ -327,9 +333,63 @@ async function homeVod() {
     return JSON.stringify({ list: parseAjaxList(data) });
 }
 
+// VIP 精选标签页卡片解析（24 条/页，兼容两套模板）
+function parseLabelCards(html) {
+    const list = [], seen = {};
+    if (html.indexOf('class="public-list-box') >= 0) {
+        // 枫叶(cupfox)模板
+        const blocks = html.split('<div class="public-list-box');
+        for (let i = 1; i < blocks.length; i++) {
+            const b = blocks[i];
+            const m = b.match(/href="\/detail\/(\d+)\.html"[^>]*title="([^"]*)"/);
+            if (!m) continue;
+            const vid = m[1];
+            if (seen[vid]) continue;
+            seen[vid] = true;
+            const pic = (b.match(/<img[^>]*(?:data-src|src)="([^"]+)"/) || [])[1] || "";
+            const rm = b.match(/public-list-prb[^>]*>[\s\S]{0,80}?<i[^>]*>([^<]*)</);
+            list.push({ vod_id: vid, vod_name: stripTags(m[2]), vod_pic: fixPic(pic), vod_remarks: rm ? stripTags(rm[1]) : "" });
+        }
+        return list;
+    }
+    // zzztool 模板
+    const zblocks = html.split('<div class="module-card-item module-item">');
+    for (let i = 1; i < zblocks.length; i++) {
+        const b = zblocks[i];
+        const m = b.match(/href="\/detail\/(\d+)\.html"/);
+        if (!m) continue;
+        const vid = m[1];
+        if (seen[vid]) continue;
+        seen[vid] = true;
+        const nm = (b.match(/<strong>([\s\S]*?)<\/strong>/) || [])[1] || (b.match(/alt="([^"]*)"/) || [])[1] || "";
+        const pic = (b.match(/data-src="([^"]+)"/) || [])[1] || "";
+        const rm = b.match(/module-item-note">([^<]*)</);
+        list.push({ vod_id: vid, vod_name: stripTags(nm), vod_pic: fixPic(pic), vod_remarks: rm ? stripTags(rm[1]) : "" });
+    }
+    return list;
+}
+
+async function categoryLabel(slug, page) {
+    const html = await fetchText(baseUrl + "/label/" + slug + "/page/" + page + ".html", null, 12000);
+    if (!html) return JSON.stringify({ list: [], page: page, pagecount: page, limit: 24, total: 0 });
+    const list = parseLabelCards(html);
+    let pc = page;
+    const pm = html.match(/当前\s*\d+\s*\/\s*(\d+)\s*页/);
+    if (pm) pc = parseInt(pm[1], 10) || page;
+    else {
+        const nums = [], re = /\/label\/[a-z]+\/page\/(\d+)\.html/g;
+        let mm;
+        while ((mm = re.exec(html)) !== null) nums.push(parseInt(mm[1], 10));
+        if (nums.length) pc = Math.max.apply(null, nums);
+    }
+    return JSON.stringify({ list: list, page: page, pagecount: pc, limit: 24, total: 0 });
+}
+
 async function category(tid, pg, filter, extend) {
     await ensureHost();
     const page = parseInt(pg, 10) || 1;
+    const sid = String(tid || "").replace(/^\/label\//, "");
+    if (LABELS[sid]) return await categoryLabel(sid, page);
     const args = parseExt(extend);
     const useTid = args.class || String(tid || "1").replace(/^\/label\/?/, "") || "1";
     const needLocal = !!(args.area || args.year || args.lang || args.letter || args.sort);

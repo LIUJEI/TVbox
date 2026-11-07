@@ -185,6 +185,12 @@ function detail(ids) {
         }
     }
 
+    // 线路倒序: 原 线路1→5 调整为 线路5→1 (名与集数成对反转)
+    if (sources.length > 1) {
+        sources.reverse();
+        episodes.reverse();
+    }
+
     var vod = {
         vod_id: vid,
         vod_name: name,

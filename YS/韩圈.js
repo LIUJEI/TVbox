@@ -56,6 +56,18 @@ function parseItems(html) {
     return list;
 }
 
+// 线路优先级: 快播资源排第一, 其余保持页面原顺序
+function prioritizeLines(names, urls) {
+    const first = [], rest = [];
+    for (let i = 0; i < names.length; i++) {
+        const item = { name: names[i], url: urls[i] || "" };
+        if (String(names[i] || "").indexOf("快播资源") >= 0) first.push(item);
+        else rest.push(item);
+    }
+    const all = first.concat(rest);
+    return { from: all.map(x => x.name), url: all.map(x => x.url) };
+}
+
 function init(ext) {}
 
 async function home(filter) {
@@ -179,6 +191,8 @@ async function detail(ids) {
         }
     }
 
+    const ordered = prioritizeLines(playFrom, playUrl);
+
     return JSON.stringify({
         list: [{
             vod_id: id,
@@ -188,8 +202,8 @@ async function detail(ids) {
             vod_actor: actor,
             vod_year: year,
             vod_content:"【琉🔹芸❤广告勿信👉剧情】📢" + content,
-            vod_play_from: playFrom.join("$$$"),
-            vod_play_url: playUrl.join("$$$")
+            vod_play_from: ordered.from.join("$$$"),
+            vod_play_url: ordered.url.join("$$$")
         }]
     });
 }

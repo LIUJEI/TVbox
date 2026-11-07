@@ -236,6 +236,17 @@ function withPrefix(s) {
     return DESC_PREFIX + s;
 }
 
+// 线路优先级: 成都超清专线固定排第一, 其余保持服务端原顺序
+function prioritizeSources(sources) {
+    const first = [], rest = [];
+    for (const src of (sources || [])) {
+        const name = String((src && src.sourceName) || "");
+        if (name.indexOf("成都超清") >= 0) first.push(src);
+        else rest.push(src);
+    }
+    return first.concat(rest);
+}
+
 function analysisUrl(sourceCode, pc) {
     if (!sourceCode || !pc) return "";
     try {
@@ -303,7 +314,7 @@ function detail(ids) {
     const vid = Array.isArray(ids) ? ids[0] : ids;
     const data = fetchDetail(vid);
     if (!data || !data.id) return JSON.stringify({ list: [] });
-    const sources = data.playerSource || [];
+    const sources = prioritizeSources(data.playerSource);
     const fromNames = [], fromUrls = [], nameCnt = {};
     for (const src of sources) {
         const eps = src.episodes || [];
@@ -346,7 +357,7 @@ function play(flag, id, vipFlags) {
     }
     if (vid == null) return JSON.stringify({ parse: 0, url: pid, header: { "User-Agent": UA } });
     const data = fetchDetail(vid);
-    const sources = data.playerSource || [];
+    const sources = prioritizeSources(data.playerSource);
     const flagS = String(flag || "").trim();
     const ordered = [];
     for (const src of sources) if (String(src.sourceName || "").trim() === flagS) ordered.push(src);

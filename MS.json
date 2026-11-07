@@ -119,12 +119,6 @@
     "indexs": 0
 },
 {
-    "key": "葫芦",
-    "name": "🌗┃葫芦┃APP",
-    "type": 3,
-    "api": "https://gitee.com/lyun_1_0/TS/raw/main/YS/葫芦.js"
-},
-{
     "key": "蓝鸟",
     "name": "🐦┃蓝鸟┃APP",
     "type": 3,
@@ -285,7 +279,7 @@
     "key": "csp_kwms",
     "name": "🎷┃酷我┃音乐",
     "type": 3,
-    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/kuwo.py",
+    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/kuwo.js",
     "indexs" : 0
 },
 {

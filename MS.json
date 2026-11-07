@@ -98,20 +98,6 @@
     "ext": "https://m.610pkea.com"
 },
 {
-    "key": "csp_骚火",
-    "name": "🌋┃影視┃骚火",
-    "type": 3,
-    "api": "csp_SaoHuo",
-    "ext": "https://shdy5.us"
-},
-{
-    "key": "csp_哔哩视频",
-    "name": "✨┃哔哩┃视频",
-    "type": 3,
-    "api": "csp_BiliYS",
-    "indexs": 0
-},
-{
     "key": "csp_天堂",
     "name": "⛪┃影視┃天堂",
     "type": 3,
@@ -161,16 +147,6 @@
     "dataIv": "hagYExMdMkeWfemK",
     "init": "initV122",
     "ua": "okhttp/3.10.0"}
-},
-{
-    "key": "魔方",
-    "name": "👾┃魔方┃APP",
-    "type": 3,
-    "api": "csp_AppGet",
-    "ext": {
-    "url": "https://www.douy32mf.top",
-    "dataKey": "1234567887654321",
-    "dataIv": "1234567887654321"}
 },
 {
     "key": "csp_云朵",

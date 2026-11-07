@@ -61,18 +61,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/咕噜.js"
 },
 {
-    "key": "dr_半日",
-    "name": "🆚┃半日┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/半日.js"
-},
-{
-    "key": "dr_剧圈",
-    "name": "🆚┃剧圈┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/剧圈.js"
-},
-{
     "key": "dr_MTYY",
     "name": "🆚┃麥田┃秒播",
     "type": 3,
@@ -101,6 +89,12 @@
     "name": "🆚┃华谊┃秒播",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/华谊.js"
+},
+{
+    "key": "dr_半日",
+    "name": "🆚┃半日┃秒播",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/半日.js"
 },
 {
     "key": "dr_剧下饭",
@@ -145,12 +139,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/人人.js"
 },
 {
-    "key": "dr_小鸡",
-    "name": "🆚┃小鸡┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/小鸡.py"
-},
-{
    "key": "dr_duoduo",
    "name": "🆚┃多多┃影視",
    "type": 3,
@@ -185,6 +173,18 @@
     "name": "🆚┃茶杯┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/茶杯.js"
+},
+{
+    "key": "dr_小鸡看看",
+    "name": "🆚┃看看┃影視",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/小鸡.py"
+},
+{
+    "key": "dr_剧圈",
+    "name": "🆚┃剧圈┃秒播",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/剧圈.js"
 },
 {
     "key": "dr_maple",

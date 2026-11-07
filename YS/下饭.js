@@ -1,7 +1,7 @@
-// 剧下饭 (manian.juxiafan.com) - QuickJS 版 （琉芸JS版）
-// JSON REST API + AES-256-ECB datasign 签名; 多域名顺序回退; 直播/虎牙走服务端 analysisUrl 解析
+// ================== 剧下饭 · TVBox QuickJS ==================
+// 源： 剧下饭 (manian.juxiafan.com) 
+// 签名：JSON REST API + AES-256-ECB datasign 签名; 多域名顺序回退; 直播/虎牙走服务端 analysisUrl 解析
 // 注意: TVBox req 的 timeout 单位是毫秒; 所有接口返回 JSON.stringify
-
 // ==================== 基础编码 ====================
 const B64C = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 function b64enc(bytes) {

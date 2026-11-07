@@ -49,12 +49,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/qq4K.js"
 },
 {
-    "key": "dr_快映",
-    "name": "🆚┃快映┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/快映.js"
-},
-{
     "key": "dr_咕噜",
     "name": "🆚┃咕噜┃秒播",
     "type": 3,
@@ -128,13 +122,13 @@
 },
 {
     "key": "dr_王子TV",
-    "name": "🆚┃王子┃秒播",
+    "name": "🆚┃王子┃影視",
     "type": 3,
     "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/王子.js"
 },
 {
     "key": "dr_人人视频",
-    "name": "🆚┃人人┃秒播",
+    "name": "🆚┃人人┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/人人.js"
 },
@@ -169,6 +163,12 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/极速.js"
 },
 {
+    "key": "dr_快映",
+    "name": "🆚┃快映┃影視",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/快映.js"
+},
+{
     "key": "dr_茶杯狐",
     "name": "🆚┃茶杯┃影視",
     "type": 3,
@@ -182,7 +182,7 @@
 },
 {
     "key": "dr_剧圈",
-    "name": "🆚┃剧圈┃秒播",
+    "name": "🆚┃剧圈┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/剧圈.js"
 },
@@ -236,31 +236,31 @@
 },
 {
     "key": "dr_葫芦",
-    "name": "🆚┃葫芦┃秒播",
+    "name": "🆚┃葫芦┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/葫芦.js"
 },
 {
     "key": "dr_蓝鸟",
-    "name": "🆚┃蓝鸟┃秒播",
+    "name": "🆚┃蓝鸟┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/蓝鸟.js"
 },
 {
     "key": "dr_蓝鹰",
-    "name": "🆚┃蓝鹰┃秒播",
+    "name": "🆚┃蓝鹰┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/蓝鹰.js"
 },
 {
     "key": "dr_好看",
-    "name": "🆚┃好看┃秒播",
+    "name": "🆚┃好看┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/好看.js"
 },
 {
     "key": "dr_欣欣",
-    "name": "🆚┃欣欣┃秒播",
+    "name": "🆚┃欣欣┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/欣欣.js"
 },
@@ -271,10 +271,10 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/豆花.js"
 },
 {
-    "key": "py_爱电影",
-    "name": "🍑爱电影[影][PY]",
+    "key": "dr_爱电影",
+    "name": "🆚┃爱影┃影視",
     "type": 3,
-    "api": "https://gh-proxy.com/https://raw.githubusercontent.com/jak0099/dr/master/py/html/爱电影.py"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/爱影.js"
 },
 {
     "key": "dr_66大片网",
@@ -290,7 +290,7 @@
 },
 {
     "key": "dr_白嫖鸭",
-    "name": "🆚┃嫖鸭┃影視",
+    "name": "🆚┃白嫖┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/嫖鸭.js"
 },

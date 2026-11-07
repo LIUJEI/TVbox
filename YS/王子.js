@@ -6,6 +6,22 @@ const FALLBACK_HOST = "https://www.202799.xyz";
 const UA = "Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
 const DESC_PREFIX = "【琉🔹芸❤广告勿信👉剧情】📢";
 const TIMEOUT = 15000;
+const LINE_PRIORITY = ["BF线路", "SL线路"];
+
+// 线路优先级: BF线路、SL线路排到最前, 其余保持页面原顺序; 线路名与集数成对移动
+function prioritizeLines(names, urls) {
+    const items = [];
+    for (let i = 0; i < names.length; i++) items.push({ name: names[i], url: urls[i] || "" });
+    const first = [];
+    for (let p = 0; p < LINE_PRIORITY.length; p++) {
+        for (let i = 0; i < items.length; i++) {
+            if (items[i] && String(items[i].name).replace(/\s+/g, "") === LINE_PRIORITY[p] && first.indexOf(items[i]) < 0) first.push(items[i]);
+        }
+    }
+    const rest = [];
+    for (let i = 0; i < items.length; i++) if (first.indexOf(items[i]) < 0) rest.push(items[i]);
+    return first.concat(rest);
+}
 
 let HOST = FALLBACK_HOST;
 
@@ -196,6 +212,8 @@ async function detail(id) {
             urlList.push(eps.join("#"));
         }
         while (tabNames.length < urlList.length) tabNames.push("线路" + (tabNames.length + 1));
+        const lineCount = Math.min(tabNames.length, urlList.length);
+        const ordered = prioritizeLines(tabNames.slice(0, lineCount), urlList.slice(0, lineCount));
 
         return JSON.stringify({
             list: [{
@@ -210,8 +228,8 @@ async function detail(id) {
                 vod_director: director,
                 vod_remarks: remarks,
                 vod_content: DESC_PREFIX + content,
-                vod_play_from: tabNames.slice(0, urlList.length).join("$$$"),
-                vod_play_url: urlList.join("$$$")
+                vod_play_from: ordered.map(function (x) { return x.name; }).join("$$$"),
+                vod_play_url: ordered.map(function (x) { return x.url; }).join("$$$")
             }]
         });
     } catch (e) {

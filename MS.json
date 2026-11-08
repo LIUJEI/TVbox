@@ -35,17 +35,18 @@
     "ext": "https://www.gs4x7nq4.com"
 },
 { 
-    "key" : "csp_剧下饭" , 
-    "name" : "🍚┃影視┃下饭" , 
+    "key" : "小山" , 
+    "name" : "🆑┃山楂┃秒播", 
     "type" : 3 , 
-    "api" : "csp_XiaFan?v=1" , 
-    "ext": "http://jugaoqing.com/"
-}, 
+    "api" : "csp_SanZa", 
+    "searchable" : 1, 
+    "quickSearch" : 1 
+},
 {
-    "key" : "csp_葫芦" , 
-    "name" : "🍐┃影視┃葫芦" , 
+    "key" : "csp_葫芦", 
+    "name" : "🍐┃影視┃葫芦", 
     "type" : 3 , 
-    "api" : "csp_Hulu" ,
+    "api" : "csp_Hulu",
     "indexs": 0
 },
 {

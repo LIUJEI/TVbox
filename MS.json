@@ -272,6 +272,20 @@
     "genre": "shortdrama"
 },
 {
+    "key": "ShortHema",
+    "name": "♨️┃短劇┃河马",
+    "type": 3,
+    "api": "csp_ShortHema",
+    "genre": "shortdrama"
+},
+{
+    "key": "ShortAppDrama",
+    "name": "♨️┃短劇┃属主",
+    "type": 3,
+    "api": "csp_AppDrama",
+    "genre": "shortdrama"
+},
+{
     "key": "csp_Kugouyy",
     "name": "🎷┃酷狗┃音乐",
     "type": 3,

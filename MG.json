@@ -133,18 +133,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/厂长.js"
 },
 {
-    "key": "dr_极速",
-    "name": "🆚┃极速┃影視 ",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/极速.js"
-},
-{
-    "key": "dr_快映",
-    "name": "🆚┃快映┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/快映.js"
-},
-{
     "key": "dr_茶杯狐",
     "name": "🆚┃茶杯┃影視",
     "type": 3,
@@ -163,6 +151,12 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/枫叶.js"
 },
 {
+    "key": "dr_爱电影",
+    "name": "🆚┃爱影┃影視",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/爱影.js"
+},
+{
     "key": "dr_硬核影视",
     "name": "🆚┃硬核┃影視",
     "type": 3,
@@ -179,6 +173,18 @@
     "name": "🆚┃农民┃影視",
     "type": 3,
     "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/农民.js"
+},
+{
+    "key": "dr_极速",
+    "name": "🆚┃极速┃影視 ",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/极速.js"
+},
+{
+    "key": "dr_快映",
+    "name": "🆚┃快映┃影視",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/快映.js"
 },
 {
     "key": "dr_优夏",
@@ -227,12 +233,6 @@
     "name": "🆚┃豆花┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/豆花.js"
-},
-{
-    "key": "dr_爱电影",
-    "name": "🆚┃爱影┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/爱影.js"
 },
 {
     "key": "dr_fk",

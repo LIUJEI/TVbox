@@ -27,6 +27,12 @@
     "api": "csp_AppRJ",
     "ext": {"url": "http://v.rbotv.cn"}
 },
+{
+    "key" : "葫芦" , 
+    "name" : "葫芦秒播" , 
+    "type" : 3 , 
+    "api" : "csp_Hulu" 
+},
 { 
     "key" : "爱影" , 
     "name" : "爱影" , 
@@ -286,14 +292,14 @@
     "key": "csp_kwms",
     "name": "🎷┃酷我┃音乐",
     "type": 3,
-    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/kuwo.js",
+    "api": "csp_Kuwo",
     "indexs" : 0
 },
 {
-    "key": "csp_tinghyy",
-    "name": "🎷┃听海┃音乐",
+    "key": "csp_QiShui",
+    "name": "🎷┃汽水┃音乐",
     "type": 3,
-    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/tinghai.js",
+    "api": "csp_QiShui",
     "indexs" : 0
 },
 {

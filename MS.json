@@ -106,9 +106,8 @@
 {
     "key": "csp_大马猴",
     "name": "🦓┃马猴┃影視",
-    "type": 3,
-    "api": "csp_Mahou",
-    "indexs": 0
+    "type" : 3 , 
+    "api" : "csp_Mahou" 
 },
 {
     "key": "csp_天堂",

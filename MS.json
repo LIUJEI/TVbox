@@ -132,7 +132,7 @@
     "indexs": 0
 },
 {
-    "key": "葫芦",
+    "key": "csp_葫芦",
     "name": "🍐┃葫芦┃APP",
     "type": 3,
     "api": "csp_AppQi",
@@ -144,7 +144,7 @@
     "ua": "okhttp/3.10.0"}
 },
 {
-    "key": "蓝鸟",
+    "key": "csp_蓝鸟",
     "name": "🐦┃蓝鸟┃APP",
     "type": 3,
     "api": "csp_AppQi",
@@ -164,6 +164,18 @@
     "url": "http://103.217.190.91:5566",
     "dataKey": "hagYExMdMkeWfemK",
     "dataIv": "hagYExMdMkeWfemK",
+    "init": "initV122",
+    "ua": "okhttp/3.10.0"}
+},
+{
+    "key": "csp_魔方",
+    "name": "💠┃魔方┃APP",
+    "type": 3,
+    "api": "csp_AppGet",
+    "ext": {
+    "url": "https://www.douy32mf.top",
+    "dataKey": "1234567887654321",
+    "dataIv": "1234567887654321",
     "init": "initV122",
     "ua": "okhttp/3.10.0"}
 },

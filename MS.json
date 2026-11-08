@@ -36,7 +36,7 @@
 },
 {
     "key": "csp_ixcyy",
-    "name": "🏡┃影視┃星晨",
+    "name": "🌟┃影視┃星晨",
     "type": 3,
     "api": "csp_XingChen",
     "ext": "https://www.ixcyy.tv"
@@ -130,6 +130,18 @@
     "api": "csp_XBPQ",
     "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/fengyei.php",
     "indexs": 0
+},
+{
+    "key": "葫芦",
+    "name": "🍐┃葫芦┃APP",
+    "type": 3,
+    "api": "csp_AppQi",
+    "ext": {
+    "url": "http://v12-1-hulucms.nmgzxrl.com",
+    "dataKey": "8R33VQSxzmCaHpEX",
+    "dataIv": "8R33VQSxzmCaHpEX",
+    "init": "initV122",
+    "ua": "okhttp/3.10.0"}
 },
 {
     "key": "蓝鸟",

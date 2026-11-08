@@ -35,25 +35,25 @@
     "ext": "https://vip.wwgz.cn:5200"
 },
 { 
-    "key" : "爱影" , 
-    "name" : "爱影" , 
+    "key" : "csp_爱影" , 
+    "name" : "🍷┃影視┃爱影" , 
     "type" : 3 , 
     "api" : "csp_Aiying" ,
     "ext": "https://www.gs4x7nq4.com"
 },
 { 
-    "key" : "剧下饭" , 
-    "name" : "🆑┃下饭┃秒播" , 
+    "key" : "csp_剧下饭" , 
+    "name" : "🍚┃影視┃下饭" , 
     "type" : 3 , 
     "api" : "csp_XiaFan" , 
-    "searchable" : 1 , "quickSearch" : 1 , "filterable" : 0 
+    "indexs": 0
 }, 
 {
-    "key" : "葫芦" , 
-    "name" : "葫芦秒播" , 
+    "key" : "csp_葫芦" , 
+    "name" : "🍐┃影視┃葫芦" , 
     "type" : 3 , 
     "api" : "csp_Hulu" ,
-    "ext": "http://v12-1-hulucms.nmgzxrl.com"
+    "indexs": 0
 },
 {
     "key": "csp_1234影视",

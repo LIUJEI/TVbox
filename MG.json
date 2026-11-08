@@ -290,25 +290,25 @@
 },
 {
     "key": "dr_小苹果",
-    "name": "🆚┃苹果┃高版",
+    "name": "🆚┃苹果┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/苹果.js"
 },
 {
     "key": "dr_橘汁",
-    "name": "🆚┃橘汁┃高版",
+    "name": "🆚┃橘汁┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/橘汁.js"
 },
 {
     "key": "dr_华谊",
-    "name": "🆚┃华谊┃高版",
+    "name": "🆚┃华谊┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/华谊.js"
 },
 {
     "key": "dr_人人视频",
-    "name": "🆚┃人人┃高版",
+    "name": "🆚┃人人┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/人人.js"
 },

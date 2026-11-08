@@ -115,7 +115,8 @@
     "key": "csp_大马猴",
     "name": "🦓┃马猴┃影視",
     "type" : 3 , 
-    "api" : "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/马猴.js" 
+    "api" : "csp_Mahou",
+    "ext": "https://dmhyy.com"
 },
 {
     "key": "fengyei",

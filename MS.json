@@ -34,13 +34,6 @@
     "api": "csp_Wwys",
     "ext": "https://vip.wwgz.cn:5200"
 },
-{
-    "key" : "葫芦" , 
-    "name" : "葫芦秒播" , 
-    "type" : 3 , 
-    "api" : "csp_Hulu" ,
-    "ext": "http://v12-1-hulucms.nmgzxrl.com"
-},
 { 
     "key" : "爱影" , 
     "name" : "爱影" , 
@@ -48,13 +41,13 @@
     "api" : "csp_Aiying" ,
     "ext": "https://www.gs4x7nq4.com"
 },
-{ 
-    "key" : "马猴" , 
-    "name" : "马猴影视" , 
+{
+    "key" : "葫芦" , 
+    "name" : "葫芦秒播" , 
     "type" : 3 , 
-    "api" : "csp_Mahou" , 
-    "searchable" : 1 , "quickSearch" : 1 , "filterable" : 1 
-}, 
+    "api" : "csp_Hulu" ,
+    "ext": "http://v12-1-hulucms.nmgzxrl.com"
+},
 {
     "key": "csp_1234影视",
     "name": "🌅┃影視┃四季",
@@ -280,19 +273,11 @@
     "genre": "shortdrama"
 },
 {
-    "key": "ShortAppDrama",
-    "name": "♨️┃短劇┃属主",
+    "key": "红果短剧",
+    "name": "♨️┃短劇┃红果",
     "type": 3,
-    "api": "csp_ShortAppDrama",
+    "api": "https://oss-v1.wangmeipo.cn/236/红果短剧.py",
     "genre": "shortdrama"
-},
-{
-    "key": "csp_Kugouyy",
-    "name": "🎷┃酷狗┃音乐",
-    "type": 3,
-    "api": "csp_Kugou",
-    "ext": {
-    "classes": [{"type_name": "酷狗","type_id": "kugou"}]}
 },
 {
     "key": "csp_BiliMV",
@@ -304,18 +289,28 @@
     "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"}
 },
 {
+    "key": "csp_Kugouyy",
+    "name": "🎷┃酷狗┃音乐",
+    "type": 3,
+    "api": "csp_Kugou",
+    "ext": {
+    "classes": [{"type_name": "酷狗","type_id": "kugou"}]}
+},
+{
     "key": "csp_kwms",
     "name": "🎷┃酷我┃音乐",
     "type": 3,
     "api": "csp_Kuwo",
-    "indexs" : 0
+    "ext": {
+    "classes": [{"type_name": "酷我","type_id": "Kuwo"}]}
 },
 {
     "key": "csp_QiShui",
     "name": "🎷┃汽水┃音乐",
     "type": 3,
     "api": "csp_QiShui",
-    "indexs" : 0
+    "ext": {
+    "classes": [{"type_name": "汽水","type_id": "QiShui"}]}
 },
 {
     "key": "csp_Djlh",

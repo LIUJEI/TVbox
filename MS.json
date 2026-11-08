@@ -169,34 +169,6 @@
     "sign": "ddtvf65f3a83d6d9ad6f"}
 },
 {
-    "key": "csp_banriys",
-    "name": "🌗┃半日┃APP",
-    "type": 3,
-    "api": "csp_App99",
-    "ext": {
-    "host": "http://103.217.190.91:19987/app/bn",
-    "appkey": "24d625a8a29b4700a1a294c6f3b29e2c",
-    "versionName": "3.5.8",
-    "name": "半日闲",
-    "package": "com.yf.lelian",
-    "buildNumber": "2001",
-    "buildSignature": "A40DA80A59D170CAA950CF15C18C454D47A39B26989D8B640ECD745BA71BF5DC"}
-},
-{
-    "key": "剧圈99",
-    "name": "💞┃剧圈┃APP",
-    "type": 3,
-    "api": "csp_App99",
-    "ext": {
-    "host": "http://124.221.3.182:19987/app/bn",
-    "appkey": "d1f0c269eab74d93821fffc9befdbbba",
-    "versionName": "1.2.0",
-    "name": "剧圈圈",
-    "package": "com.qingtangxiaozhuan.xyz",
-    "buildNumber": "2002",
-    "buildSignature": "054FA8DDA4319C6B6A9B954CA5777541C993F00B1B0BD4394F7EDE48184C4594"}
-},
-{
     "key": "csp_苹果",
     "name": "🍏┃苹果┃APP",
     "type": 3,
@@ -242,6 +214,34 @@
     "site": "https://1851089669.cdn.123clouddisk.com/1851089669/44107727",
     "version": "6.0.0.1",
     "decrypt": "0"}
+},
+{
+    "key": "csp_banriys",
+    "name": "🌗┃半日┃APP",
+    "type": 3,
+    "api": "csp_App99",
+    "ext": {
+    "host": "http://103.217.190.91:19987/app/bn",
+    "appkey": "24d625a8a29b4700a1a294c6f3b29e2c",
+    "versionName": "3.5.8",
+    "name": "半日闲",
+    "package": "com.yf.lelian",
+    "buildNumber": "2001",
+    "buildSignature": "A40DA80A59D170CAA950CF15C18C454D47A39B26989D8B640ECD745BA71BF5DC"}
+},
+{
+    "key": "剧圈99",
+    "name": "💞┃剧圈┃APP",
+    "type": 3,
+    "api": "csp_App99",
+    "ext": {
+    "host": "http://124.221.3.182:19987/app/bn",
+    "appkey": "d1f0c269eab74d93821fffc9befdbbba",
+    "versionName": "1.2.0",
+    "name": "剧圈圈",
+    "package": "com.qingtangxiaozhuan.xyz",
+    "buildNumber": "2002",
+    "buildSignature": "054FA8DDA4319C6B6A9B954CA5777541C993F00B1B0BD4394F7EDE48184C4594"}
 },
 {
     "key": "ShortHaokan",
@@ -291,7 +291,7 @@
     "type": 3,
     "api": "csp_Bili",
     "ext": {
-    "json": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/音乐.php",
+    "json": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/音乐.json",
     "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"}
 },
 {

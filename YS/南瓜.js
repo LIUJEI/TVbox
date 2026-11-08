@@ -1,4 +1,5 @@
-// 南瓜视频 (lanlan族) - QuickJS 独立版
+// ================== 影视·南瓜视频 · TVBox QuickJS ==================
+// 南瓜视频 (lanlan族)  独立版
 // 由原 min.js 通用引擎同步化重写, 配置已固化, 接口无需 ext
 // 协议: OSS加密域名发现(AES-128-ECB/hex) + grayscale取token + nt-*签名头(MD5+MT19937混淆)
 //       POST体 AES-256-ECB(base64) + RSA公钥签名, 响应头Sign用RSA私钥解会话密钥再AES解密
@@ -274,15 +275,108 @@ function rsaPrivParams(b64der) {
     const d = derIntBytes(derReadTLV(inner, r).val);
     return { n: n, d: d };
 }
-function biFromBytes(bytes) { let x = 0n; for (const b of bytes) x = (x << 8n) | BigInt(b); return x; }
-function biToBytes(x, k) {
+// ---- 纯JS 16位字小端大数运算（兼容低版本QuickJS无BigInt）----
+function bnCmp(a, b) {
+    let i = a.length > b.length ? a.length : b.length;
+    while (i-- > 0) {
+        const x = a[i] || 0, y = b[i] || 0;
+        if (x !== y) return x > y ? 1 : -1;
+    }
+    return 0;
+}
+function bnSub(a, b) {
     const out = [];
-    for (let i = 0; i < k; i++) { out.unshift(Number(x & 255n)); x >>= 8n; }
+    let borrow = 0;
+    for (let i = 0; i < a.length; i++) {
+        let d = (a[i] || 0) - (b[i] || 0) - borrow;
+        if (d < 0) { d += 65536; borrow = 1; } else borrow = 0;
+        out.push(d);
+    }
+    while (out.length > 1 && out[out.length - 1] === 0) out.pop();
+    return out.length ? out : [0];
+}
+function bnMul(a, b) {
+    const out = new Array(a.length + b.length + 1);
+    for (let i = 0; i < out.length; i++) out[i] = 0;
+    for (let i = 0; i < a.length; i++) {
+        let carry = 0;
+        for (let j = 0; j < b.length; j++) {
+            const t = a[i] * b[j] + out[i + j] + carry;
+            out[i + j] = t & 0xFFFF;
+            carry = Math.floor(t / 65536);
+        }
+        let k = i + b.length;
+        while (carry > 0) {
+            const t = out[k] + carry;
+            out[k] = t & 0xFFFF;
+            carry = Math.floor(t / 65536);
+            k++;
+        }
+    }
+    while (out.length > 1 && out[out.length - 1] === 0) out.pop();
+    return out;
+}
+function bnBitLen(a) {
+    let i = a.length - 1;
+    while (i > 0 && a[i] === 0) i--;
+    let w = a[i], bits = i * 16;
+    while (w) { bits++; w = w >> 1; }
+    return bits;
+}
+function bnMod(x, m) {
+    let rem = [0];
+    const bits = bnBitLen(x);
+    for (let i = bits - 1; i >= 0; i--) {
+        let carry = 0;
+        for (let j = 0; j < rem.length; j++) {
+            const v = (rem[j] << 1) | carry;
+            rem[j] = v & 0xFFFF;
+            carry = v >> 16;
+        }
+        if (carry) rem.push(carry);
+        if (((x[i >> 4] || 0) >> (i & 15)) & 1) rem[0] = rem[0] | 1;
+        if (bnCmp(rem, m) >= 0) rem = bnSub(rem, m);
+    }
+    return rem;
+}
+function biFromBytes(be) {
+    const a = [];
+    let cur = 0, bits = 0;
+    for (let i = be.length - 1; i >= 0; i--) {
+        cur = cur | (be[i] << bits);
+        bits += 8;
+        if (bits >= 16) { a.push(cur & 0xFFFF); cur = cur >> 16; bits -= 16; }
+    }
+    if (bits > 0) a.push(cur);
+    return a.length ? a : [0];
+}
+function biToBytes(a, k) {
+    const out = [];
+    let cur = 0, bits = 0, idx = 0;
+    while (out.length < k) {
+        while (bits < 8 && idx < a.length) { cur = cur | (a[idx++] << bits); bits += 16; }
+        out.unshift(cur & 0xFF);
+        cur = cur >> 8;
+        bits -= 8;
+    }
     return out;
 }
 function biModPow(b, e, m) {
-    b %= m; let r = 1n;
-    while (e > 0n) { if (e & 1n) r = (r * b) % m; b = (b * b) % m; e >>= 1n; }
+    b = bnMod(b, m);
+    let r = [1];
+    if (typeof e === "number") {
+        while (e > 0) {
+            if (e & 1) r = bnMod(bnMul(r, b), m);
+            b = bnMod(bnMul(b, b), m);
+            e = e >> 1;
+        }
+        return r;
+    }
+    const bits = bnBitLen(e);
+    for (let i = bits - 1; i >= 0; i--) {
+        r = bnMod(bnMul(r, r), m);
+        if (((e[i >> 4] || 0) >> (i & 15)) & 1) r = bnMod(bnMul(r, b), m);
+    }
     return r;
 }
 function rsaPubEncJS(b64der, msgBytes) {
@@ -291,14 +385,14 @@ function rsaPubEncJS(b64der, msgBytes) {
     const ps = [];
     for (let i = 0; i < k - 3 - msgBytes.length; i++) ps.push(1 + Math.floor(Math.random() * 255));
     const em = [0, 2].concat(ps).concat([0]).concat(msgBytes);
-    const c = biModPow(biFromBytes(em), BigInt(pp.e), n);
+    const c = biModPow(biFromBytes(em), pp.e, n);
     return biToBytes(c, k);
 }
 function rsaPrivDecJS(b64der, cipherBytes) {
     const pp = rsaPrivParams(b64der);
     const n = biFromBytes(pp.n), d = biFromBytes(pp.d), k = pp.n.length;
     let c = biFromBytes(cipherBytes);
-    if (c >= n) return [];
+    if (bnCmp(c, n) >= 0) return [];
     const em = biToBytes(biModPow(c, d, n), k);
     if (em[0] !== 0 || em[1] !== 2) return [];
     let i = 2;

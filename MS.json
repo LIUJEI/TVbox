@@ -38,14 +38,15 @@
     "key" : "葫芦" , 
     "name" : "葫芦秒播" , 
     "type" : 3 , 
-    "api" : "csp_Hulu" 
+    "api" : "csp_Hulu" ,
+    "ext": "http://v12-1-hulucms.nmgzxrl.com"
 },
 { 
     "key" : "爱影" , 
     "name" : "爱影" , 
     "type" : 3 , 
     "api" : "csp_Aiying" ,
-    "indexs": 0
+    "ext": "https://www.gs4x7nq4.com"
 },
 {
     "key": "csp_1234影视",
@@ -104,17 +105,17 @@
     "indexs": 0
 },
 {
-    "key": "csp_大马猴",
-    "name": "🦓┃马猴┃影視",
-    "type" : 3 , 
-    "api" : "csp_Mahou" 
-},
-{
     "key": "csp_天堂",
     "name": "⛪┃影視┃天堂",
     "type": 3,
     "api": "csp_AppYsV2",
     "ext": "http://39.105.18.5:5565/api.php/app/"
+},
+{
+    "key": "csp_大马猴",
+    "name": "🦓┃马猴┃影視",
+    "type" : 3 , 
+    "api" : "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/马猴.js" 
 },
 {
     "key": "fengyei",

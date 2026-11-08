@@ -279,10 +279,10 @@
     "genre": "shortdrama"
 },
 {
-    "key": "红果短剧",
-    "name": "♨️┃短劇┃红果",
+    "key": "小酷短剧",
+    "name": "♨️┃短劇┃小酷",
     "type": 3,
-    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/红果.py",
+    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/小酷.js",
     "genre": "shortdrama"
 },
 {

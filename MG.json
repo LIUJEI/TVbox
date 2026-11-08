@@ -49,12 +49,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/qq4K.js"
 },
 {
-    "key": "dr_咕噜",
-    "name": "🆚┃咕噜┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/咕噜.js"
-},
-{
     "key": "dr_MTYY",
     "name": "🆚┃麥田┃秒播",
     "type": 3,
@@ -95,6 +89,12 @@
     "name": "🆚┃四季┃秒播",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/四季.js"
+},
+{
+    "key": "dr_咕噜",
+    "name": "🆚┃咕噜┃秒播",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/咕噜.js"
 },
 {
     "key": "dr_奇优影视",

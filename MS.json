@@ -115,20 +115,20 @@
     "key": "dr_小山影视",
     "name": "🌰┃影視┃山楂",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/小山.js"
+    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/xiaosan.js"
 },
 {
     "key": "csp_大马猴",
     "name": "🦓┃影視┃马猴",
     "type" : 3 , 
-    "api" : "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/马猴.js"
+    "api" : "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/mahou.js"
 },
 {
     "key": "fengyei",
     "name": "🍁┃影視┃枫叶",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TB@master/XYQ/枫叶.php",
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/fengyei.php",
     "indexs": 0
 },
 {
@@ -282,7 +282,7 @@
     "key": "红果短剧",
     "name": "♨️┃短劇┃红果",
     "type": 3,
-    "api": "https://oss-v1.wangmeipo.cn/236/红果短剧.py",
+    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/红果.py",
     "genre": "shortdrama"
 },
 {

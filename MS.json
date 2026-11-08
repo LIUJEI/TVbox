@@ -38,7 +38,7 @@
     "key" : "csp_剧下饭" , 
     "name" : "🍚┃影視┃下饭" , 
     "type" : 3 , 
-    "api" : "csp_XiaFan" , 
+    "api" : "csp_XiaFan?v=1" , 
     "ext": "http://jugaoqing.com/"
 }, 
 {

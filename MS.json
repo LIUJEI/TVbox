@@ -275,7 +275,7 @@
     "key": "ShortAppDrama",
     "name": "♨️┃短劇┃属主",
     "type": 3,
-    "api": "csp_AppDrama",
+    "api": "csp_ShortAppDrama",
     "genre": "shortdrama"
 },
 {

@@ -27,13 +27,6 @@
     "api": "csp_AppRJ",
     "ext": {"url": "http://v.rbotv.cn"}
 },
-{
-    "key": "csp_农民",
-    "name": "🌾┃影視┃农民",
-    "type": 3,
-    "api": "csp_Wwys",
-    "ext": "https://vip.wwgz.cn:5200"
-},
 { 
     "key" : "csp_爱影" , 
     "name" : "🍷┃影視┃爱影" , 
@@ -110,6 +103,13 @@
     "type": 3,
     "api": "csp_Gz360",
     "indexs": 0
+},
+{
+    "key": "csp_农民",
+    "name": "🌾┃影視┃农民",
+    "type": 3,
+    "api": "csp_Wwys",
+    "ext": "https://vip.wwgz.cn:5200"
 },
 {
     "key": "csp_天堂",
@@ -320,10 +320,10 @@
     "classes": [{"type_name": "汽水","type_id": "QiShui"}]}
 },
 {
-    "key": "csp_Djlh",
+    "key": "csp_Djuu",
     "name": "📻┃车载┃音乐",
     "type": 3,
-    "api": "csp_Djlh",
+    "api": "csp_Djuu",
     "indexs" : 0
 },
 {

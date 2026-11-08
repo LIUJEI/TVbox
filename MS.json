@@ -48,6 +48,13 @@
     "api" : "csp_Aiying" ,
     "ext": "https://www.gs4x7nq4.com"
 },
+{ 
+    "key" : "马猴" , 
+    "name" : "马猴影视" , 
+    "type" : 3 , 
+    "api" : "csp_Mahou" , 
+    "searchable" : 1 , "quickSearch" : 1 , "filterable" : 1 
+}, 
 {
     "key": "csp_1234影视",
     "name": "🌅┃影視┃四季",

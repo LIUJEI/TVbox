@@ -338,7 +338,7 @@ function makeBody(kvs, ts) {
 }
 
 // 二进制POST: body传Latin-1字符串(每字节一字符), Content-Type带charset=ISO-8859-1使OkHttp按latin1逐字节发送; buffer:2收base64
-async function postProto(ep, kvs) {
+function postProto(ep, kvs) {
     try {
         const ts = Date.now();
         const bodyBytes = makeBody(kvs, ts);
@@ -346,7 +346,7 @@ async function postProto(ep, kvs) {
         for (const b of bodyBytes) bodyStr += String.fromCharCode(b);
         const headers = makeHeaders(ts);
         headers["Content-Type"] = "application/x-protobuf; charset=ISO-8859-1";
-        const r = await req(HOST + ep, {
+        const r = req(HOST + ep, {
             method: "POST", headers: headers,
             body: bodyStr,
             buffer: 2, timeout: 20000
@@ -356,9 +356,9 @@ async function postProto(ep, kvs) {
     } catch (e) { return []; }
 }
 
-async function getProto(ep) {
+function getProto(ep) {
     try {
-        const r = await req(HOST + ep, { headers: makeHeaders(Date.now()), buffer: 2, timeout: 20000 });
+        const r = req(HOST + ep, { headers: makeHeaders(Date.now()), buffer: 2, timeout: 20000 });
         const c = (r && r.content) || "";
         return c ? b64dec(c) : [];
     } catch (e) { return []; }
@@ -412,18 +412,18 @@ function v4listOf(raw, grp) {
     return out;
 }
 
-async function home(filter) {
+function home(filter) {
     const cls = [];
     for (const t of CATES) cls.push({ type_id: t[1], type_name: t[0] });
     return JSON.stringify({ "class": cls, "filters": FILTERS });
 }
 
-async function homeVod() {
-    const vids = v4listOf(await getProto("/api/proto/v4/tag/list/detail?pagesize=21&id=117&page=1"));
+function homeVod() {
+    const vids = v4listOf(getProto("/api/proto/v4/tag/list/detail?pagesize=21&id=117&page=1"));
     return JSON.stringify({ list: vids });
 }
 
-async function category(tid, pg, filter, extend) {
+function category(tid, pg, filter, extend) {
     const page = parseInt(pg, 10) || 1;
     const mode = (CATE_BY_ID[String(tid)] || ["", "c"])[1];
     const ex = extend || {};
@@ -431,24 +431,24 @@ async function category(tid, pg, filter, extend) {
     try {
         if (mode === "t") {
             if (String(tid) === "117") {
-                vids = v4listOf(await getProto("/api/proto/v4/tag/list/detail?pagesize=21&id=" + tid + "&page=1"), ex.grp || "");
+                vids = v4listOf(getProto("/api/proto/v4/tag/list/detail?pagesize=21&id=" + tid + "&page=1"), ex.grp || "");
             } else if (String(tid) === "115") {
                 const area = ex.area || "";
                 if (area) {
-                    vids = v5listOf(await postProto("/api/proto/v5/drama/category", { pagesize: "21", typeId1: "2", page: String(page), vodArea: area, vodOrderBy: ex.vodOrderBy || "最新" }));
+                    vids = v5listOf(postProto("/api/proto/v5/drama/category", { pagesize: "21", typeId1: "2", page: String(page), vodArea: area, vodOrderBy: ex.vodOrderBy || "最新" }));
                 } else if (page === 1) {
-                    vids = v4listOf(await getProto("/api/proto/v4/tag/list/detail?pagesize=21&id=" + tid + "&page=1"));
+                    vids = v4listOf(getProto("/api/proto/v4/tag/list/detail?pagesize=21&id=" + tid + "&page=1"));
                 } else {
                     const areas = ["美国", "韩国", "日本", "英国"];
                     const a = areas[(page - 2) % areas.length];
                     const p2 = Math.floor((page - 2) / areas.length) + 1;
-                    vids = v5listOf(await postProto("/api/proto/v5/drama/category", { pagesize: "21", typeId1: "2", page: String(p2), vodArea: a, vodOrderBy: "最新" }));
+                    vids = v5listOf(postProto("/api/proto/v5/drama/category", { pagesize: "21", typeId1: "2", page: String(p2), vodArea: a, vodOrderBy: "最新" }));
                 }
             } else {
-                vids = v4listOf(await getProto("/api/proto/v4/tag/list/detail?pagesize=21&id=" + tid + "&page=" + page));
+                vids = v4listOf(getProto("/api/proto/v4/tag/list/detail?pagesize=21&id=" + tid + "&page=" + page));
             }
         } else {
-            vids = v5listOf(await postProto("/api/proto/v5/drama/category", { pagesize: "21", typeId1: String(tid), page: String(page), vodOrderBy: ex.vodOrderBy || "最新" }));
+            vids = v5listOf(postProto("/api/proto/v5/drama/category", { pagesize: "21", typeId1: String(tid), page: String(page), vodOrderBy: ex.vodOrderBy || "最新" }));
         }
         const pc = String(tid) === "117" ? 1 : 9999;
         return JSON.stringify({ list: vids, page: page, pagecount: pc, limit: 21, total: pc === 1 ? vids.length : 999999 });
@@ -457,10 +457,10 @@ async function category(tid, pg, filter, extend) {
     }
 }
 
-async function detail(ids) {
+function detail(ids) {
     try {
         const vid = String(Array.isArray(ids) ? ids[0] : ids);
-        const d = dataOf(await postProto("/api/proto/v5/drama/getDetail", { id: vid }));
+        const d = dataOf(postProto("/api/proto/v5/drama/getDetail", { id: vid }));
         if (!d.length) return JSON.stringify({ list: [] });
         const head = {};
         const eps = [];
@@ -499,8 +499,8 @@ async function detail(ids) {
     } catch (e) { return JSON.stringify({ list: [] }); }
 }
 
-async function vuuGet(pf, pu) {
-    const raw = await postProto("/api/proto/v5/videoUsableUrl", { vodPlayFrom: encodeURIComponent(pf), playUrl: encodeURIComponent(pu) });
+function vuuGet(pf, pu) {
+    const raw = postProto("/api/proto/v5/videoUsableUrl", { vodPlayFrom: encodeURIComponent(pf), playUrl: encodeURIComponent(pu) });
     const d = dataOf(raw);
     if (!d.length) return "";
     let s = "";
@@ -509,7 +509,7 @@ async function vuuGet(pf, pu) {
     return m ? m[0] : "";
 }
 
-async function rrCall(path, params) {
+function rrCall(path, params) {
     try {
         const ts = Date.now();
         const dev = hexenc(Array.from({length: 16}, () => Math.floor(Math.random() * 256)));
@@ -517,7 +517,7 @@ async function rrCall(path, params) {
         const qs = keys.map(k => k + "=" + params[k]).join("&");
         const s = "GET\naliId:" + dev + "\nct:web_applet\ncv:1.0.0\nt:" + ts + "\n" + path + "?" + qs;
         const sg = b64enc(hmacSha256(RR_SS, utf8enc(s)));
-        const r = await req(RR_API + path + "?" + qs, {
+        const r = req(RR_API + path + "?" + qs, {
             headers: {
                 "x-ca-sign": sg, "t": String(ts), "aliId": dev, "umid": dev, "deviceId": dev,
                 "clientVersion": "1.0.0", "cv": "1.0.0", "clientType": "web_applet", "ct": "web_applet",
@@ -534,14 +534,14 @@ async function rrCall(path, params) {
     } catch (e) { return {}; }
 }
 
-async function rrspPlay(pu) {
+function rrspPlay(pu) {
     try {
         const dm = String(pu).match(/\/drama\/(\d+)/);
         if (!dm) return "";
         const did = dm[1];
         const em = String(pu).match(/episodeNo=(\d+)/);
         const eno = em ? parseInt(em[1], 10) : 1;
-        const pg = await rrCall("/m-station/drama/page", { hsdrOpen: 0, isAgeLimit: 0, dramaId: did, pageNum: 1, pageSize: 200 });
+        const pg = rrCall("/m-station/drama/page", { hsdrOpen: 0, isAgeLimit: 0, dramaId: did, pageNum: 1, pageSize: 200 });
         const eps = ((pg.data || {}).episodeList) || [];
         let sid = "";
         for (const e of eps) {
@@ -552,7 +552,7 @@ async function rrspPlay(pu) {
         let last = "";
         for (let i = 0; i < 8; i++) {
             for (const q of ["HD", "SD"]) {
-                const pl = await rrCall("/m-station/drama/play", { hsdrOpen: 0, dramaId: did, episodeSid: sid, quality: q, hevcOpen: 0, tria4k: 0 });
+                const pl = rrCall("/m-station/drama/play", { hsdrOpen: 0, dramaId: did, episodeSid: sid, quality: q, hevcOpen: 0, tria4k: 0 });
                 const pd = pl.data || {};
                 const m3 = pd.m3u8 || {};
                 const ns = pd.newSign || "";
@@ -567,7 +567,7 @@ async function rrspPlay(pu) {
     } catch (e) { return ""; }
 }
 
-async function play(flag, id, vipFlags) {
+function play(flag, id, vipFlags) {
     const hdr = { "User-Agent": UA };
     try {
         let b64 = String(id);
@@ -575,11 +575,11 @@ async function play(flag, id, vipFlags) {
         const j = JSON.parse(utf8dec(b64dec(b64)));
         const pf = j.f || "", pu = j.u || "";
         if (pf === "RRSP" || pu.indexOf("yichengwlkj.com") >= 0) {
-            const u = await rrspPlay(pu);
+            const u = rrspPlay(pu);
             if (u) return JSON.stringify({ parse: 0, url: u, header: { "User-Agent": RR_UA, "Referer": RR_REF } });
             return JSON.stringify({ parse: 0, url: "", header: hdr });
         }
-        let url = await vuuGet(pf, pu);
+        let url = vuuGet(pf, pu);
         if (!url) url = pu;
         if (url.indexOf("http") !== 0) return JSON.stringify({ parse: 0, url: "", header: hdr });
         if (url.indexOf("response-content-disposition") >= 0 || url.indexOf(".mp4?") >= 0) {
@@ -598,10 +598,10 @@ async function play(flag, id, vipFlags) {
     }
 }
 
-async function search(key, quick, pg) {
+function search(key, quick, pg) {
     const page = parseInt(pg, 10) || 1;
     try {
-        const vids = v5listOf(await postProto("/api/proto/v5/drama/search", { searchKeys: String(key), page: String(page), pagesize: "21" }));
+        const vids = v5listOf(postProto("/api/proto/v5/drama/search", { searchKeys: String(key), page: String(page), pagesize: "21" }));
         return JSON.stringify({ list: vids, page: page, pagecount: 9999, limit: 21, total: 999999 });
     } catch (e) {
         return JSON.stringify({ list: [], page: page, pagecount: 0, limit: 21, total: 0 });

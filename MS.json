@@ -39,7 +39,7 @@
     "name" : "🍚┃影視┃下饭" , 
     "type" : 3 , 
     "api" : "csp_XiaFan" , 
-    "indexs": 0
+    "ext": "http://jugaoqing.com/"
 }, 
 {
     "key" : "csp_葫芦" , 

@@ -1,4 +1,5 @@
- // 小苹果 (苹果.py v1.0.0.3) - QuickJS （琉芸JS版）
+// ================== 影视·小苹果APP · TVBox QuickJS ==================
+// 小苹果 (苹果.py v1.0.0.3) 
 // 原生App协议: protobuf + AES-128/256 + RSA(BigInt), 纯JS实现
 // host 从腾讯云COS配置动态获取; 加密核心与已验证的人人.js一致(同密钥同服务端)
 // 二进制POST: body传Latin-1字符串, Content-Type带charset=ISO-8859-1; buffer:2收base64
@@ -164,32 +165,161 @@ function aesCbcEnc(key, iv, bytes) {
     return out;
 }
 
-// ==================== RSA (BigInt modpow, PKCS1 v1.5) ====================
-const RSA_N = BigInt("0x9db8d1277f119a2ee411939001cd71e13d5e37ce2d34b021e32e8f0161cf968bac579b66f8bf48b6f12ab85a53422a1b1e7edf5fcfc90efea2ebebfd36da8d5172e394edee0614bdd4f569cd383c1105849859df8af27aa923fb405039991011915aa8eb73bc7a68c97703ec699d690b6cf08bb2e85bbae504dedbf4f6878ea7");
+// ==================== RSA (纯JS大数模幂, PKCS1 v1.5) ====================
+// 16位字小端大数运算，兼容低版本QuickJS（无BigInt）
+function bnFromHex(hex) {
+    if (hex.indexOf("0x") === 0) hex = hex.substring(2);
+    const a = [];
+    let i = hex.length;
+    while (i > 0) {
+        const j = i > 4 ? i - 4 : 0;
+        a.push(parseInt(hex.substring(j, i), 16));
+        i = j;
+    }
+    return a;
+}
+const RSA_N = bnFromHex("0x9db8d1277f119a2ee411939001cd71e13d5e37ce2d34b021e32e8f0161cf968bac579b66f8bf48b6f12ab85a53422a1b1e7edf5fcfc90efea2ebebfd36da8d5172e394edee0614bdd4f569cd383c1105849859df8af27aa923fb405039991011915aa8eb73bc7a68c97703ec699d690b6cf08bb2e85bbae504dedbf4f6878ea7");
+function bnCmp(a, b) {
+    let i = a.length > b.length ? a.length : b.length;
+    while (i-- > 0) {
+        const x = a[i] || 0, y = b[i] || 0;
+        if (x !== y) return x > y ? 1 : -1;
+    }
+    return 0;
+}
+function bnSub(a, b) {
+    const out = [];
+    let borrow = 0;
+    for (let i = 0; i < a.length; i++) {
+        let d = (a[i] || 0) - (b[i] || 0) - borrow;
+        if (d < 0) { d += 65536; borrow = 1; } else borrow = 0;
+        out.push(d);
+    }
+    while (out.length > 1 && out[out.length - 1] === 0) out.pop();
+    return out.length ? out : [0];
+}
+function bnMul(a, b) {
+    const out = new Array(a.length + b.length + 1);
+    for (let i = 0; i < out.length; i++) out[i] = 0;
+    for (let i = 0; i < a.length; i++) {
+        let carry = 0;
+        for (let j = 0; j < b.length; j++) {
+            const t = a[i] * b[j] + out[i + j] + carry;
+            out[i + j] = t & 0xFFFF;
+            carry = Math.floor(t / 65536);
+        }
+        let k = i + b.length;
+        while (carry > 0) {
+            const t = out[k] + carry;
+            out[k] = t & 0xFFFF;
+            carry = Math.floor(t / 65536);
+            k++;
+        }
+    }
+    while (out.length > 1 && out[out.length - 1] === 0) out.pop();
+    return out;
+}
+function bnBitLen(a) {
+    let i = a.length - 1;
+    while (i > 0 && a[i] === 0) i--;
+    let w = a[i], bits = i * 16;
+    while (w) { bits++; w = w >> 1; }
+    return bits;
+}
+function bnMod(x, m) {
+    let rem = [0];
+    const bits = bnBitLen(x);
+    for (let i = bits - 1; i >= 0; i--) {
+        let carry = 0;
+        for (let j = 0; j < rem.length; j++) {
+            const v = (rem[j] << 1) | carry;
+            rem[j] = v & 0xFFFF;
+            carry = v >> 16;
+        }
+        if (carry) rem.push(carry);
+        if (((x[i >> 4] || 0) >> (i & 15)) & 1) rem[0] = rem[0] | 1;
+        if (bnCmp(rem, m) >= 0) rem = bnSub(rem, m);
+    }
+    return rem;
+}
 function rsaEncrypt(msgBytes) {
     const k = 128;
     const ps = [];
     for (let i = 0; i < k - 3 - msgBytes.length; i++) ps.push(1 + Math.floor(Math.random() * 255));
-    let m = 0n;
     const em = [0, 2].concat(ps).concat([0]).concat(msgBytes);
-    for (const b of em) m = (m << 8n) | BigInt(b);
-    let r = 1n, base = m % RSA_N, e = 65537n;
-    while (e > 0n) { if (e & 1n) r = r * base % RSA_N; base = base * base % RSA_N; e >>= 1n; }
-    let hex = r.toString(16);
-    while (hex.length < 256) hex = "0" + hex;
+    let m = [], cur = 0, bits = 0;
+    for (let i = em.length - 1; i >= 0; i--) {
+        cur = cur | (em[i] << bits);
+        bits += 8;
+        if (bits >= 16) { m.push(cur & 0xFFFF); cur = cur >> 16; bits -= 16; }
+    }
+    if (bits > 0) m.push(cur);
+    if (!m.length) m = [0];
+    // 65537 = 2^16 + 1：连续平方16次再乘一次m
+    let r = m.slice();
+    for (let i = 0; i < 16; i++) r = bnMod(bnMul(r, r), RSA_N);
+    r = bnMod(bnMul(r, m), RSA_N);
     const out = [];
-    for (let i = 0; i < 256; i += 2) out.push(parseInt(hex.substring(i, i + 2), 16));
+    cur = 0; bits = 0;
+    let idx = 0;
+    while (out.length < 128) {
+        while (bits < 8 && idx < r.length) { cur = cur | (r[idx++] << bits); bits += 16; }
+        out.unshift(cur & 0xFF);
+        cur = cur >> 8;
+        bits -= 8;
+    }
     return out;
+}
+
+// ==================== SHA-256 + HMAC ====================
+const SHA_K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function sha256(bytes) {
+    const data = bytes.slice();
+    const bitLen = data.length * 8;
+    data.push(0x80);
+    while (data.length % 64 !== 56) data.push(0);
+    for (let i = 7; i >= 0; i--) data.push(Math.floor(bitLen / Math.pow(256, i)) & 255);
+    let h = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const rr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
+    for (let off = 0; off < data.length; off += 64) {
+        const w = [];
+        for (let i = 0; i < 16; i++) w.push(((data[off + 4 * i] << 24) | (data[off + 4 * i + 1] << 16) | (data[off + 4 * i + 2] << 8) | data[off + 4 * i + 3]) >>> 0);
+        for (let i = 16; i < 64; i++) {
+            const s0 = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+            const s1 = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+            w.push((w[i - 16] + s0 + w[i - 7] + s1) >>> 0);
+        }
+        let [a, b, c, d, e, f, g, hh] = h;
+        for (let i = 0; i < 64; i++) {
+            const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const t1 = (hh + S1 + ch + SHA_K[i] + w[i]) >>> 0;
+            const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+            const mj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + mj) >>> 0;
+            hh = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        h = h.map((x, i) => (x + [a, b, c, d, e, f, g, hh][i]) >>> 0);
+    }
+    const out = [];
+    for (const x of h) out.push((x >>> 24) & 255, (x >>> 16) & 255, (x >>> 8) & 255, x & 255);
+    return out;
+}
+function hmacSha256(keyBytes, msgBytes) {
+    let key = keyBytes.length > 64 ? sha256(keyBytes) : keyBytes.slice();
+    while (key.length < 64) key.push(0);
+    const ipad = key.map(b => b ^ 0x36), opad = key.map(b => b ^ 0x5c);
+    return sha256(opad.concat(sha256(ipad.concat(msgBytes))));
 }
 
 // ==================== protobuf ====================
 function varintEnc(n) {
-    n = BigInt(n);
+    n = Number(n) || 0;
     const out = [];
     while (true) {
-        const x = Number(n & 0x7fn);
-        n >>= 7n;
-        if (n > 0n) out.push(x | 0x80);
+        const x = n % 128;
+        n = Math.floor(n / 128);
+        if (n > 0) out.push(x | 0x80);
         else { out.push(x); return out; }
     }
 }
@@ -203,17 +333,16 @@ function pbParse(buf) {
     let i = 0;
     while (i < buf.length) {
         try {
-            let tagBig = 0n, sh = 0n;
-            while (true) { const b = buf[i++]; tagBig |= BigInt(b & 0x7f) << sh; sh += 7n; if (!(b & 0x80)) break; }
-            const tag = Number(tagBig);
-            const fn = tag >> 3, wt = tag & 7;
+            let tag = 0, sh = 0;
+            while (true) { const b = buf[i++]; tag += (b & 0x7f) * Math.pow(2, sh); sh += 7; if (!(b & 0x80)) break; }
+            const fn = Math.floor(tag / 8), wt = tag % 8;
             if (wt === 0) {
-                let v = 0n; sh = 0n;
-                while (true) { const b = buf[i++]; v |= BigInt(b & 0x7f) << sh; sh += 7n; if (!(b & 0x80)) break; }
-                out.push([fn, wt, Number(v)]);
+                let v = 0; sh = 0;
+                while (true) { const b = buf[i++]; v += (b & 0x7f) * Math.pow(2, sh); sh += 7; if (!(b & 0x80)) break; }
+                out.push([fn, wt, v]);
             } else if (wt === 2) {
-                let ln = 0; sh = 0n;
-                while (true) { const b = buf[i++]; ln += (b & 0x7f) * Math.pow(2, Number(sh)); sh += 7n; if (!(b & 0x80)) break; }
+                let ln = 0; sh = 0;
+                while (true) { const b = buf[i++]; ln += (b & 0x7f) * Math.pow(2, sh); sh += 7; if (!(b & 0x80)) break; }
                 out.push([fn, wt, buf.slice(i, i + ln)]);
                 i += ln;
             } else if (wt === 5) { out.push([fn, wt, buf.slice(i, i + 4)]); i += 4; }
@@ -231,7 +360,9 @@ const NATIVE = utf8enc("ed5fdsgucxumegqa");
 const DATAIV = utf8enc("OC1A06E197EF10CF3F6058CA7A803B5E");
 const DATAKEY = utf8enc("S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==");
 const UA = "okhttp/3.12.1";
-const UDID = hexenc(Array.from({ length: 16 }, () => Math.floor(Math.random() * 256))).toUpperCase();
+const UDID_BYTES = [];
+for (let i = 0; i < 16; i++) UDID_BYTES.push(Math.floor(Math.random() * 256));
+const UDID = hexenc(UDID_BYTES).toUpperCase();
 const INTRO_PREFIX = "【琉🔹璃❤广告勿信👉剧情】📢";
 const TIMEOUT = 20000;
 

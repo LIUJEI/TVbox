@@ -1,6 +1,6 @@
 {
   /*-----------------------JAR包接口&壁纸接口(可替换)-----------------------*/
-  "spider": "https://gitee.com/lyun_1_0/TS/raw/main/JAR/MS0.jar",
+  "spider": "https://gitee.com/lyun_1_0/TS/raw/main/JAR/MS.jar",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
   "logo": "https://pic7.fukit.cn/autoupload/gE6Y0Af2tjXBCNig6CtNDI12_FRYNb81z6UPhMWD8iI/20251224/dJkT/1080X1080/logo.jpg/webp",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
@@ -28,6 +28,13 @@
     "ext": {"url": "http://v.rbotv.cn"}
 },
 {
+    "key": "csp_农民",
+    "name": "🌾┃影視┃农民",
+    "type": 3,
+    "api": "csp_Wwys",
+    "ext": "https://vip.wwgz.cn:5200"
+},
+{
     "key" : "葫芦" , 
     "name" : "葫芦秒播" , 
     "type" : 3 , 
@@ -37,15 +44,8 @@
     "key" : "爱影" , 
     "name" : "爱影" , 
     "type" : 3 , 
-    "api" : "csp_Aiying" , 
-    "ext": "https://www.gs4x7nq4.com"
-},
-{
-    "key": "csp_农民",
-    "name": "🌾┃影視┃农民",
-    "type": 3,
-    "api": "csp_Wwys",
-    "ext": "https://vip.wwgz.cn:5200"
+    "api" : "csp_Aiying" ,
+    "indexs": 0
 },
 {
     "key": "csp_1234影视",
@@ -104,11 +104,11 @@
     "indexs": 0
 },
 {
-    "key": "csp_文才",
-    "name": "✏️┃影視┃文才",
+    "key": "csp_大马猴",
+    "name": "🦓┃马猴┃影視",
     "type": 3,
-    "api": "csp_Jpys",
-    "ext": "https://m.610pkea.com"
+    "api": "csp_Mahou",
+    "indexs": 0
 },
 {
     "key": "csp_天堂",
@@ -116,12 +116,6 @@
     "type": 3,
     "api": "csp_AppYsV2",
     "ext": "http://39.105.18.5:5565/api.php/app/"
-},
-{
-    "key": "dr_大马猴",
-    "name": "🦓┃马猴┃影視",
-    "type": 3,
-    "api": "https://gitee.com/lyun_1_0/tb/raw/master/YS/马猴.js"
 },
 {
     "key": "fengyei",

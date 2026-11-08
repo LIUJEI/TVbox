@@ -274,11 +274,11 @@ function buildQuery(params) {
     return parts.length ? "?" + parts.join("&") : "";
 }
 
-async function apiOnce(h, path, qs, dev) {
+function apiOnce(h, path, qs, dev) {
     const url = "https://" + h.host + ":" + h.port + path + qs;
     let res = null;
     try {
-        res = await req(url, { method: "GET", headers: sigHeaders(dev), timeout: 15000 });
+        res = req(url, { method: "GET", headers: sigHeaders(dev), timeout: 15000 });
     } catch (e) {
         return { err: String(e && e.message ? e.message : e) };
     }
@@ -290,7 +290,7 @@ async function apiOnce(h, path, qs, dev) {
     return { obj: obj };
 }
 
-async function api(path, params, okCodes) {
+function api(path, params, okCodes) {
     okCodes = okCodes || [200];
     const qs = buildQuery(params);
     let last = "";
@@ -304,7 +304,7 @@ async function api(path, params, okCodes) {
             const h = order[i];
             let dev = devGet();
             for (let att = 0; att < 2; att++) {
-                const r = await apiOnce(h, path, qs, dev);
+                const r = apiOnce(h, path, qs, dev);
                 if (r.err) { last = r.err; netFail = true; continue; }
                 const obj = r.obj;
                 const code = obj.code;
@@ -326,7 +326,7 @@ async function api(path, params, okCodes) {
         }
         // 仅在网络层全挂时才做端点自愈
         if (pass === 0 && netFail) {
-            const found = await refreshHosts();
+            const found = refreshHosts();
             if (found && found.length) HOSTS = found;
         }
     }
@@ -341,11 +341,11 @@ function parseHostPort(u) {
     return { host: m[1], port: m[2] ? parseInt(m[2], 10) : 443 };
 }
 
-async function refreshHosts() {
+function refreshHosts() {
     for (let s = 0; s < ENDPOINT_SOURCES.length; s++) {
         const src = ENDPOINT_SOURCES[s];
         try {
-            const res = await req(src, { method: "GET", headers: { "User-Agent": PLAY_UA }, timeout: 12000 });
+            const res = req(src, { method: "GET", headers: { "User-Agent": PLAY_UA }, timeout: 12000 });
             if (!res || res.code !== 200) continue;
             const txt = String(res.content || "");
             const m = txt.match(/TVAPP_CONFIG_V1_BEGIN([\s\S]*?)TVAPP_CONFIG_V1_END/);
@@ -503,20 +503,20 @@ function cachePut(vid, rec) {
 }
 
 // ---------------- 接口 --------------
-async function init(ext) {
+function init(ext) {
     devNewDay();
     devFill();
     console.log("小鸡看看 初始化完成，设备池:", DEV_POOL.length);
 }
 
-async function home(filter) {
+function home(filter) {
     const result = {
         class: CATS.map(function (c) { return { type_id: c.id, type_name: c.name }; })
             .concat([{ type_id: RANK_TID, type_name: "🔥排行榜" }]),
         filters: buildFilters(),
         list: []
     };
-    const data = await api("/api.php/app/index/home");
+    const data = api("/api.php/app/index/home");
     if (data) {
         const seen = {};
         const rec = data.recommend || [];
@@ -540,14 +540,14 @@ async function home(filter) {
     return JSON.stringify(result);
 }
 
-async function homeVod() {
-    const h = JSON.parse(await home(false));
+function homeVod() {
+    const h = JSON.parse(home(false));
     return JSON.stringify({ list: h.list || [] });
 }
 
-async function rankList() {
+function rankList() {
     const out = [];
-    const data = await api("/api.php/app/ranking/list");
+    const data = api("/api.php/app/ranking/list");
     if (data && data.rankings) {
         for (let i = 0; i < data.rankings.length; i++) {
             const rk = data.rankings[i];
@@ -563,12 +563,12 @@ async function rankList() {
     return out;
 }
 
-async function category(tid, pg, filter, extend) {
+function category(tid, pg, filter, extend) {
     pg = parseInt(pg || 1, 10) || 1;
     extend = extend || {};
     if (tid === RANK_TID || String(tid).indexOf("c_rank") === 0) {
         if (pg > 1) return JSON.stringify({ list: [], page: pg, pagecount: 1, limit: 30, total: 0 });
-        const list = await rankList();
+        const list = rankList();
         return JSON.stringify({ list: list, page: 1, pagecount: 1, limit: 30, total: list.length });
     }
 
@@ -586,7 +586,7 @@ async function category(tid, pg, filter, extend) {
     if (y) params.year = y;
     if (so) params.sort = so;
 
-    const data = await api("/api.php/app/filter/vod", params);
+    const data = api("/api.php/app/filter/vod", params);
     if (data && Array.isArray(data)) {
         const list = data.map(vodOf);
         let pagecount = Math.floor(1000 / 30);
@@ -596,15 +596,15 @@ async function category(tid, pg, filter, extend) {
     return JSON.stringify({ list: [], page: pg, pagecount: pg, limit: 30, total: 0 });
 }
 
-async function search(wd, quick, pg) {
+function search(wd, quick, pg) {
     pg = parseInt(pg || 1, 10) || 1;
-    const data = await api("/api.php/app/search/index", { wd: wd, page: pg, limit: 30 });
+    const data = api("/api.php/app/search/index", { wd: wd, page: pg, limit: 30 });
     const list = data && Array.isArray(data) ? data.map(vodOf) : [];
     return JSON.stringify({ list: list, page: pg, pagecount: list.length >= 30 ? 999 : pg, limit: 30 });
 }
 
-async function playbackAll(vid) {
-    const data = await api("/api.php/app/vod/playback_v2", { vod_id: vid });
+function playbackAll(vid) {
+    const data = api("/api.php/app/vod/playback_v2", { vod_id: vid });
     const out = {};
     if (!data || !data.sources) return out;
     for (let i = 0; i < data.sources.length; i++) {
@@ -614,9 +614,9 @@ async function playbackAll(vid) {
     return out;
 }
 
-async function detail(id) {
+function detail(id) {
     const vid = String(Array.isArray(id) ? id[0] : id);
-    const data = await api("/api.php/app/vod/detail_v2", { vod_id: vid });
+    const data = api("/api.php/app/vod/detail_v2", { vod_id: vid });
     if (!data) return JSON.stringify({ list: [] });
 
     const det = data.detail || {};
@@ -632,7 +632,7 @@ async function detail(id) {
         names[f] = s(srcs[i].display_name) || f;
     }
 
-    const got = await playbackAll(vid);
+    const got = playbackAll(vid);
     for (const f in got) if (!names[f]) names[f] = s(got[f].display_name) || f;
 
     const order = [];
@@ -697,16 +697,16 @@ function frmFromToken(tok) {
     return "";
 }
 
-async function decode(tok, frm, retry) {
+function decode(tok, frm, retry) {
     retry = retry || 0;
-    const data = await api("/api.php/app/decode/url/",
+    const data = api("/api.php/app/decode/url/",
         { url: tok, vodFrom: frm, _t: Date.now() }, [1, 200]);
     if (typeof data === "string" && isUrl(data)) return data;
-    if (retry < 2) return await decode(tok, frm, retry + 1);
+    if (retry < 2) return decode(tok, frm, retry + 1);
     return "";
 }
 
-async function altEpisode(tok) {
+function altEpisode(tok) {
     for (let i = 0; i < epsCacheOrder.length; i++) {
         const vid = epsCacheOrder[i];
         const rec = epsCache[vid];
@@ -718,7 +718,7 @@ async function altEpisode(tok) {
             if (!hit) continue;
             for (let j = 0; j < toks.length; j++) {
                 if (toks[j][0] === hit) continue;
-                const u = await decode(toks[j][1], toks[j][0]);
+                const u = decode(toks[j][1], toks[j][0]);
                 if (u) {
                     console.log("[小鸡] 兜底换线路", hit, "->", toks[j][0]);
                     return u;
@@ -730,7 +730,7 @@ async function altEpisode(tok) {
     return "";
 }
 
-async function play(flag, id, flags) {
+function play(flag, id, flags) {
     let tok = s(id);
     let frm = "";
     const at = tok.lastIndexOf("@@");
@@ -751,12 +751,12 @@ async function play(flag, id, flags) {
         const f = cands[i];
         if (seen[f]) continue;
         seen[f] = true;
-        url = await decode(tok, f);
+        url = decode(tok, f);
         if (url) break;
     }
 
     if (!url) {
-        const alt = await altEpisode(tok);
+        const alt = altEpisode(tok);
         if (alt) {
             const header = { "User-Agent": PLAY_UA };
             if (alt.indexOf("shenhua7.vip") >= 0) header["Referer"] = "https://www.shenhua7.vip/";

@@ -169,6 +169,12 @@
     "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/蚂蚁.js"
 },
 {
+    "key": "开心影视",
+    "name": "🆚┃开心┃影視",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/开心.js"
+},
+{
     "key": "dr_农民影视",
     "name": "🆚┃农民┃影視",
     "type": 3,
@@ -277,10 +283,10 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/鬼片.js"
 },
 {
-    "key": "开心影视",
-    "name": "🆚┃开心┃影視",
+    "key": "dr_小鸡看看",
+    "name": "🆚┃看看┃影視",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/开心.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/小鸡.py"
 },
 {
     "key": "dr_小苹果",
@@ -305,12 +311,6 @@
     "name": "🆚┃人人┃高版",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/人人.js"
-},
-{
-    "key": "dr_小鸡看看",
-    "name": "🆚┃看看┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/小鸡.py"
 },
 {
     "key": "dr_南瓜",
@@ -385,10 +385,11 @@
     "api" : "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/du/花生.js"
 },
 {
-    "key": "dr_hongguo[短]",
-    "name": "🈺┃红果┃短剧",
+    "key": "dr_大全[短]",
+    "name": "🈺┃大全┃短剧",
     "type": 3,
-    "api": "https://oss-v1.wangmeipo.cn/236/红果短剧.py"
+    "api": "csp_XBPQ",
+    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/du/大全.json"
 },
 {
     "key": "dr_WUSENG[短]",

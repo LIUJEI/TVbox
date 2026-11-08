@@ -41,20 +41,6 @@
     "api" : "csp_Hulu",
     "indexs": 0
 },
-{ 
-    "key" : "麥田" , 
-    "name" : "🆑┃影視┃麥田" , 
-    "type" : 3 , 
-    "api" : "csp_Maitian" , 
-    "ext" : "http://172.247.227.203:25321/mtys.php" 
-},
-{ 
-    "key" : "dr_下饭" , 
-    "name" : "🍘┃下饭┃秒播" , 
-    "type" : 3 , 
-    "api" : "csp_XiaFan" , 
-    "ext" : "http://jugaoqing.com" 
-}, 
 {
     "key": "csp_1234影视",
     "name": "🌅┃影視┃四季",

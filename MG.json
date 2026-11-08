@@ -67,24 +67,6 @@
    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/饭团.js"
 },
 {
-    "key": "dr_小苹果",
-    "name": "🆚┃苹果┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/苹果.js"
-},
-{
-    "key": "dr_橘汁",
-    "name": "🆚┃橘汁┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/橘汁.js"
-},
-{
-    "key": "dr_华谊",
-    "name": "🆚┃华谊┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/华谊.js"
-},
-{
     "key": "dr_半日",
     "name": "🆚┃半日┃秒播",
     "type": 3,
@@ -125,12 +107,6 @@
     "name": "🆚┃王子┃影視",
     "type": 3,
     "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/王子.js"
-},
-{
-    "key": "dr_人人视频",
-    "name": "🆚┃人人┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/人人.js"
 },
 {
    "key": "dr_duoduo",
@@ -175,12 +151,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/茶杯.js"
 },
 {
-    "key": "dr_小鸡看看",
-    "name": "🆚┃看看┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/小鸡.py"
-},
-{
     "key": "dr_剧圈",
     "name": "🆚┃剧圈┃影視",
     "type": 3,
@@ -197,12 +167,6 @@
     "name": "🆚┃硬核┃影視",
     "type": 3,
     "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/硬核.js"
-},
-{
-    "key": "dr_努努影院",
-    "name": "🆚┃努努┃影視",
-    "type": 3,
-    "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/努努.js"
 },
 {
     "key": "dr_蚂蚁影视",
@@ -227,12 +191,6 @@
     "name": "🆚┃毒舌┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/毒舌.js"
-},
-{
-    "key": "dr_星辰",
-    "name": "🆚┃星辰┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/星辰.js"
 },
 {
     "key": "dr_葫芦",
@@ -323,6 +281,36 @@
     "name": "🆚┃开心┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/开心.js"
+},
+{
+    "key": "dr_小苹果",
+    "name": "🆚┃苹果┃高版",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/苹果.js"
+},
+{
+    "key": "dr_橘汁",
+    "name": "🆚┃橘汁┃高版",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/橘汁.js"
+},
+{
+    "key": "dr_华谊",
+    "name": "🆚┃华谊┃高版",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/华谊.js"
+},
+{
+    "key": "dr_人人视频",
+    "name": "🆚┃人人┃高版",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/人人.js"
+},
+{
+    "key": "dr_小鸡看看",
+    "name": "🆚┃看看┃影視",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/小鸡.py"
 },
 {
     "key": "dr_南瓜",

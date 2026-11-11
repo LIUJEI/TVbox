@@ -29,7 +29,7 @@
 },
 { 
     "key" : "csp_爱影" , 
-    "name" : "🍷┃影視┃爱影" , 
+    "name" : "💋┃影視┃爱影" , 
     "type" : 3 , 
     "api" : "csp_Aiying" ,
     "ext": "https://www.gs4x7nq4.com"
@@ -71,14 +71,14 @@
 },
 {
     "key": "懂片",
-    "name": "🍡🍭🥤┃影視┃懂片",
+    "name": "🍭┃影視┃懂片",
     "type": 3,
     "api": "csp_DongPian",
     "indexs": 0
 },
 {
     "key": "杜北",
-    "name": "🍷🍸🍹🍺🍻🥃🥤┃影視┃杜北",
+    "name": "🍸┃影視┃杜北",
     "type": 3,
     "api": "csp_Dubk",
     "indexs": 0
@@ -169,7 +169,7 @@
 },
 {
     "key": "1905",
-    "name": "📽📺┃影視┃老片",
+    "name": "📽┃影視┃老片",
     "type": 3,
     "api": "csp_Web1905",
     "indexs": 0

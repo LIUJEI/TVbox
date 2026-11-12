@@ -42,6 +42,34 @@
     "ext": "https://www.ixcyy.tv"
 },
 {
+    "key": "csp_快映fox",
+    "name": "🎞┃影視┃快映",
+    "type": 3,
+    "api": "csp_AppFox",
+    "ext": "https://www.pjb777.top/ky4kbgq7b273.json"
+},
+{
+    "key": "csp_农民",
+    "name": "🌾┃影視┃农民",
+    "type": 3,
+    "api": "csp_Wwys",
+    "ext": "https://vip.wwgz.cn:5200"
+},
+{
+    "key": "csp_天堂",
+    "name": "🎡┃影視┃天堂",
+    "type": 3,
+    "api": "csp_AppYsV2",
+    "ext": "http://39.105.18.5:5565/api.php/app/"
+},
+{
+    "key" : "csp_爱影" , 
+    "name" : "💋┃影視┃爱影" , 
+    "type": 3,
+    "api": "csp_Jpys",
+    "ext": "https://www.gs4x7nq4.com,https://y2s52n7.com"
+},
+{
     "key": "csp_1234影视",
     "name": "🥨┃影視┃四季",
     "type": 3,
@@ -119,48 +147,6 @@
     "indexs": 0
 },
 {
-    "key": "csp_快映fox",
-    "name": "🎞┃影視┃快映",
-    "type": 3,
-    "api": "csp_AppFox",
-    "ext": "https://www.pjb777.top/ky4kbgq7b273.json"
-},
-{
-    "key": "csp_农民",
-    "name": "🌾┃影視┃农民",
-    "type": 3,
-    "api": "csp_Wwys",
-    "ext": "https://vip.wwgz.cn:5200"
-},
-{
-    "key": "csp_天堂",
-    "name": "🎡┃影視┃天堂",
-    "type": 3,
-    "api": "csp_AppYsV2",
-    "ext": "http://39.105.18.5:5565/api.php/app/"
-},
-{ 
-    "key" : "csp_爱影" , 
-    "name" : "💋┃影視┃爱影" , 
-    "type" : 3 , 
-    "api" : "csp_Aiying" ,
-    "ext": "https://www.gs4x7nq4.com"
-},
-{
-    "key": "csp_哔哩视频",
-    "name": "🧶┃哔哩┃视频",
-    "type": 3,
-    "api": "csp_BiliYS",
-    "ext": {"cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"}
-},
-{
-    "key": "csp_金牌影视",
-    "name": "🏆┃影視┃金牌",
-    "type": 3,
-    "api": "csp_Jpys",
-    "ext": "https://www.gs4x7nq4.com,https://y2s52n7.com,https://m.sizhengxt.com,https://m.jiabaide.cn"
-},
-{
     "key": "csp_骚火影视",
     "name": "♨️┃影視┃骚火",
     "type": 3,
@@ -175,8 +161,21 @@
     "indexs": 0
 },
 {
+    "key": "csp_哔哩视频",
+    "name": "🧶┃哔哩┃视频",
+    "type": 3,
+    "api": "csp_BiliYS",
+    "ext": {"cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"}
+},
+{
+    "key": "js_腾讯视频",
+    "name": "🐧┃影視┃企鹅4K",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/qq4K.js"
+},
+{
     "key": "dr_小山影视",
-    "name": "🌰┃影視┃山楂",
+    "name": "🌰┃影視┃山楂4K",
     "type": 3,
     "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/xiaosan.js"
 },
@@ -396,10 +395,9 @@
 {
     "key": "csp_Kugouyy",
     "name": "🎸┃酷狗┃音乐",
-    "type": 3,
-    "api": "csp_Kugou",
-    "ext": {
-    "classes": [{"type_name": "酷狗","type_id": "kugou"}]}
+    "type":3,
+    "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/酷狗.js",
+    "changeable":0
 },
 {
     "key": "csp_kwms",

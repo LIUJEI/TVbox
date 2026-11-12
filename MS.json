@@ -291,7 +291,7 @@
         "dataKey" : "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==" , 
         "dataIv" : "OC1A06E197EF10CF3F6058CA7A803B5E" , 
         "pkg" : "com.juechufsh.android.xpg1" , 
-        "host" : "http://122.228.193.211:18008" , 
+        "host" : "" , 
         "site" : "https://gitee.com/lyun_1_0/TS/raw/main/lib/ren.txt" , 
         "version" : "1.0.0.3" , 
         "publicKey" : "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB" } 

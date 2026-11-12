@@ -28,6 +28,13 @@
     "ext": {"url": "http://v.rbotv.cn"}
 },
 {
+    "key": "csp_下饭",
+    "name": "🍘┃影視┃下饭",
+    "type": 3,
+    "api": "csp_JuXiaFan",
+    "indexs": 0
+},
+{
     "key": "csp_ixcyy",
     "name": "🌟┃影視┃星晨",
     "type": 3,
@@ -48,25 +55,11 @@
     "api": "csp_SouJu",
     "indexs": 0
 },
-{ 
-    "key" : "csp_爱影" , 
-    "name" : "💋┃影視┃爱影" , 
-    "type" : 3 , 
-    "api" : "csp_Aiying" ,
-    "ext": "https://www.gs4x7nq4.com"
-},
 {
     "key": "csp_米诺",
     "name": "🍚┃影視┃米诺",
     "type": 3,
     "api": "csp_AppMN",
-    "indexs": 0
-},
-{
-    "key": "csp_下饭",
-    "name": "🍘┃影視┃下饭",
-    "type": 3,
-    "api": "csp_JuXiaFan",
     "indexs": 0
 },
 {
@@ -146,6 +139,13 @@
     "api": "csp_AppYsV2",
     "ext": "http://39.105.18.5:5565/api.php/app/"
 },
+{ 
+    "key" : "csp_爱影" , 
+    "name" : "💋┃影視┃爱影" , 
+    "type" : 3 , 
+    "api" : "csp_Aiying" ,
+    "ext": "https://www.gs4x7nq4.com"
+},
 {
     "key": "csp_哔哩视频",
     "name": "🧶┃哔哩┃视频",
@@ -158,7 +158,7 @@
     "name": "🏆┃影視┃金牌",
     "type": 3,
     "api": "csp_Jpys",
-    "ext": "https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.sizhengxt.com,https://m.jiabaide.cn"
+    "ext": "https://www.gs4x7nq4.com,https://y2s52n7.com,https://m.sizhengxt.com,https://m.jiabaide.cn"
 },
 {
     "key": "csp_骚火影视",

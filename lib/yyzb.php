@@ -1,32 +1,32 @@
 🇨🇳魔盒公告🇨🇳,#genre#
 更新时间：2026.11.07,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$劉氏影業•IPV4K
 更新公告：看心情,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8$劉氏影業•IPV4K
+北京4K,http://38.75.136.137:82/live2/btv.m3u8?id=bjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+广东4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=gdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+广东4K,http://121.199.48.54/live1/jsbv1.m3u8?id=gdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+深圳4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=szws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+深圳4K,http://121.199.48.54/live1/jsbv1.m3u8?id=szws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+湖南4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=hnws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+湖南4K,http://121.199.48.54/live1/jsbv1.m3u8?id=hnws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+浙江4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+浙江4K,http://121.199.48.54/live1/jsbv1.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+浙江4K,http://121.199.48.54/live1/zjtv1.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+浙江4K,http://121.199.48.54/live1/zjtv.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+浙江4K,http://121.199.48.54/live1/zjtv2.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+江苏4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=jsws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+江苏4K,http://38.75.136.137:82/live2/jstv.m3u8?id=jsws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+江苏4K,http://121.199.48.54/live1/jsbv1.m3u8?id=jsws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+东方4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=dfws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+东方4K,http://121.199.48.54/live1/jsbv1.m3u8?id=dfws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+东方4K,http://38.75.136.137:82/live2/shkk.m3u8?id=dfws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+山东4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=sdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+山东4K,http://121.199.48.54/live1/jsbv1.m3u8?id=sdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+四川4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=scws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+四川4K,http://121.199.48.54/live1/jsbv1.m3u8?id=scws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
 苏州4K,https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8$劉氏影業•IPV4K
 河北4K,https://event.pull.hebtv.com:443/live/live101.m3u8$劉氏影業•IPV4K
 浙江4K,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8$劉氏影業•IPV4K
 东方4K,https://bp-resource-dfl.bestv.cn/148/3/video.m3u8$劉氏影業•IPV4K
-北京卫视4K,http://38.75.136.137:82/live2/btv.m3u8?id=bjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-广东卫视4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=gdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-广东卫视4K,http://121.199.48.54/live1/jsbv1.m3u8?id=gdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-深圳卫视4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=szws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-深圳卫视4K,http://121.199.48.54/live1/jsbv1.m3u8?id=szws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-湖南卫视4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=hnws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-湖南卫视4K,http://121.199.48.54/live1/jsbv1.m3u8?id=hnws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-浙江卫视4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-浙江卫视4K,http://121.199.48.54/live1/jsbv1.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-浙江卫视4K,http://121.199.48.54/live1/zjtv1.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-浙江卫视4K,http://121.199.48.54/live1/zjtv.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-浙江卫视4K,http://121.199.48.54/live1/zjtv2.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-江苏卫视4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=jsws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-江苏卫视4K,http://38.75.136.137:82/live2/jstv.m3u8?id=jsws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-江苏卫视4K,http://121.199.48.54/live1/jsbv1.m3u8?id=jsws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-东方卫视4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=dfws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-东方卫视4K,http://121.199.48.54/live1/jsbv1.m3u8?id=dfws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-东方卫视4K,http://38.75.136.137:82/live2/shkk.m3u8?id=dfws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-山东卫视4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=sdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-山东卫视4K,http://121.199.48.54/live1/jsbv1.m3u8?id=sdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-四川卫视4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=scws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-四川卫视4K,http://121.199.48.54/live1/jsbv1.m3u8?id=scws4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
 
 📡咪咕頻道,#genre#
 CCTV1综合,http://xch819.cn:7788/608807420

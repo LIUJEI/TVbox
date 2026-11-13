@@ -1,13 +1,13 @@
 🇨🇳魔盒公告🇨🇳,#genre#
 更新时间：2026.11.07,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$劉氏影業•IPV4K
 更新公告：看心情,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8$劉氏影業•IPV4K
+湖南4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=hnws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
+湖南4K,http://121.199.48.54/live1/jsbv1.m3u8?id=hnws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
 北京4K,http://38.75.136.137:82/live2/btv.m3u8?id=bjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
 广东4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=gdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
 广东4K,http://121.199.48.54/live1/jsbv1.m3u8?id=gdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
 深圳4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=szws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
 深圳4K,http://121.199.48.54/live1/jsbv1.m3u8?id=szws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-湖南4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=hnws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-湖南4K,http://121.199.48.54/live1/jsbv1.m3u8?id=hnws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
 浙江4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
 浙江4K,http://121.199.48.54/live1/jsbv1.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
 浙江4K,http://121.199.48.54/live1/zjtv1.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
@@ -1312,8 +1312,6 @@ CHC家庭影院,http://121.199.48.54/live1/jsbv1.m3u8?id=chcjt&usign=kyadU9GOnnU
 安徽经济生活,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahjj&usign=kyadU9GOnnUT4B-4qlTFqQ 
 安徽综艺体育,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahzy&usign=kyadU9GOnnUT4B-4qlTFqQ 
 安徽综艺体育,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahzy&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽综艺体育,http://112.30.194.221:20080/live/c41f112b83f644ddb082669501c8ecd3/hls.m3u8 
-安徽综艺体育,http://112.30.194.221:20080/live/c41f112b83f644ddb082669501c8ecd3.flv 
 安徽农业科教,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahkj&usign=kyadU9GOnnUT4B-4qlTFqQ 
 安徽农业科教,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahkj&usign=kyadU9GOnnUT4B-4qlTFqQ 
 安徽公共,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahgg&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -1325,32 +1323,15 @@ CHC家庭影院,http://121.199.48.54/live1/jsbv1.m3u8?id=chcjt&usign=kyadU9GOnnU
 蚌埠新闻综合,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahbbtv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
 池州新闻综合,http://gbds.chiznews.com:8037/live/xwzh.m3u8 
 池州新闻综合,http://gbds.chiznews.com:8037/live/xwzh.flv 
-淮北新闻频道,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahhbtv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
-淮北新闻频道,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahhbtv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
 淮北新闻频道,https://vms-x.hbnews.net/video/xwzh/index.m3u8 
-淮北新闻频道,https://live.hbnews.net/video/xwzh/index.m3u8 
-淮北经济生活,https://vms-x.hbnews.net/video/JJSH/index.m3u8 
-淮北经济生活,https://live.hbnews.net/video/ggpd/index.m3u8 
-宿州新闻综合,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahsztv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
-宿州新闻综合,http://live.ahsz.tv/video/s10001-szzh/index.m3u8 
-宿州新闻综合,rtmp://live.ahsz.tv/video/s10001-szzh 
-宿州科教生活,http://live.ahsz.tv/video/s10001-kxjy/index.m3u8 
-宿州科教生活,rtmp://live.ahsz.tv/video/s10001-kxjy 
-阜阳都市文艺,http://41007.hlsplay.aodianyun.com/tv_radio_41007/tv_channel_2854.m3u8?auth_key=4835990545-0-0-80a02249988a1cd7a605401bb3a97442&extra_key=ohSJKJdeEa3QQlgmBxpudi6ezxha2e0nc6NZj3SHRORmaEFCgqd6yS2lGW3j-QQf56tTLDfQMDwAAnYcmDicXDRhX7-vqQx3Y2n2ERhE5FWfT3X--ob2iuEq3JtYdHC_ndaPCeOBQdXbH--HpXp2yu84RkSRTHg6mejJ52Qu7did-D4rWp9iydThnLbjeQ_1 
-阜阳生活频道,http://41007.hlsplay.aodianyun.com/tv_radio_41007/tv_channel_2853.m3u8?auth_key=4835990486-0-0-dcdb6cc0aee871a664044ee7a3e83308&extra_key=jiEx28IYtuWJ1_w9kBTIOKIb4qAj8AdUpC907-3A-1heP_ZkcC9shKy2LFM4R9AiQLgQILrQJL1arILWCMAAizwLLRfZ5JckaokxNmuSv2KZs6SyYxsEki45eCNOFysmPiq_XKQRYYjgnOQiBte9knM20QVSjr7_kfGY0ZMQJoKWXhwFqOC7MaahYRl6X9Bv 
-阜阳教育频道,http://41007.hlsplay.aodianyun.com/tv_radio_41007/tv_channel_2852.m3u8?auth_key=4835990057-0-0-017419faa93529a4aa5fc283632732ca&extra_key=vQshsQkSOG1FT9Mb763SReA_ScJbWZE1GdTHuMtghVIye3UhXJWOF-WqFU3cuQ-uD1nO3QrpvlmEGnULzFj7L_nbUOgIFmahrvO-Mu8U3Rx4MRBSMj7QUjXKdwK-4_tfiHF9qHU4TLF_9Q9bpL7Sk2xp6AMy4uMlD3O5Hmrnu1w2QzhRwTPxeTmKO9iTZamR 
 铜陵新闻综合,https://p8.vzan.com/slowlive/536089074155663092/live.m3u8?zbid=639013&tpid=814175747 
-亳州新闻频道,http://121.199.48.54/live1/ahqx.m3u8?id=ahbztv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
 亳州新闻频道,http://zbbf2.ahbztv.com/live/416.m3u8 
-亳州新闻频道,http://121.199.48.54/live1/ahbztv.m3u8?fmt=flv&id=ahbztv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
 亳州新闻频道,http://121.199.48.54/live1/ahbztv.m3u8?id=ahbztv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
 亳州农村频道,http://zbbf2.ahbztv.com/live/418.m3u8 
 亳州农村频道,http://121.199.48.54/live1/ahbztv.m3u8?fmt=flv&id=ahbztv2&usign=kyadU9GOnnUT4B-4qlTFqQ 
 亳州农村频道,http://121.199.48.54/live1/ahbztv.m3u8?id=ahbztv2&usign=kyadU9GOnnUT4B-4qlTFqQ 
-黄山新闻综合,http://121.199.48.54/live1/ahqx.m3u8?id=ahhstv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
 黄山新闻综合,http://hslive.hsnewsnet.com/lsdream/hve9Wjs/1000/live.m3u8 
 黄山文旅频道,http://hslive.hsnewsnet.com/lsdream/iY92ady/1000/live.m3u8 
-芜湖新闻综合,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahwhtv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
 芜湖新闻综合,http://121.199.48.54/live1/hoge.m3u8?ip=ahwhtv&id=7&usign=kyadU9GOnnUT4B-4qlTFqQ 
 芜湖生活频道,http://121.199.48.54/live1/hoge.m3u8?ip=ahwhtv&id=9&usign=kyadU9GOnnUT4B-4qlTFqQ 
 安庆新闻综合,https://aq-live.media.xinhuamm.net/r/252b77197b104e1aa2456481204fb656.m3u8?auth_key=2341308330-0-0-4e8ffbdb0c0dcfab23e1b8962730f59d 
@@ -1360,8 +1341,7 @@ CHC家庭影院,http://121.199.48.54/live1/jsbv1.m3u8?id=chcjt&usign=kyadU9GOnnU
 安庆新闻综合,http://52223.hlsplay.aodianyun.com/tv_radio_52223/tv_channel_3214.m3u8?auth_key=4840160301-0-0-378c5d20acdfb32e54fe2f61b057ecff&extra_key=qj4e5_Ej_mtN2cbGJEcXXjgw_HVomOse5m7vYzTTZ4M3tRajimjfp6N0QpS7g3ceGHkR7LqT0Kxj8Tn2sRlk7RwZ0GaWLs_CkzOYAF6IHwgf6Lbta-F7B_2g6wO7mYGIamz4w7or8NkNjGhC4MExW4sdqzTUSoe9cXN-snl9s9OhN0PIDv0lxTbXYIJ7fSDU 
 安庆经济生活,https://aq-live.media.xinhuamm.net/r/ed093a3514bd4174b1dbd5af8a8e0a9c.m3u8?auth_key=2341308528-0-0-1d8df1d541b495f33875e247c9300fc1 
 安庆经济生活,http://52223.hlsplay.aodianyun.com/tv_radio_52223/tv_channel_3215.m3u8?auth_key=4840160247-0-0-09f173f08ee665e4b1b65aa69a5ee46d&extra_key=9Gv-6hfRrMAaAuD7AYFdmB969naxPovqhZHAkcCYJSb1EAOCXARnqb8CUtO3J79-DQBGs-_55m2odXUh9cAecLDbz52sbpGw9b0f7umLy91QXS1P_Ueiz0_24GvOOdDugwSYLDZBUq-Ia5AZgi3CDUtTcex5hgsjrgkpwyXJnQH37tIiCpZY3zrNbW0tiDDU 
-六安新闻综合,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahlatv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
-六安新闻综合,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahlatv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
+
 宣城综合频道,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahxctv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
 宣城综合频道,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahxctv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
 淮南新闻综合,http://121.199.48.54/live1/ahqx.m3u8?id=ahhntv1&usign=kyadU9GOnnUT4B-4qlTFqQ 

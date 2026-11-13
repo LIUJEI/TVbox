@@ -826,10 +826,10 @@ CCTV17,http://103.236.77.86:29824/673168256
 大湾区卫视,http://103.236.77.86:29824/608917627
 
 📡超清頻道,#genre# 
-热门推荐,http://121.199.48.54/live1/ad.m3u8?id=ad04&usign=kyadU9GOnnUT4B-4qlTFqQ 
-热门推荐,http://live.enai1.cn/playlist/845.m3u8 
-重温经典,http://121.199.48.54/live1/jsbv2b.m3u8?id=cwjd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-重温经典,http://121.199.48.54/live1/jsbv1.m3u8?id=cwjd&usign=kyadU9GOnnUT4B-4qlTFqQ 
+CCTV-4中文欧洲,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv4o&usign=kyadU9GOnnUT4B-4qlTFqQ 
+CCTV-4中文欧洲,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv4o&usign=kyadU9GOnnUT4B-4qlTFqQ 
+CCTV-4中文美洲,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv4m&usign=kyadU9GOnnUT4B-4qlTFqQ 
+CCTV-4中文美洲,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv4m&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-1HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-1HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-1HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -838,7 +838,6 @@ CCTV-1HD,http://121.199.48.54/live1/zbdq4.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4
 CCTV-1HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-1HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-1HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-2HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-2HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-2HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -848,7 +847,6 @@ CCTV-2HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4
 CCTV-2HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-2HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-2HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-3HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv3hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-3HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv3hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-3HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv3hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -858,7 +856,6 @@ CCTV-3HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv3hd&usign=kyadU9GOnnUT4B-4
 CCTV-3HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv3hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-3HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv3hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-3HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv3hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-4HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv4hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-4HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv4hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-4HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv4hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -868,7 +865,6 @@ CCTV-4HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv4hd&usign=kyadU9GOnnUT4B-4
 CCTV-4HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv4hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-4HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv4hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-4HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv4hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-5HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv5hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-5HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv5hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-5HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv5hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -878,7 +874,6 @@ CCTV-5HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv5hd&usign=kyadU9GOnnUT4B-4
 CCTV-5HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv5hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-5HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv5hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-5HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv5hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-6HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv6hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-6HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv6hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-6HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv6hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -888,7 +883,6 @@ CCTV-6HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv6hd&usign=kyadU9GOnnUT4B-4
 CCTV-6HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv6hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-6HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv6hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-6HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv6hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-7HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv7hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-7HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv7hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-7HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv7hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -898,7 +892,6 @@ CCTV-7HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv7hd&usign=kyadU9GOnnUT4B-4
 CCTV-7HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv7hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-7HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv7hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-7HD,http://38.75.136.137:82/live2/cctvxw.m3u8?bt=2&id=cctv7hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-8HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv8hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-8HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv8hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-8HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv8hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -907,7 +900,6 @@ CCTV-8HD,http://121.199.48.54/live1/zbdq3.m3u8?id=cctv8hd&usign=kyadU9GOnnUT4B-4
 CCTV-8HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv8hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-8HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv8hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-8HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv8hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-9HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv9hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-9HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv9hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-9HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv9hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -916,7 +908,6 @@ CCTV-9HD,http://121.199.48.54/live1/zbdq4.m3u8?id=cctv9hd&usign=kyadU9GOnnUT4B-4
 CCTV-9HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv9hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-9HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv9hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-9HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv9hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-10HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv10hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-10HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv10hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-10HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv10hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -926,7 +917,6 @@ CCTV-10HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv10hd&usign=kyadU9GOnnUT4B
 CCTV-10HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv10hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-10HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv10hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-10HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv10hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-11HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv11hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-11HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv11hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-11HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv11hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -936,7 +926,6 @@ CCTV-11HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv11hd&usign=kyadU9GOnnUT4B
 CCTV-11HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv11hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-11HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv11hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-11HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv11hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
- 
 CCTV-12HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv12hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-12HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv12hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-12HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv12hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -946,7 +935,6 @@ CCTV-12HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv12hd&usign=kyadU9GOnnUT4B
 CCTV-12HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv12hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-12HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv12hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-12HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv12hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-13HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv13hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-13HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv13hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-13HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv13hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -956,7 +944,6 @@ CCTV-13HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv13hd&usign=kyadU9GOnnUT4B
 CCTV-13HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv13hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-13HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv13hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-13HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv13hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-14HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv14hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-14HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv14hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-14HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv14hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -966,7 +953,6 @@ CCTV-14HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv14hd&usign=kyadU9GOnnUT4B
 CCTV-14HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv14hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-14HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv14hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-14HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv14hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-15HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv15hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-15HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv15hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-15HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv15hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -976,7 +962,6 @@ CCTV-15HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv15hd&usign=kyadU9GOnnUT4B
 CCTV-15HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv15hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-15HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv15hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-15HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv15hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-16HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv16hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-16HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv16hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-16HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv16hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -988,7 +973,6 @@ CCTV-16HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv16hd&usign=kyadU9GOnnUT4B
 CCTV-16HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv16hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-16HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv164k&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-16HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv164k&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-17HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv17hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-17HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv17hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-17HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv17hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -998,7 +982,6 @@ CCTV-17HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv17hd&usign=kyadU9GOnnUT4B
 CCTV-17HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv17hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-17HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv17hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-17HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv17hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
 CCTV-5+HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv5p&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-5+HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv5p&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-5+HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv5p&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -1009,10 +992,6 @@ CCTV-5+HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv5p&usign=kyadU9GOnnUT4B-4
 CCTV-5+HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv5p&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-5+HD,http://121.199.48.54/live1/zbdq7.m3u8?id=cctv5p&usign=kyadU9GOnnUT4B-4qlTFqQ 
 
-CCTV-4中文欧洲,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv4o&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-4中文欧洲,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv4o&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-4中文美洲,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv4m&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-4中文美洲,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv4m&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-4K超高清,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv4ka&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-4K超高清,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv4k&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-4K超高清,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv4ka&usign=kyadU9GOnnUT4B-4qlTFqQ 

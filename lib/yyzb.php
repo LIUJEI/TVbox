@@ -655,7 +655,7 @@ CCTV17,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.152:10548$劉氏影業•I
 广东卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.140:8914$劉氏影業•IPV6
 深圳卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.137:8896$劉氏影業•IPV6
 东方卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.142:8926$劉氏影業•IPV6
-东方卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.173:10674$劉氏影業•IPV6
+
 江苏卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.144:8938$劉氏影業•IPV6
 江苏卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.174:10680$劉氏影業•IPV6
 河北卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.113:9616$劉氏影業•IPV6

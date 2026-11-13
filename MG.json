@@ -562,6 +562,34 @@
     "ext": "https://ys.cxkjg.cn/api/provide/vod/"
 },
 {
+    "key": "csp_龙马影院",
+    "name": "🆑┃龙马┃影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "http://jhysj.jiaheyy.top/api.php/provide/vod"
+},
+{
+    "key": "csp_快龙影院",
+    "name": "🆑┃快龙┃影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://cdn.dzzyapi.com/api.php/provide/vod/"
+},
+{
+    "key": "csp_新浪影院",
+    "name": "🆑┃新浪┃影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "http://api.xinlangapi.com/xinlangapi.php/provide/vod"
+},
+{
+    "key": "csp_百度影院",
+    "name": "🆑┃百度┃影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://api.apibdzy.com/api.php/provide/vod"
+},
+{
     "key":"spider_2097848346373787648",
     "name":"🈚┃热播┃C4T",
     "type":4,

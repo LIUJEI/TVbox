@@ -825,7 +825,7 @@ CCTV17,http://103.236.77.86:29824/673168256
 三沙卫视,http://103.236.77.86:29824/961023778
 大湾区卫视,http://103.236.77.86:29824/608917627
 
-📡高清頻道,#genre# 
+📡超清頻道,#genre# 
 热门推荐,http://121.199.48.54/live1/ad.m3u8?id=ad04&usign=kyadU9GOnnUT4B-4qlTFqQ 
 热门推荐,http://live.enai1.cn/playlist/845.m3u8 
 重温经典,http://121.199.48.54/live1/jsbv2b.m3u8?id=cwjd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -1315,14 +1315,9 @@ CHC家庭影院,http://121.199.48.54/live1/jsbv1.m3u8?id=chcjt&usign=kyadU9GOnnU
 铜陵新闻综合,https://p8.vzan.com/slowlive/536089074155663092/live.m3u8?zbid=639013&tpid=814175747 
 亳州新闻频道,http://zbbf2.ahbztv.com/live/416.m3u8 
 亳州新闻频道,http://121.199.48.54/live1/ahbztv.m3u8?id=ahbztv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
-亳州农村频道,http://zbbf2.ahbztv.com/live/418.m3u8 
-亳州农村频道,http://121.199.48.54/live1/ahbztv.m3u8?id=ahbztv2&usign=kyadU9GOnnUT4B-4qlTFqQ 
 黄山新闻综合,http://hslive.hsnewsnet.com/lsdream/hve9Wjs/1000/live.m3u8 
 黄山文旅频道,http://hslive.hsnewsnet.com/lsdream/iY92ady/1000/live.m3u8 
 芜湖新闻综合,http://121.199.48.54/live1/hoge.m3u8?ip=ahwhtv&id=7&usign=kyadU9GOnnUT4B-4qlTFqQ 
-芜湖生活频道,http://121.199.48.54/live1/hoge.m3u8?ip=ahwhtv&id=9&usign=kyadU9GOnnUT4B-4qlTFqQ 
-宣城综合频道,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahxctv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
-宣城综合频道,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahxctv1&usign=kyadU9GOnnUT4B-4qlTFqQ  
 固镇新闻频道,http://www.guzhenm.com:7001/hls/hd-live.m3u8 
 广德新闻综合,https://live.gdtv.ah.cn/live/newsTV.m3u8 
 泾县新闻综合,https://apisave.jxnn.cn/hls/xwzonhe/playlist.m3u8 
@@ -1335,16 +1330,8 @@ CHC家庭影院,http://121.199.48.54/live1/jsbv1.m3u8?id=chcjt&usign=kyadU9GOnnU
 利辛综合频道,https://live.rong-lixin.com/hls/lixinxw/playlist.m3u8 
 蒙城新闻频道,https://p2hs.vzan.com/200263/698384284379943742/live.m3u8?zbid=200263&tpid=1914190744
 蒙城新闻频道,https://play-hsbj.vzan.com/200263/698384284379943742/live.m3u8 
-岳西综合频道,http://112.27.49.135:8090/hls/main0/playlist.m3u8 
 金寨综合频道,http://file.kanjinzhai.cn/hls/jinzhaixw/playlist.m3u8 
-安庆新闻综合,https://aq-live.media.xinhuamm.net/r/252b77197b104e1aa2456481204fb656.m3u8?auth_key=2341308330-0-0-4e8ffbdb0c0dcfab23e1b8962730f59d 
-安庆经济生活,https://aq-live.media.xinhuamm.net/r/ed093a3514bd4174b1dbd5af8a8e0a9c.m3u8?auth_key=2341308528-0-0-1d8df1d541b495f33875e247c9300fc1 
-阜阳都市文艺,http://41007.hlsplay.aodianyun.com/tv_radio_41007/tv_channel_2854.m3u8?auth_key=4835990545-0-0-80a02249988a1cd7a605401bb3a97442&extra_key=ohSJKJdeEa3QQlgmBxpudi6ezxha2e0nc6NZj3SHRORmaEFCgqd6yS2lGW3j-QQf56tTLDfQMDwAAnYcmDicXDRhX7-vqQx3Y2n2ERhE5FWfT3X--ob2iuEq3JtYdHC_ndaPCeOBQdXbH--HpXp2yu84RkSRTHg6mejJ52Qu7did-D4rWp9iydThnLbjeQ_1 
-阜阳生活频道,http://41007.hlsplay.aodianyun.com/tv_radio_41007/tv_channel_2853.m3u8?auth_key=4835990486-0-0-dcdb6cc0aee871a664044ee7a3e83308&extra_key=jiEx28IYtuWJ1_w9kBTIOKIb4qAj8AdUpC907-3A-1heP_ZkcC9shKy2LFM4R9AiQLgQILrQJL1arILWCMAAizwLLRfZ5JckaokxNmuSv2KZs6SyYxsEki45eCNOFysmPiq_XKQRYYjgnOQiBte9knM20QVSjr7_kfGY0ZMQJoKWXhwFqOC7MaahYRl6X9Bv 
-阜阳教育频道,http://41007.hlsplay.aodianyun.com/tv_radio_41007/tv_channel_2852.m3u8?auth_key=4835990057-0-0-017419faa93529a4aa5fc283632732ca&extra_key=vQshsQkSOG1FT9Mb763SReA_ScJbWZE1GdTHuMtghVIye3UhXJWOF-WqFU3cuQ-uD1nO3QrpvlmEGnULzFj7L_nbUOgIFmahrvO-Mu8U3Rx4MRBSMj7QUjXKdwK-4_tfiHF9qHU4TLF_9Q9bpL7Sk2xp6AMy4uMlD3O5Hmrnu1w2QzhRwTPxeTmKO9iTZamR 
-马鞍山综合频道,https://live.masbcx.cn/37da93f77452420d8990a9e91d865b81/94a165a5a7104676b7c68e39b4917d20.m3u8?auth_key=2334657789-9dd6b0079eb842f3a29bba1254dfedc3-0-2175f4b991c6e69d890d998237654a14 
-马鞍山科教生活,https://live.masbcx.cn/fe60c7f6a746404590186208394ceb43/935bce782af148c18a8048eabb0d7afa.m3u8?auth_key=2334657804-859d6a4ae6094480b20ff635612cd14d-0-8151ea4280c5f6a71fad438456ffa6df 
-阜南新闻综合,https://xhmm-new-live.media.xinhuamm.net/liveNoRecord/a42bf9ee9c224a44a393aafc33990c78_111ae5a842ff4b32ab277ed1d9e216c5.m3u8?auth_key=2017017629-3866c768f70a4b47a2352f7b746e7bc1-0-1470ba4cbd641cbe479da8838d3396da 
+
 
 📺港澳頻道,#genre#  
 凤凰中文,http://bobohome.ignorelist.com:20247/fengshows?id=2.m3u8

@@ -49,6 +49,13 @@
   "quickSearch": 1
 },
 {
+  "key": "csp_采集滴滴",
+  "name": "滴滴🍀影院",
+  "type": 3,
+  "api": "csp_CAiys",
+  "ext": "https://api.ddapi.cc/api.php/provide/vod"
+},
+{
   "key": "bhziyuan",
   "name": "箐箐🍀百花",
   "type": 1,

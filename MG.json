@@ -632,6 +632,41 @@
     "ext": "https://jyzyapi.com/provide/vod"
 },
 {
+    "key": "csp_mac_zy_厂长资源",
+    "name": "聚合┃厂长影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://api.changzhang.tv/api.php/provide/vod"
+},
+{
+    "key": "csp_mac_zy_无水印源",
+    "name": "聚合┃无水印院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://api.wsyzy.net/api.php/provide/vod"
+},
+{
+    "key": "csp_mac_zy_闪电资源",
+    "name": "聚合┃闪电影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://sdzyapi.com/api.php/provide/vod"
+},
+{
+    "key": "csp_mac_zy_索尼资源",
+    "name": "聚合┃索尼影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://suoniapi.com/api.php/provide/vod"
+},
+{
+    "key": "csp_mac_zy_芒果资源",
+    "name": "聚合┃芒果影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://caiji.mgzyapi.com/api.php/provide/vod"
+},
+{
     "key":"spider_2097848346373787648",
     "name":"🈚┃热播┃C4T",
     "type":4,

@@ -632,39 +632,46 @@
     "ext": "https://jyzyapi.com/provide/vod"
 },
 {
-    "key": "csp_mac_zy_厂长资源",
-    "name": "聚合┃厂长影院",
+    "key": "csp_厂长资源",
+    "name": "🆑┃厂长┃影院",
     "type": 3,
     "api": "csp_CAiys",
     "ext": "https://api.changzhang.tv/api.php/provide/vod"
 },
 {
-    "key": "csp_mac_zy_无水印源",
-    "name": "聚合┃无水印院",
+    "key": "csp_无水印源",
+    "name": "🆑┃无水┃印院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://api.wsyzy.net/api.php/provide/vod"
+    "ext": "https://api.wsyzy.net/api.php/provide/vod/at/josn"
 },
 {
-    "key": "csp_mac_zy_闪电资源",
-    "name": "聚合┃闪电影院",
+    "key": "csp_闪电资源",
+    "name": "🆑┃闪电┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://sdzyapi.com/api.php/provide/vod"
+    "ext": "https://sdzyapi.com/api.php/provide/vod/at/josn"
 },
 {
-    "key": "csp_mac_zy_索尼资源",
-    "name": "聚合┃索尼影院",
+    "key": "csp_索尼资源",
+    "name": "🆑┃索尼┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://suoniapi.com/api.php/provide/vod"
+    "ext": "https://suoniapi.com/api.php/provide/vod/at/josn"
 },
 {
-    "key": "csp_mac_zy_芒果资源",
-    "name": "聚合┃芒果影院",
+    "key": "csp_芒果资源",
+    "name": "🆑┃芒果┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://caiji.mgzyapi.com/api.php/provide/vod"
+    "ext": "https://caiji.mgzyapi.com/api.php/provide/vod/at/josn"
+},
+{
+    "key": "csp_艾旦资源",
+    "name": "🆑┃艾旦┃影视",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://www.lovedan.net/api.php/provide/vod/at/josn"
 },
 {
     "key":"spider_2097848346373787648",

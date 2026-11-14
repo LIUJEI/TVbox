@@ -41,19 +41,54 @@
   "jar": "https://cnb.cool/luotao-dev/tvbo/-/git/raw/main/jar/熊猫.jar"
 },
 {
+  "key": "csp_采集滴滴",
+  "name": "滴滴🥥影院",
+  "type": 3,
+  "api": "csp_CAiys",
+  "ext": "https://api.ddapi.cc/api.php/provide/vod"
+},
+{
+  "key": "csp_采集妖物",
+  "name": "妖物🥥影院",
+  "type": 3,
+  "api": "csp_CAiys",
+  "ext": "https://155api.com/api.php/provide/vod/at/xml"
+},
+{
+  "key": "csp_采集大奶子",
+  "name": "奶子🥥影院",
+  "type": 3,
+  "api": "csp_CAiys",
+  "ext": "https://apidanaizi.com/api.php/provide/vod"
+},
+{
+  "key": "csp_采集黑料",
+  "name": "黑料🥥影院",
+  "type": 3,
+  "api": "csp_CAiys",
+  "ext": "https://www.heiliaozyapi.com/api.php/provide/vod"
+},
+{
+  "key": "csp_采集玉兔",
+  "name": "玉兔🥥影院",
+  "type": 3,
+  "api": "csp_CAiys",
+  "ext": "https://apiyutu.com/api.php/provide/vod"
+},
+{
+  "key": "csp_采集凤凰",
+  "name": "凤凰🥥影院",
+  "type": 3,
+  "api": "csp_CAiys",
+  "ext": "http://fhapi9.com/api.php/provide/vod"
+},
+{
   "key": "采集G(滴滴)",
   "name": "箐箐🍀滴滴",
   "type": 1,
   "api": "https://api.ddapi.cc/api.php/provide/vod",
   "searchable": 1,
   "quickSearch": 1
-},
-{
-  "key": "csp_采集滴滴",
-  "name": "滴滴🍀影院",
-  "type": 3,
-  "api": "csp_CAiys",
-  "ext": "https://api.ddapi.cc/api.php/provide/vod"
 },
 {
   "key": "bhziyuan",

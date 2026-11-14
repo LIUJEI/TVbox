@@ -482,28 +482,28 @@
     "name": "🆑┃巨量┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://api.juliang.live/api/provide/vod/"
+    "ext": "https://api.juliang.live/api/provide/vod"
 },
 {
     "key": "csp_暴风资源",
     "name": "🆑┃暴风┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://bfzyapi.com/api.php/provide/vod/"
+    "ext": "https://bfzyapi.com/api.php/provide/vod"
 },
 {
     "key": "csp_电影天堂",
     "name": "🆑┃电影┃天堂",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "http://caiji.dyttzyapi.com/api.php/provide/vod/"
+    "ext": "http://caiji.dyttzyapi.com/api.php/provide/vod"
 },
 {
     "key": "csp_量子资源",
     "name": "🆑┃量子┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://cj.lziapi.com/api.php/provide/vod/"
+    "ext": "https://cj.lziapi.com/api.php/provide/vod"
 },
 {
     "key": "csp_优质资源",
@@ -517,49 +517,49 @@
     "name": "🆑┃非凡┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "http://ffzy.tv/api.php/provide/vod/"
+    "ext": "http://ffzy.tv/api.php/provide/vod"
 }, 
 {
     "key": "csp_吉吉资源",
     "name": "🆑┃吉吉┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://caiji.jjzyapi.com/api.php/provide/vod/"
+    "ext": "https://caiji.jjzyapi.com/api.php/provide/vod"
 },
 {
     "key": "csp_无尽资源",
     "name": "🆑┃无尽┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://api.wujinapi.me/api.php/provide/vod/"
+    "ext": "https://api.wujinapi.me/api.php/provide/vod"
 },
 {
     "key": "csp_360资源",
     "name": "🆑┃三六┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://360zy.com/api.php/provide/vod/"
+    "ext": "https://360zy.com/api.php/provide/vod"
 }, 
 {
     "key": "csp_速播资源",
     "name": "🆑┃速播┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://subocaiji.com/api.php/provide/vod/"
+    "ext": "https://subocaiji.com/api.php/provide/vod"
 },
 {
     "key": "csp_爱奇艺",
     "name": "🆑┃爱奇┃艺采",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://www.iqiyizyapi.com/api.php/provide/vod/"
+    "ext": "https://www.iqiyizyapi.com/api.php/provide/vod"
 },
 {
     "key": "csp_创享影院",
     "name": "🆑┃创享┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://ys.cxkjg.cn/api/provide/vod/"
+    "ext": "https://ys.cxkjg.cn/api/provide/vod"
 },
 {
     "key": "csp_龙马影院",
@@ -573,7 +573,7 @@
     "name": "🆑┃快龙┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://cdn.dzzyapi.com/api.php/provide/vod/"
+    "ext": "https://cdn.dzzyapi.com/api.php/provide/vod"
 },
 {
     "key": "csp_新浪影院",
@@ -588,6 +588,48 @@
     "type": 3,
     "api": "csp_CAiys",
     "ext": "https://api.apibdzy.com/api.php/provide/vod"
+},
+{
+    "key": "csp_虎牙影院",
+    "name": "🆑┃虎牙┃影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://www.huyaapi.com/api.php/provide/vod"
+},
+{
+    "key": "csp_红牛影院",
+    "name": "🆑┃红牛┃影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://www.hongniuzy2.com/api.php/provide/vod/at/josn"
+},
+{
+    "key": "csp_U酷影院",
+    "name": "🆑┃优酷┃影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://api.ukuapi88.com/api.php/provide/vod"
+},
+{
+    "key": "csp_大众影院",
+    "name": "🆑┃大众┃影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://cdn.dzzyapi.com/api.php/provide/vod"
+},
+{
+    "key": "csp_西瓜影院",
+    "name": "🆑┃西瓜┃影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://xiguazy.tv/api.php/provide/vod"
+},
+{
+    "key": "csp_鲸鱼影院",
+    "name": "🆑┃鲸鱼┃影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "https://jyzyapi.com/provide/vod"
 },
 {
     "key":"spider_2097848346373787648",

@@ -1,32 +1,10 @@
 🇨🇳魔盒公告🇨🇳,#genre#
-更新时间：2026.11.07,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$劉氏影業•IPV4K
-更新公告：看心情,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8$劉氏影業•IPV4K
-湖南4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=hnws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-湖南4K,http://121.199.48.54/live1/jsbv1.m3u8?id=hnws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-北京4K,http://38.75.136.137:82/live2/btv.m3u8?id=bjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-广东4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=gdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-广东4K,http://121.199.48.54/live1/jsbv1.m3u8?id=gdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-深圳4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=szws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-深圳4K,http://121.199.48.54/live1/jsbv1.m3u8?id=szws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-浙江4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-浙江4K,http://121.199.48.54/live1/jsbv1.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-浙江4K,http://121.199.48.54/live1/zjtv1.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-浙江4K,http://121.199.48.54/live1/zjtv.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-浙江4K,http://121.199.48.54/live1/zjtv2.m3u8?id=zjws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-江苏4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=jsws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-江苏4K,http://38.75.136.137:82/live2/jstv.m3u8?id=jsws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-江苏4K,http://121.199.48.54/live1/jsbv1.m3u8?id=jsws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-东方4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=dfws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-东方4K,http://121.199.48.54/live1/jsbv1.m3u8?id=dfws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-东方4K,http://38.75.136.137:82/live2/shkk.m3u8?id=dfws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-山东4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=sdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-山东4K,http://121.199.48.54/live1/jsbv1.m3u8?id=sdws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-四川4K,http://121.199.48.54/live1/jsbv2b.m3u8?id=scws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-四川4K,http://121.199.48.54/live1/jsbv1.m3u8?id=scws4k&usign=kyadU9GOnnUT4B-4qlTFqQ $劉氏影業•IPV4K
-苏州4K,https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8$劉氏影業•IPV4K
-河北4K,https://event.pull.hebtv.com:443/live/live101.m3u8$劉氏影業•IPV4K
-浙江4K,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8$劉氏影業•IPV4K
-东方4K,https://bp-resource-dfl.bestv.cn/148/3/video.m3u8$劉氏影業•IPV4K
+更新时间：2026.11.07,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
+更新公告：看心情,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+苏州4K,https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8$4K
+河北4K,https://event.pull.hebtv.com:443/live/live101.m3u8$4K
+浙江4K,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8$•4K
+东方4K,https://bp-resource-dfl.bestv.cn/148/3/video.m3u8$•4K
 
 📡咪咕頻道,#genre#
 CCTV1综合,http://xch819.cn:7788/608807420
@@ -181,17 +159,6 @@ CETV1,http://47.100.80.251:50001/923287154
 CETV2,http://47.100.80.251:50001/923287211
 CETV4,http://47.100.80.251:50001/923287339
 山东教育,http://47.100.80.251:50001/609154353
-熊猫频道01高清,http://47.100.80.251:50001/609158151
-熊猫频道1,http://47.100.80.251:50001/608933610
-熊猫频道2,http://47.100.80.251:50001/608933640
-熊猫频道3,http://47.100.80.251:50001/608934619
-熊猫频道4,http://47.100.80.251:50001/608934721
-熊猫频道5,http://47.100.80.251:50001/608935104
-熊猫频道6,http://47.100.80.251:50001/608935797
-熊猫频道7,http://47.100.80.251:50001/609169286
-熊猫频道8,http://47.100.80.251:50001/609169287
-熊猫频道9,http://47.100.80.251:50001/609169226
-熊猫频道10,http://47.100.80.251:50001/609169285
 最强综艺趴,http://47.100.80.251:50001/629942228
 嘉佳卡通,http://47.100.80.251:50001/614952364
 经典动画大集合,http://47.100.80.251:50001/629942219
@@ -199,167 +166,6 @@ CETV4,http://47.100.80.251:50001/923287339
 中华特产,http://47.100.80.251:50001/959986618
 环球旅游,http://47.100.80.251:50001/958475356
 梨园频道,http://47.100.80.251:50001/961930369
-德甲 法兰克福VS科隆 全场回放（李霄） 02:25,http://47.100.80.251:50001/968438573
-德甲 法兰克福VS科隆 全场回放（AI智慧观赛） 02:25,http://47.100.80.251:50001/968439356
-德甲 法兰克福VS科隆 全场回放（智能解说） 02:25,http://47.100.80.251:50001/968440044
-意甲 弗罗西诺内VS萨索洛 全场回放（乔迁） 02:40,http://47.100.80.251:50001/968439040
-法甲 勒芒VS图卢兹 全场回放（刘一臻） 02:40,http://47.100.80.251:50001/968439124
-法甲 勒芒VS图卢兹 全场回放（AI智慧观赛） 02:40,http://47.100.80.251:50001/968439317
-法甲 勒芒VS图卢兹 全场回放（智能解说） 02:40,http://47.100.80.251:50001/968439172
-西甲 拉科鲁尼亚VS莱万特 全场回放（洪宇青） 02:55,http://47.100.80.251:50001/968439994
-PFL PFL芝加哥站：卡穆什VS毕肖普 主赛（汪乐） 05:55,http://47.100.80.251:50001/968448206
-PFL PFL芝加哥站：卡穆什VS毕肖普 主赛（英文原声） 05:55,http://47.100.80.251:50001/968449368
-PFL PFL芝加哥站：卡穆什VS毕肖普 副赛（汪乐） 05:55,http://47.100.80.251:50001/968444510
-PFL PFL芝加哥站：卡穆什VS毕肖普 副赛（英文原声） 05:55,http://47.100.80.251:50001/968446858
-NBA 步行者VS雄鹿 全场回放（罗森） 06:55,http://47.100.80.251:50001/968442925
-NBA 步行者VS雄鹿 全场回放（英文原声） 06:55,http://47.100.80.251:50001/968444902
-NBA 活塞VS猛龙 全场回放（刘圳展） 06:55,http://47.100.80.251:50001/968443103
-NBA 活塞VS猛龙 全场回放（英文原声） 06:55,http://47.100.80.251:50001/968445331
-NBA 魔术VS热火 全场回放（金哲豪） 06:55,http://47.100.80.251:50001/968443020
-NBA 魔术VS热火 全场回放（英文原声） 06:55,http://47.100.80.251:50001/968444207
-NBA 76人VS凯尔特人 全场回放（蔡凯臣、季孟年） 06:55,http://47.100.80.251:50001/968443210
-NBA 76人VS凯尔特人 全场回放（英文原声） 06:55,http://47.100.80.251:50001/968444307
-NBA 公牛VS森林狼 全场回放（徐秦威） 07:55,http://47.100.80.251:50001/968444542
-NBA 公牛VS森林狼 全场回放（英文原声） 07:55,http://47.100.80.251:50001/968445988
-NBA 灰熊VS黄蜂 全场回放（刘沛元） 07:55,http://47.100.80.251:50001/968444484
-NBA 灰熊VS黄蜂 全场回放（英文原声） 07:55,http://47.100.80.251:50001/968451713
-NBA 鹈鹕VS奇才 全场回放（王凯） 07:55,http://47.100.80.251:50001/968444462
-NBA 鹈鹕VS奇才 全场回放（英文原声） 07:55,http://47.100.80.251:50001/968446624
-NBA 马刺VS国王 全场回放（王晓晨） 07:55,http://47.100.80.251:50001/968444479
-NBA 马刺VS国王 全场回放（英文原声） 07:55,http://47.100.80.251:50001/968446467
-NBA 独行侠VS老鹰 全场回放（盛哲） 07:55,http://47.100.80.251:50001/968444231
-NBA 独行侠VS老鹰 全场回放（英文原声） 07:55,http://47.100.80.251:50001/968446259
-铁人三项系列赛 北京怀柔铁人三项世界杯赛 2026北京怀柔铁人三项世界杯赛全场回放（官方解说） 08:30,http://47.100.80.251:50001/968447087
-铁人三项系列赛 北京怀柔铁人三项世界杯赛 2026北京怀柔铁人三项世界杯赛全场回放（官方解说）（二） 08:30,http://47.100.80.251:50001/968450949
-中国飞盘联赛 第四届中国飞盘联赛总决赛 第四届中国飞盘联赛总决赛全场回放（官方解说）（一） 09:20,http://47.100.80.251:50001/968450995
-中国飞盘联赛 第四届中国飞盘联赛总决赛 第四届中国飞盘联赛总决赛全场回放（官方解说）（二） 09:20,http://47.100.80.251:50001/968453572
-NBA 太阳VS爵士 全场回放（殷文玉） 09:55,http://47.100.80.251:50001/968447017
-NBA 太阳VS爵士 全场回放（英文原声） 09:55,http://47.100.80.251:50001/968448237
-NBA 勇士VS开拓者 全场回放（连睿、周鹏、邢晨、拜月宁） 09:55,http://47.100.80.251:50001/968449208
-NBA 勇士VS开拓者 全场回放（英文原声） 09:55,http://47.100.80.251:50001/968450602
-NBA 湖人VS掘金 全场回放（王冠证、曾令旭、陈正昊、廖昕阳） 10:25,http://47.100.80.251:50001/968448326
-NBA 湖人VS掘金 全场回放（英文原声） 10:25,http://47.100.80.251:50001/968449119
-NBA 湖人VS掘金 全场回放（AI字幕） 10:25,http://47.100.80.251:50001/968448398
-逐马计划 吴向东对谈——PB、训练和自媒体 2026逐马计划郑州站大咖分享会全场回放（赛场原声） 10:30,http://47.100.80.251:50001/968445818
-ONE冠军赛 ONE激战前夜：武士系列赛4特辑 武尊传奇谢幕 ONE激战前夜全场回放：武士系列赛4特辑（王琰博） 10:30,http://47.100.80.251:50001/968449729
-ONE冠军赛 ONE激战前夜：武士系列赛4特辑 武尊传奇谢幕 ONE激战前夜全场回放：武士系列赛4特辑（赛场原声） 10:30,http://47.100.80.251:50001/968451583
-高尔夫中国公开赛 杭州高尔夫公开赛 Day 1 2026杭州高尔夫公开赛Day1全场回放（官方解说）（一） 12:00,http://47.100.80.251:50001/968451265
-高尔夫中国公开赛 杭州高尔夫公开赛 Day 1 2026杭州高尔夫公开赛Day1全场回放（赛场原声） 12:00,http://47.100.80.251:50001/968454240
-环广西公路自行车世界巡回赛 环广西公路自行车世界巡回赛 2026环广西公路自行车世界巡回赛Day5全场回放（官方解说） 13:10,http://47.100.80.251:50001/968451368
-江苏省城市钓鱼超级联赛 第二届江苏省城市钓鱼超级联赛总决赛 2026第二届江苏省城市钓鱼超级联赛总决赛Day2全场回放（官方解说）（一） 09:00,http://47.100.80.251:50001/968451285
-江苏省城市钓鱼超级联赛 第二届江苏省城市钓鱼超级联赛总决赛 2026第二届江苏省城市钓鱼超级联赛总决赛Day2全场回放（官方解说）（二） 09:00,http://47.100.80.251:50001/968453560
-桂超联赛 广西漓泉天龍VS柳州龙城 全场回放 14:20,http://47.100.80.251:50001/968454997
-ONE冠军赛 哈格蒂TKO秋元皓贵 吉成名高终结马斯多卫冕 全场回放（赵凡尘、刘梦阳、任中贤） 14:25,http://47.100.80.251:50001/968455251
-ONE冠军赛 哈格蒂TKO秋元皓贵 吉成名高终结马斯多卫冕 全场回放（英文原声） 14:25,http://47.100.80.251:50001/968466297
-辽超 沈阳队VS朝阳队 全场回放 14:55,http://47.100.80.251:50001/968454137
-中甲 延边龙鼎VS佛山南狮 全场回放（官方解说） 14:50,http://47.100.80.251:50001/968453076
-中乙 山西崇德荣海VS深圳二零二八 全场回放（全场回放） 14:50,http://47.100.80.251:50001/968453152
-中乙 兰州陇原竞技VS广州蒲公英 全场回放（官方解说） 14:50,http://47.100.80.251:50001/968452931
-BWF 丫邦、凤凰组合会师决赛 【回放】程星/张驰1-2蒋振邦/魏雅欣（王政） 20:00,http://47.100.80.251:50001/968450869
-BWF 丫邦、凤凰组合会师决赛 【回放】冯彦哲/黄东萍2-0许邦荣/赖沛君（孙宁智） 20:00,http://47.100.80.251:50001/968452632
-BWF 丫邦、凤凰组合会师决赛 【回放】山口茜2-0王祉怡（鸿昆） 20:00,http://47.100.80.251:50001/968458881
-BWF 丫邦、凤凰组合会师决赛 【回放】阿尔菲安/菲克里2-1梁伟铿/王昶（孙宁智） 20:00,http://47.100.80.251:50001/968454442
-BWF 丫邦、凤凰组合会师决赛 【回放】鲍骊婧/曹梓涵0-2陈康乐/蒂娜（鸿昆） 20:00,http://47.100.80.251:50001/968456598
-BWF 丫邦、凤凰组合会师决赛 【回放】金元浩/徐承宰0-2谢定峰/苏伟译（王政） 20:00,http://47.100.80.251:50001/968451663
-BWF 丫邦、凤凰组合会师决赛 【回放】铃木阳向/山北奈绪2-1中出堇/高桥美优（鸿昆） 20:00,http://47.100.80.251:50001/968465957
-BWF 丫邦、凤凰组合会师决赛 【回放】安洗莹2-0奥原希望（鸿昆） 20:00,http://47.100.80.251:50001/968469782
-BWF 丫邦、凤凰组合会师决赛 【回放】赖浩俊0-2拉尼尔（余博洋） 20:00,http://47.100.80.251:50001/968471610
-BWF 丫邦、凤凰组合会师决赛 【回放】安东森2-1小波波夫（余博洋） 20:00,http://47.100.80.251:50001/968473636
-BWF 丫邦、凤凰组合会师决赛 【全场回放】一号场地（英文原声）（一） 20:00,http://47.100.80.251:50001/968476868
-BWF 丫邦、凤凰组合会师决赛 【全场回放】一号场地（英文原声）（二） 20:00,http://47.100.80.251:50001/968476841
-中乙 上海赛更达VS广东铭途 全场回放（官方解说） 15:20,http://47.100.80.251:50001/968453436
-中国乒协会员联赛 单打第一、二阶段、团体第一阶段 全场回放（一） 10:00,http://47.100.80.251:50001/968453687
-中国乒协会员联赛 单打第一、二阶段、团体第一阶段 全场回放（二） 10:00,http://47.100.80.251:50001/968459456
-攀岩系列赛 中国攀岩联赛（河北邯郸肥乡站） 2026年中国攀岩联赛河北邯郸肥乡站全场回放（官方解说）（一） 09:00,http://47.100.80.251:50001/968450893
-攀岩系列赛 中国攀岩联赛（河北邯郸肥乡站） 2026年中国攀岩联赛河北邯郸肥乡站全场回放（官方解说）（三） 09:00,http://47.100.80.251:50001/968474567
-攀岩系列赛 中国攀岩联赛（河北邯郸肥乡站） 2026年中国攀岩联赛河北邯郸肥乡站全场回放（官方解说）（二） 09:00,http://47.100.80.251:50001/968476612
-中乙 武汉三镇B队VS泰安天贶 全场回放（官方解说） 16:50,http://47.100.80.251:50001/968455934
-中国自行车运动协会系列赛 UCI上海场地车世锦赛 2026中国自行车运动协会系列赛UCI上海场地车世锦赛Day4全场回放（官方解说） 17:30,http://47.100.80.251:50001/968468122
-NBA经典赛事 波士顿凯尔特人 vs 费城76人 全场回放（蔡凯臣、季孟年） 18:00,http://47.100.80.251:50001/968443210
-闽超 厦门队VS福州队 全场回放 17:55,http://47.100.80.251:50001/968466559
-闽超 厦门队VS福州队 全场回放 17:55,http://47.100.80.251:50001/968471869
-逐马计划 顶峰相见——丰配友对话赵家驹 顶峰相见——丰配友对话赵家驹全场回放（赛场原声） 18:00,http://47.100.80.251:50001/968453692
-楚超 孝感孝傲江湖队VS宜昌东阳光队 全场回放 18:30,http://47.100.80.251:50001/968469134
-琼超 琼中VS保亭 全场回放 18:30,http://47.100.80.251:50001/968467206
-FISE极限运动世界巡回赛 FISE极限运动世界巡回赛上海站 2026FISE极限运动世界巡回赛上海站全场回放（官方解说） 18:45,http://47.100.80.251:50001/968477173
-中超 大连英博海发VS深圳新鹏城 全场回放（孙雨轩、张辛昕、李子琪） 18:55,http://47.100.80.251:50001/968460165
-中超 大连英博海发VS深圳新鹏城 全场回放（AI智慧观赛） 18:55,http://47.100.80.251:50001/968460737
-中超 大连英博海发VS深圳新鹏城 全场回放（智能解说） 18:55,http://47.100.80.251:50001/968463867
-中甲 深圳青年人VS大连鲲城 全场回放（官方解说） 18:50,http://47.100.80.251:50001/968465706
-中甲 无锡吴钩VS定南赣联 全场回放（官方解说） 18:50,http://47.100.80.251:50001/968463436
-中甲 宁波职业足球俱乐部VS苏州东吴 全场回放（官方解说） 18:50,http://47.100.80.251:50001/968459920
-中乙 赣州瑞狮VS北京理工 全场回放 18:50,http://47.100.80.251:50001/968469142
-JCK 杨兴强17秒KO穆罕默德 卢安判定取胜 【副赛】（王琰博、郝俊） 19:00,http://47.100.80.251:50001/968456844
-JCK 杨兴强17秒KO穆罕默德 卢安判定取胜 【副赛】（官方解说） 19:00,http://47.100.80.251:50001/968457445
-JCK 杨兴强17秒KO穆罕默德 卢安判定取胜 【副赛】（英文解说） 19:00,http://47.100.80.251:50001/968457610
-JCK 杨兴强17秒KO穆罕默德 卢安判定取胜 【副赛】（第二直播间） 19:00,http://47.100.80.251:50001/968458146
-楚超 荆门金龙泉队VS武汉华工科技队 全场回放 19:00,http://47.100.80.251:50001/968470971
-楚超 咸宁外星人队VS黄石美尔雅队 全场回放 19:00,http://47.100.80.251:50001/968469854
-中甲 广西恒宸VS长春亚泰 全场回放（官方解说） 19:20,http://47.100.80.251:50001/968463983
-英超 埃弗顿VS切尔西 全场回放（詹俊、张路、林梦鸽） 19:15,http://47.100.80.251:50001/968465127
-英超 埃弗顿VS切尔西 全场回放（任锴、陈曦） 19:15,http://47.100.80.251:50001/968467806
-英超 埃弗顿VS切尔西 全场回放（陈渤胄） 19:15,http://47.100.80.251:50001/968462728
-英超 埃弗顿VS切尔西 全场回放（洪荒） 19:15,http://47.100.80.251:50001/968464746
-英超 埃弗顿VS切尔西 全场回放（AI智慧观赛） 19:15,http://47.100.80.251:50001/968464966
-浙BA 临海57-66丽水 2026浙江省城市篮球联赛全场回放：临海VS丽水（赛场原声） 19:30,http://47.100.80.251:50001/968472085
-浙BA 宁波90-85嘉兴 2026浙江省城市篮球联赛全场回放：宁波VS嘉兴（赛场原声） 19:30,http://47.100.80.251:50001/968472115
-粤超 广州VS梅州 全场回放 19:30,http://47.100.80.251:50001/968469907
-粤超 广州VS梅州 全场回放 19:30,http://47.100.80.251:50001/968471622
-粤超 广州VS梅州 全场回放 19:30,http://47.100.80.251:50001/968472668
-中超 云南玉昆VS重庆铜梁龙 全场回放 19:30,http://47.100.80.251:50001/968462284
-中超 云南玉昆VS重庆铜梁龙 全场回放 19:30,http://47.100.80.251:50001/968464559
-中超 云南玉昆VS重庆铜梁龙 全场回放（刘腾、冯潇霆） 19:30,http://47.100.80.251:50001/968464921
-中超 云南玉昆VS重庆铜梁龙 全场回放 19:30,http://47.100.80.251:50001/968464995
-中超 青岛海牛VS辽宁铁人楠波湾 全场回放（鲁靖明、王宇） 19:30,http://47.100.80.251:50001/968462419
-中超 青岛海牛VS辽宁铁人楠波湾 全场回放（AI智慧观赛） 19:30,http://47.100.80.251:50001/968463863
-CBA 江苏肯帝亚VS福建晋江文旅 全场回放（吴博文） 19:25,http://47.100.80.251:50001/968465119
-CBA 江苏肯帝亚VS福建晋江文旅 全场回放（赛场原声） 19:25,http://47.100.80.251:50001/968469592
-CBA 宁波町渥VS北京控股 全场回放（姜帆、季孟年） 19:25,http://47.100.80.251:50001/968464436
-CBA 宁波町渥VS北京控股 全场回放（林国雄） 19:25,http://47.100.80.251:50001/968463614
-CBA 宁波町渥VS北京控股 全场回放（周赫） 19:25,http://47.100.80.251:50001/968463055
-CBA 宁波町渥VS北京控股 全场回放（赛场原声） 19:25,http://47.100.80.251:50001/968465668
-CBA 四川锦城VS天津先行者 全场回放（寇逸豪） 19:25,http://47.100.80.251:50001/968464009
-CBA 四川锦城VS天津先行者 全场回放（赛场原声） 19:25,http://47.100.80.251:50001/968466826
-CBA 浙江浙商证券VS山西汾酒 全场回放（孙博、李根、刘铁、裴优） 19:25,http://47.100.80.251:50001/968464346
-CBA 浙江浙商证券VS山西汾酒 全场回放（郭知昊） 19:25,http://47.100.80.251:50001/968465338
-CBA 浙江浙商证券VS山西汾酒 全场回放（石楷文） 19:25,http://47.100.80.251:50001/968464330
-CBA 浙江浙商证券VS山西汾酒 全场回放（赛场原声） 19:25,http://47.100.80.251:50001/968468233
-湘超 湘潭队VS张家界队 全场回放 19:38,http://47.100.80.251:50001/968469041
-湘超 湘西队VS邵阳队 全场回放 19:38,http://47.100.80.251:50001/968470409
-湘超 郴州队VS永州队 全场回放 19:38,http://47.100.80.251:50001/968472312
-苏超 泰州队VS无锡队 全场回放 19:10,http://47.100.80.251:50001/968467795
-苏超 盐城队VS常州队 全场回放 19:10,http://47.100.80.251:50001/968465326
-英女超 阿森纳女足VS伯明翰女足 全场回放（兰子非） 19:30,http://47.100.80.251:50001/968469464
-楚超 襄阳东风风神队VS荆州恒隆队 全场回放 19:45,http://47.100.80.251:50001/968469597
-中超 山东泰山VS浙江俱乐部绿城 全场回放（涂远、董方卓、姚安妮） 19:45,http://47.100.80.251:50001/968468274
-西甲 西班牙人VS马德里竞技 全场回放（张天翼、李欣） 19:45,http://47.100.80.251:50001/968463897
-CBA 新疆广汇能源VS青岛崂山啤酒 全场回放（吕程、周鹏） 19:50,http://47.100.80.251:50001/968464555
-CBA 新疆广汇能源VS青岛崂山啤酒 全场回放（盛哲） 19:50,http://47.100.80.251:50001/968464251
-CBA 新疆广汇能源VS青岛崂山啤酒 全场回放（刘沛元） 19:50,http://47.100.80.251:50001/968464145
-CBA 新疆广汇能源VS青岛崂山啤酒 全场回放（赛场原声） 19:50,http://47.100.80.251:50001/968467969
-意甲 威尼斯VS那不勒斯 全场回放（刘焕） 20:45,http://47.100.80.251:50001/968471626
-德甲 埃尔沃斯贝格VS奥格斯堡 全场回放（吴子越） 21:15,http://47.100.80.251:50001/968469559
-德甲 沙尔克04VS美因茨 全场回放（刘洪新） 21:15,http://47.100.80.251:50001/968467387
-德甲 云达不莱梅VS帕德博恩 全场回放（周楚雄） 21:15,http://47.100.80.251:50001/968467761
-德甲 汉堡VS斯图加特 全场回放（刘洋） 21:15,http://47.100.80.251:50001/968467324
-德甲 柏林联VS多特蒙德 全场回放（沈云怡、秦游夏） 21:15,http://47.100.80.251:50001/968468537
-英超 曼城VS伊普斯维奇 全场回放（娄一晨、刘越、邵凌霄） 21:45,http://47.100.80.251:50001/968476812
-英超 富勒姆VS赫尔城 全场回放 21:45,http://47.100.80.251:50001/968469403
-英超 布伦特福德VS利物浦 全场回放（苏东、徐阳、程思钦） 21:45,http://47.100.80.251:50001/968470292
-英超 布伦特福德VS利物浦 全场回放（江忠德） 21:45,http://47.100.80.251:50001/968470072
-西甲 比利亚雷亚尔VS埃尔切 全场回放（李霄） 22:00,http://47.100.80.251:50001/968471397
-法甲 斯特拉斯堡VS巴黎圣日耳曼 全场回放（鹿中原、王宇） 23:10,http://47.100.80.251:50001/968473821
-法甲 斯特拉斯堡VS巴黎圣日耳曼 全场回放（AI智慧观赛） 23:10,http://47.100.80.251:50001/968474069
-法甲 斯特拉斯堡VS巴黎圣日耳曼 全场回放（智能解说） 23:10,http://47.100.80.251:50001/968475044
-意甲 博洛尼亚VS国际米兰 全场回放（刘腾、贺宇） 23:55,http://47.100.80.251:50001/968474909
-英超 纽卡斯尔联VS阿斯顿维拉 全场回放（刘焕） 00:25,http://47.100.80.251:50001/968474881
-英超 纽卡斯尔联VS阿斯顿维拉 全场回放（AI智慧观赛） 00:25,http://47.100.80.251:50001/968474745
-西甲 皇家贝蒂斯VS巴塞罗那 全场回放（张昊泽、李欣） 00:25,http://47.100.80.251:50001/968475360
-西甲 皇家贝蒂斯VS巴塞罗那 全场回放（AI智慧观赛） 00:25,http://47.100.80.251:50001/968475346
-西甲 皇家贝蒂斯VS巴塞罗那 全场回放（智能解说） 00:25,http://47.100.80.251:50001/968475382
-德甲 拜仁慕尼黑VSRB莱比锡 全场回放（胡小凡、张力） 00:15,http://47.100.80.251:50001/968474888
-法甲 里尔VS布雷斯特 全场回放（乔迁） 02:30,http://47.100.80.251:50001/968479563
-法甲 特鲁瓦VS朗斯 全场回放（张天翼） 02:30,http://47.100.80.251:50001/968480151
 
 CCTV1综合,http://47.103.64.145:8014/608807420
 CCTV2财经,http://47.103.64.145:8014/631780532
@@ -466,17 +272,6 @@ CETV1,http://47.103.64.145:8014/923287154
 CETV2,http://47.103.64.145:8014/923287211
 CETV4,http://47.103.64.145:8014/923287339
 山东教育,http://47.103.64.145:8014/609154353
-熊猫频道01高清,http://47.103.64.145:8014/609158151
-熊猫频道1,http://47.103.64.145:8014/608933610
-熊猫频道2,http://47.103.64.145:8014/608933640
-熊猫频道3,http://47.103.64.145:8014/608934619
-熊猫频道4,http://47.103.64.145:8014/608934721
-熊猫频道5,http://47.103.64.145:8014/608935104
-熊猫频道6,http://47.103.64.145:8014/608935797
-熊猫频道7,http://47.103.64.145:8014/609169286
-熊猫频道8,http://47.103.64.145:8014/609169287
-熊猫频道9,http://47.103.64.145:8014/609169226
-熊猫频道10,http://47.103.64.145:8014/609169285
 最强综艺趴,http://47.103.64.145:8014/629942228
 嘉佳卡通,http://47.103.64.145:8014/614952364
 经典动画大集合,http://47.103.64.145:8014/629942219
@@ -654,59 +449,78 @@ CBA 新疆广汇能源VS青岛崂山啤酒 全场回放（赛场原声） 19:50,
 西甲 瓦伦西亚VS毕尔巴鄂竞技 全场回放（智能解说） 02:55,http://47.103.64.145:8014/968480733
 
 📡IPV6频道,#genre#
-CCTV1,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.96:8550$劉氏影業•IPV6
-CCTV2,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.102:10250$劉氏影業•IPV6
-CCTV3,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.122:10370$劉氏影業•IPV6
-CCTV4,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.138:10466$劉氏影業•IPV6
-CCTV5,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.123:10376$劉氏影業•IPV6
-CCTV5+,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.234:9484$劉氏影業•IPV6
-CCTV6,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.124:10382$劉氏影業•IPV6
-CCTV7,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.103:10256$劉氏影業•IPV6
-CCTV8,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.125:10388$劉氏影業•IPV6
-CCTV9,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.104:10262$劉氏影業•IPV6
-CCTV10,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.105:10268$劉氏影業•IPV6
-CCTV11,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.154:10560$劉氏影業•IPV6
-CCTV12,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.106:10274$劉氏影業•IPV6
-CCTV13,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.161:9040$劉氏影業•IPV6
-CCTV14,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.107:10280$劉氏影業•IPV6
-CCTV15,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.155:10566$劉氏影業•IPV6
-CCTV16,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.247:11124$劉氏影業•IPV6
-CCTV17,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.152:10548$劉氏影業•IPV6
-北京卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.141:8920$劉氏影業•IPV6
-广东卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.140:8914$劉氏影業•IPV6
-深圳卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.137:8896$劉氏影業•IPV6
-东方卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.142:8926$劉氏影業•IPV6
-江苏卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.144:8938$劉氏影業•IPV6
-河北卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.113:9616$劉氏影業•IPV6
-河北卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.157:10578$劉氏影業•IPV6
-天津卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.68:10048$劉氏影業•IPV6
-重庆卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.149:10530$劉氏影業•IPV6
-湖南卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.139:8908$劉氏影業•IPV6
-浙江卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.143:8932$劉氏影業•IPV6
-江西卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.126:10394$劉氏影業•IPV6
-辽宁卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.71:10066$劉氏影業•IPV6
-安徽卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.70:10060$劉氏影業•IPV6
-东南卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.108:10286$劉氏影業•IPV6
-广西卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.191:10788$劉氏影業•IPV6
-贵州卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.150:10536$劉氏影業•IPV6
-海南卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.151:10542$劉氏影業•IPV6
-河南卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.168:10644$劉氏影業•IPV6
-黑龙江卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.138:8902$劉氏影業•IPV6
-四川卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.169:10650$劉氏影業•IPV6
-吉林卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.212:10914$劉氏影業•IPV6
-山东卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.69:10054$劉氏影業•IPV6
-云南卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.25:11304$劉氏影業•IPV6
-青海卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.24:11298$劉氏影業•IPV6
-新疆卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.30:11334$劉氏影業•IPV6
-西藏卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.31:11340$劉氏影業•IPV6
-兵团卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.32:11346$劉氏影業•IPV6
-宁夏卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.33:11352$劉氏影業•IPV6
-甘肃卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.23:11292$劉氏影業•IPV6
-内蒙古卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.41:8220$劉氏影業•IPV6
-山西卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.93:8532$劉氏影業•IPV6
-陕西卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.186:9196$劉氏影業•IPV6
-三沙卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.171:10662$劉氏影業•IPV6
-厦门卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.127:10400$劉氏影業•IPV6
+CCTV1综合,http://1.70.69.140:3000/cctv1/playlist.m3u8$央视网
+CCTV2财经,http://1.70.69.140:3000/cctv2/playlist.m3u8$央视网
+CCTV3综艺,http://1.70.69.140:3000/cctv3/playlist.$央视网
+CCTV4中文国际,http://1.70.69.140:3000/cctv4/playlist.m3u8$央视网
+CCTV5体育,http://1.70.69.140:3000/cctv5/playlist.m3u8$央视网
+CCTV6电影,http://1.70.69.140:3000/cctv6/playlist.m3u8$央视网
+CCTV7军农,http://1.70.69.140:3000/cctv7/playlist.m3u8$央视网
+CCTV8电视剧,http://1.70.69.140:3000/cctv8/playlist.m3u8$央视网
+CCTV9纪录,http://1.70.69.140:3000/cctv9/playlist.m3u8$央视网
+CCTV10科教,http://1.70.69.140:3000/cctv10/playlist.m3u8$央视网
+CCTV11戏曲,http://1.70.69.140:3000/cctv11/playlist.m3u8$央视网
+CCTV12,http://1.70.69.140:3000/cctv12/playlist.m3u8$央视网
+CCTV13新闻,http://1.70.69.140:3000/cctv13/playlist.m3u8$央视网
+CCTV14少儿,http://1.70.69.140:3000/cctv14/playlist.m3u8$央视网
+CCTV15音乐,http://1.70.69.140:3000/cctv15/playlist.m3u8$央视网
+CCTV16,http://1.70.69.140:3000/cctv16/playlist.m3u8$央视网
+CCTV17,http://1.70.69.140:3000/cctv17/playlist.m3u8$央视网
+CCTV5+,http://1.70.69.140:3000/cctv5p/playlist.m3u8$央视网
+
+CCTV1,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.96:8550$IPTV
+CCTV2,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.102:10250$IPTV
+CCTV3,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.122:10370$IPTV
+CCTV4,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.138:10466$IPTV
+CCTV5,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.123:10376$IPTV
+CCTV5+,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.234:9484$IPTV
+CCTV6,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.124:10382$IPTV
+CCTV7,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.103:10256$IPTV
+CCTV8,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.125:10388$IPTV
+CCTV9,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.104:10262$IPTV
+CCTV10,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.105:10268$IPTV
+CCTV11,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.154:10560$IPTV
+CCTV12,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.106:10274$IPTV
+CCTV13,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.161:9040$IPTV
+CCTV14,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.107:10280$IPTV
+CCTV15,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.155:10566$IPTV
+CCTV16,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.247:11124$IPTV
+CCTV17,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.152:10548$IPTV
+北京卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.141:8920$IPTV
+广东卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.140:8914$IPTV
+深圳卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.137:8896$IPTV
+东方卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.142:8926$IPTV
+江苏卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.144:8938$IPTV
+河北卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.113:9616$IPTV
+河北卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.157:10578$IPTV
+天津卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.68:10048$IPTV
+重庆卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.149:10530$IPTV
+湖南卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.139:8908$IPTV
+浙江卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.143:8932$IPTV
+江西卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.126:10394$IPTV
+辽宁卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.71:10066$IPTV
+安徽卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.70:10060$IPTV
+东南卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.108:10286$IPTV
+广西卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.191:10788$IPTV
+贵州卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.150:10536$IPTV
+海南卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.151:10542$IPTV
+河南卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.168:10644$IPTV
+黑龙江卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.138:8902$IPTV
+四川卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.169:10650$IPTV
+吉林卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.212:10914$IPTV
+山东卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.69:10054$IPTV
+云南卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.25:11304$IPTV
+青海卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.24:11298$IPTV
+新疆卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.30:11334$IPTV
+西藏卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.31:11340$IPTV
+兵团卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.32:11346$IPTV
+宁夏卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.33:11352$IPTV
+甘肃卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.2.23:11292$IPTV
+内蒙古卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.41:8220$IPTV
+山西卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.93:8532$IPTV
+陕西卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.186:9196$IPTV
+三沙卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.171:10662$IPTV
+厦门卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.127:10400$IPTV
 CCTV1,http://222.223.41.27:8888/hls/1/index.m3u8$劉氏影業•IPV6
 CCTV2,http://222.223.41.27:8888/hls/2/index.m3u8$劉氏影業•IPV6
 CCTV3,http://222.223.41.27:8888/hls/3/index.m3u8$劉氏影業•IPV6
@@ -826,20 +640,20 @@ CCTV17,http://103.236.77.86:29824/673168256
 大湾区卫视,http://103.236.77.86:29824/608917627
 
 📡超清頻道,#genre# 
-CCTV-4中文欧洲,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv4o&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-4中文欧洲,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv4o&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-4中文美洲,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv4m&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-4中文美洲,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv4m&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-1HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-1HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-1HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-1HD,http://121.199.48.54/live1/zbdq3.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-1HD,http://121.199.48.54/live1/zbdq4.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-1HD,http://121.199.48.54/live1/zbdq5.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-1HD,http://121.199.48.54/live1/jsbv1.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-1HD,http://121.199.48.54/live1/zbdq6.m3u8?id=cctv1hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-2HD,http://121.199.48.54/live1/jsbv2b.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
-CCTV-2HD,http://121.199.48.54/live1/zbdq2.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
+CCTV-4中文欧洲,http://121.199.48.54/live1/jsbv2b.m3u8
+CCTV-4中文欧洲,http://121.199.48.54/live1/jsbv1.m3u8
+CCTV-4中文美洲,http://121.199.48.54/live1/jsbv2b.m3u8
+CCTV-4中文美洲,http://121.199.48.54/live1/jsbv1.m3u8
+CCTV-1HD,http://121.199.48.54/live1/jsbv2b.m3u8
+CCTV-1HD,http://121.199.48.54/live1/zbdq2.m3u8
+CCTV-1HD,http://121.199.48.54/live1/zbdq1.m3u8
+CCTV-1HD,http://121.199.48.54/live1/zbdq3.m3u8
+CCTV-1HD,http://121.199.48.54/live1/zbdq4.m3u8
+CCTV-1HD,http://121.199.48.54/live1/zbdq5.m3u8
+CCTV-1HD,http://121.199.48.54/live1/jsbv1.m3u8
+CCTV-1HD,http://121.199.48.54/live1/zbdq6.m3u8
+CCTV-2HD,http://121.199.48.54/live1/jsbv2b.m3u8
+CCTV-2HD,http://121.199.48.54/live1/zbdq2.m3u8
 CCTV-2HD,http://121.199.48.54/live1/zbdq1.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-2HD,http://121.199.48.54/live1/zbdq3.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
 CCTV-2HD,http://121.199.48.54/live1/zbdq4.m3u8?id=cctv2hd&usign=kyadU9GOnnUT4B-4qlTFqQ 
@@ -1273,44 +1087,6 @@ CHC家庭影院,http://121.199.48.54/live1/jsbv1.m3u8?id=chcjt&usign=kyadU9GOnnU
 延边卫视,https://srs.iyb983.cn/video/CYS/index.m3u8 
 康巴卫视,http://121.199.48.54/live1/xuexi.m3u8?id=kbws&usign=kyadU9GOnnUT4B-4qlTFqQ 
 康巴卫视,http://121.199.48.54/live1/xuexi1.m3u8?id=kbws&usign=kyadU9GOnnUT4B-4qlTFqQ 
-
-安徽影视,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahys&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽影视,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahys&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽经济生活,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahjj&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽经济生活,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahjj&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽综艺体育,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahzy&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽综艺体育,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahzy&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽农业科教,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahkj&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽农业科教,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahkj&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽公共,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahgg&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽公共,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahgg&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽国际,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahgj&usign=kyadU9GOnnUT4B-4qlTFqQ 
-安徽国际,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahgj&usign=kyadU9GOnnUT4B-4qlTFqQ 
-蚌埠新闻综合,http://38.75.136.137:82/live2/ahtv3.m3u8?id=ahbbtv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
-蚌埠新闻综合,http://38.75.136.137:82/live2/ahtv2.m3u8?id=ahbbtv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
-池州新闻综合,http://gbds.chiznews.com:8037/live/xwzh.m3u8 
-池州新闻综合,http://gbds.chiznews.com:8037/live/xwzh.flv 
-淮北新闻频道,https://vms-x.hbnews.net/video/xwzh/index.m3u8 
-铜陵新闻综合,https://p8.vzan.com/slowlive/536089074155663092/live.m3u8?zbid=639013&tpid=814175747 
-亳州新闻频道,http://zbbf2.ahbztv.com/live/416.m3u8 
-亳州新闻频道,http://121.199.48.54/live1/ahbztv.m3u8?id=ahbztv1&usign=kyadU9GOnnUT4B-4qlTFqQ 
-黄山新闻综合,http://hslive.hsnewsnet.com/lsdream/hve9Wjs/1000/live.m3u8 
-黄山文旅频道,http://hslive.hsnewsnet.com/lsdream/iY92ady/1000/live.m3u8 
-芜湖新闻综合,http://121.199.48.54/live1/hoge.m3u8?ip=ahwhtv&id=7&usign=kyadU9GOnnUT4B-4qlTFqQ 
-固镇新闻频道,http://www.guzhenm.com:7001/hls/hd-live.m3u8 
-广德新闻综合,https://live.gdtv.ah.cn/live/newsTV.m3u8 
-泾县新闻综合,https://apisave.jxnn.cn/hls/xwzonhe/playlist.m3u8 
-淮北矿业新闻综合,http://xcblive.hbcoal.com/3/sd/live.m3u8 
-祁门综合频道,http://file.qmxrmt.com/nmip-media/channellive/channel108622/playlist.m3u8 
-祁门综合频道,rtmp://tv.qmxrmt.com/chan/ch1 
-灵璧综合频道,http://live.cms.anhuinews.com/video/s10003-lbtv/index.m3u8 
-涡阳新闻综合,http://220.180.124.18:888/live/ch2.m3u8 
-涡阳新闻综合,http://220.180.124.18:888/live/ch0.m3u8 
-利辛综合频道,https://live.rong-lixin.com/hls/lixinxw/playlist.m3u8 
-蒙城新闻频道,https://p2hs.vzan.com/200263/698384284379943742/live.m3u8?zbid=200263&tpid=1914190744
-蒙城新闻频道,https://play-hsbj.vzan.com/200263/698384284379943742/live.m3u8 
-金寨综合频道,http://file.kanjinzhai.cn/hls/jinzhaixw/playlist.m3u8 
-
 
 📺港澳頻道,#genre#  
 凤凰中文,http://bobohome.ignorelist.com:20247/fengshows?id=2.m3u8

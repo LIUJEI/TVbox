@@ -1114,10 +1114,7 @@ CCTV17,https://a8.061899.xyz/mg/cctv17
 韩国Shopping NT,https://live.shoppingntmall.com/live/10011.m3u8
 韩国tvchosun2,http://onair2.cdn.tvchosun.com/origin2/_definst_/tvchosun_s3/playlist.m3u8
 韩国tvchosun,http://onair.cdn.tvchosun.com/origin1/_definst_/tvchosun_s1/playlist.m3u8
-BBS,http://bbstv.clouducs.com:1935/bbstv-live/livestream/chunklist_w1216149699.m3u8
-JTV,http://61.85.197.53:1935/jtv_live/myStream/chunklist_w1542137203.m3u8
-KCTV,http://119.77.96.184:1935/chn05/chn05/chunklist_w644291506.m3u8
-ANTV,http://antvlive.ab5c6921.cdnviet.com/antv/chunklist.m3u8
+韩国ANTV,http://antvlive.ab5c6921.cdnviet.com/antv/chunklist.m3u8
 
 
 📺港澳頻道,#genre#  

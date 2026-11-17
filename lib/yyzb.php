@@ -21,27 +21,48 @@
 TVBS新闻,http://61.221.215.25:8800/hls/9/index.m3u8
 大立电视,http://www.dalitv.com.tw:4568/live/dali/index.m3u8
 生命电视,http://61.216.67.119:1935/lifetv/lifetv.stream/manifest.m3u8
-韩国教会,http://liveko24-manminglobal3.ktcdn.co.kr/liveko24/gcnko_high/chunklist.m3u8
-韩国EBS1,http://ebsonairios.ebs.co.kr/groundwavefamilypc/familypc1m/playlist.m3u8
-韩国EBS2,http://ebsonairios.ebs.co.kr/ebs2familypc/familypc1m/playlist.m3u8
-韩国EBSe,http://ebsonairios.ebs.co.kr/plus3familypc/familypc1m/playlist.m3u8
-韩国EBS1,http://ebsonairios.ebs.co.kr/ebsutablet500k/tablet500k/playlist.m3u8
-韩国EBS2,http://ebsonairios.ebs.co.kr/ebs2tablet500k/tablet500k/ebs2tablet500k.index.m3u8
-韩国EBS1,http://ebsonairios.ebs.co.kr/groundwavetablet500k/tablet500k/playlist.m3u8
-韩国EBS1,http://ebsonairios.ebs.co.kr/groundwavetablet500k/tablet500k/groundwavetablet500k.m3u8
-韩国EBSi,http://ebsonairios.ebs.co.kr/plus1tablet500k/tablet500k/plus1tablet500k.index.m3u8
-韩国EBS+2,http://ebsonairios.ebs.co.kr/plus2tablet500k/tablet500k/plus2tablet500k.index.m3u8
-韩国RNA,http://5ddfc48289114.streamlock.net/CHsoom/LIVE/playist.m3u8
-韩国AfricaAsia,https://cdn3.wowza.com/1/ZVBYYXFLLzE0c3NC/Qk1FMURC/hls/live/playlist.m3u8
-韩国Asia-Pacific,https://cdn3.wowza.com/1/QmVNUVhTNTZSS3Uz/YWQ0aHpi/hls/live/playlist.m3u8
-韩国Korean,http://liveko24-manminglobal3.ktcdn.co.kr/liveko24/gcnko_1300k.stream/playlist.m3u8
-韩国GugbangTV,http://mediaworks.dema.mil.kr:1935/live_edge/cudo.sdp/playlist.m3u8
-韩国Shopping,https://s28.qtcdn.co.kr/media/liveM3U8/idx/518045142/enc/1860408350/playlist.m3u8
-韩国Lotte OneTV,https://onetvhlslive.lotteimall.com/lotteonetvlive/lotteonetvlive.mp4.m3u8
-韩国Shopping NT,https://live.shoppingntmall.com/live/10011.m3u8
-韩国tvchosun2,http://onair2.cdn.tvchosun.com/origin2/_definst_/tvchosun_s3/playlist.m3u8
-韩国tvchosun,http://onair.cdn.tvchosun.com/origin1/_definst_/tvchosun_s1/playlist.m3u8
-韩国ANTV,http://antvlive.ab5c6921.cdnviet.com/antv/chunklist.m3u8
+SBS JTV (406p) [Not 24/7],http://61.85.197.53:1935/jtv_live/myStream/playlist.m3u8
+EBS+2,http://ebsonairios.ebs.co.kr/plus2tablet500k/tablet500k/plus2tablet500k.index.m3u8
+MBC Jeju (제주 MBC) (352p) [Not 24/7],https://wowza.jejumbc.com/live/tv_jejumbc/playlist.m3u8
+EBSe,http://ebsonairios.ebs.co.kr/plus3tablet500k/tablet500k/plus3tablet500k.index.m3u8
+EBS-KIDS,http://ebsonairios.ebs.co.kr/ebsutablet500k/_definst_/tablet500k/playlist.m3u8
+RNA,http://5ddfc48289114.streamlock.net/CHsoom/LIVE/playist.m3u8
+GCN教会,http://liveko24-manminglobal3.ktcdn.co.kr/liveko24/gcnko_high/chunklist.m3u8
+MBC Mokpo (목포 MBC) (720p) [Not 24/7],http://vod.mpmbc.co.kr:1935/live/encoder-tv/playlist.m3u8
+EBS1,http://ebsonairios.ebs.co.kr/groundwavetablet500k/tablet500k/playlist.m3u8
+NHTV (720p),http://nonghyup.flive.skcdn.com/nonghyup/_definst_/nhlive/playlist.m3u8
+SBS CJB (540p) [Not 24/7],http://1.222.207.80:1935/live/cjbtv/playlist.m3u8
+Shopping NT (720p),https://live.shoppingntmall.com/live/10011.m3u8
+MBC Andong (안동 MBC) (360p) [Not 24/7],http://andong.webcasting.co.kr/live/mbc/playlist.m3u8
+MBC Chuncheon (춘천 MBC) (480p) [Not 24/7],https://stream.chmbc.co.kr/TV/myStream/playlist.m3u8
+KBS 2TV [Not 24/7],http://mytv.dothome.co.kr/ch/public/3.php
+NewKID4,https://stream.ads.ottera.tv/playlist.m3u8?network_id=888
+KBS Life (480p),http://mytv.dothome.co.kr/ch/catv/5.php
+JTV,http://61.85.197.53:1935/jtv_live/myStream/chunklist_w1542137203.m3u8
+ANTV,http://antvlive.ab5c6921.cdnviet.com/antv/chunklist.m3u8
+Home & Shopping (720p),https://s28.qtcdn.co.kr/media/liveM3U8/idx/518045142/enc/1860408350/playlist.m3u8
+MBN,http://mytv.dothome.co.kr/ch/catv/54.php
+KBS LiveCam DokDo (540p),http://kbs-dokdo.gscdn.com/dokdo_300/dokdo_300.stream/playlist.m3u8
+EBS 2,http://ebsonairios.ebs.co.kr/ebs2tablet500k/tablet500k/ebs2tablet500k.index.m3u8?
+Lotte OneTV (720p),https://onetvhlslive.lotteimall.com/lotteonetvlive/lotteonetvlive.mp4.m3u8
+KBS 1TV [Not 24/7],http://mytv.dothome.co.kr/ch/public/1.php
+Gugbang TV (1080p) [Not 24/7],http://mediaworks.dema.mil.kr:1935/live_edge/cudo.sdp/playlist.m3u8
+BBS Buddhist Broadcasting (1080p),http://bbstv.clouducs.com:1935/bbstv-live/livestream/playlist.m3u8
+KBS Drama (480p),http://mytv.dothome.co.kr/ch/catv/2.php
+CJ OnStyle (540p),https://live-ch1.cjonstyle.net/cjmalllive/stream2/playlist.m3u8
+NewKID2,https://stream.ads.ottera.tv/playlist.m3u8?network_id=878
+tvchosun2,http://onair2.cdn.tvchosun.com/origin2/_definst_/tvchosun_s3/playlist.m3u8
+NewKID4,https://stream.ads.ottera.tv/playlist.m3u8?network_id=872
+KCTV 광주 CH05 (720p) [Not 24/7],http://119.77.96.184:1935/chn05/chn05/playlist.m3u8
+tvchosun,http://onair.cdn.tvchosun.com/origin1/_definst_/tvchosun_s1/playlist.m3u8
+EBSi,http://ebsonairios.ebs.co.kr/plus1tablet500k/tablet500k/plus1tablet500k.index.m3u8
+KCTV,http://119.77.96.184:1935/chn05/chn05/chunklist_w644291506.m3u8
+CPBC,http://onair1.cpbc.co.kr:1935/tv/smil:live.smil/playlist.m3u8
+MBC Yeosu (여수 MBC) (1080p) [Not 24/7],https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8
+BBS佛教广播,http://bbstv.clouducs.com:1935/bbstv-live/livestream/chunklist_w1403706733.m3u8
+EBS1,http://ebsonairios.ebs.co.kr/groundwavefamilypc/familypc1m/playlist.m3u8
+EWTN Asia-Pacific (720p) [Not 24/7],https://cdn3.wowza.com/1/QmVNUVhTNTZSS3Uz/YWQ0aHpi/hls/live/playlist.m3u8
+
 美国CookingChannel,http://23.237.104.106:8080/USA_COOKING/index.m3u8
 美国VH1,http://23.237.104.106:8080/USA_VH1/index.m3u8
 美国AnimalPlanet,http://23.237.104.106:8080/USA_ANIMAL_PLANET/index.m3u8
@@ -107,71 +128,70 @@ TVBS新闻,http://61.221.215.25:8800/hls/9/index.m3u8
 美国Ion,https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/a5e7ebd8-80a4-49ed-8337-3f63f84673cc/1.m3u8
 美国The design network,https://amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlistR240p.m3u8
 美国CWGold,https://d1d726ny1vain2.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-femoe55fvrdvc/3bef8470-bcb1-49b1-a816-0737fa4c27cd/0.m3u8
-CCTV 4US,http://at0sat.tulix.tv:4542/bysid/882,236.5.3.114:49152
-AL EKHBARIYA,http://162.212.178.69:4442/bysid/805,236.4.3.37:49152
-OMAN TV HD,http://162.212.178.69:4442/bysid/802,236.4.3.34:49152
-SUDAN TV,http://162.212.178.69:4042/bysid/803,236.0.3.35:49152
-KUWAIT TV1 (Delay 7/8h),http://162.212.178.69:4442/bysid/815,236.4.3.47:49152
-Al Maghribia,http://162.212.178.70:4442/bysid/380,239.104.1.124:49152
-OMAN TV HD,http://162.212.178.69:4042/bysid/802,236.0.3.34:49152
-HISPAN TV,http://162.212.178.70:4542/bysid/1532,239.105.5.252:49152
-CGTN F,http://at0sat.tulix.tv:4542/bysid/3,236.5.0.3:49152
-RDP Internacional,http://162.212.178.69:4242/bysid/609,236.2.2.97:49152
-CGTN,http://at0sat.tulix.tv:4542/bysid/883,236.5.3.115:49152
-JORDAN TV,http://162.212.178.69:4442/bysid/812,236.4.3.44:49152
-CGTN DOCUMENTARY,http://at0sat.tulix.tv:4542/bysid/8,236.5.0.8:49152
-iFILM ENGLISH,http://162.212.178.70:4542/bysid/1533,239.105.5.253:49152
-LLBN His-Word TV,http://162.212.178.69:4742/bysid/11,236.7.0.11:49152
-SUDAN TV,http://162.212.178.69:4442/bysid/803,236.4.3.35:49152
-SAUDI TV HD,http://162.212.178.69:4242/bysid/10,236.2.0.10:49152
-Daystar,http://162.212.178.69:4742/bysid/2,236.7.0.2:49152
-KTV AL AKHBAR (Delay 7/8h),http://162.212.178.69:4442/bysid/816,236.4.3.48:49152
-Iran E Arayee SD,http://162.212.178.69:4242/bysid/16,236.2.0.16:49152
-CGTN DOCUMENTARY,http://162.212.178.69:4542/bysid/8,236.5.0.8:49152
-ESPERANZA TV,http://162.212.178.69:4742/bysid/12,236.7.0.12:49152
-KTV AL AKHBAR (Delay 7/8h),http://162.212.178.69:4042/bysid/816,236.0.3.48:49152
-Smile of a Child,http://162.212.178.70:4442/bysid/321,239.104.1.65:49152
-PRESS TV,http://162.212.178.70:4542/bysid/1531,239.105.5.251:49152
-CGTN F,http://162.212.178.69:4542/bysid/3,236.5.0.3:49152
-CANAL ALGERIE,http://162.212.178.69:4042/bysid/808,236.0.3.40:49152
-Saudi - Sunnah,http://162.212.178.69:4242/bysid/9,236.2.0.9:49152
-ESPERANZA TV,http://162.212.178.69:4742/bysid/202,236.7.0.202:49152
-RTPI,http://162.212.178.69:4242/bysid/608,236.2.2.96:49152
-2M Morocco,http://162.212.178.70:4442/bysid/381,239.104.1.125:49152
-Saudi - Quran,http://162.212.178.69:4242/bysid/8,236.2.0.8:49152
-CGTN,http://162.212.178.69:4542/bysid/883,236.5.3.115:49152
-Positiv,http://162.212.178.70:4442/bysid/322,239.104.1.66:49152
-Tele Congo,http://162.212.178.70:4442/bysid/524,239.104.2.12:49152
-TVGE Internacional,http://162.212.178.69:4742/bysid/4,236.7.0.4:49152
-Libya Al Watanya,http://162.212.178.69:4242/bysid/7,236.2.0.7:49152
-CCTV 4US,http://162.212.178.69:4542/bysid/882,236.5.3.114:49152
-SBN Domestic,http://162.212.178.69:4742/bysid/71,236.7.0.71:49152
-Radio Congo,http://162.212.178.70:4442/bysid/525,239.104.2.13:49152
-CANAL ALGERIE,http://162.212.178.70:4842/bysid/808,239.108.3.40:49152
-SUDAN TV,http://162.212.178.70:4842/bysid/803,239.108.3.35:49152
-AL EKHBARIYA,http://162.212.178.70:4842/bysid/805,239.108.3.37:49152
-OMAN TV HD,http://162.212.178.70:4842/bysid/802,239.108.3.34:49152
-KTV AL AKHBAR (Delay 7/8h),http://162.212.178.70:4842/bysid/816,239.108.3.48:49152
-JORDAN TV,http://162.212.178.70:4842/bysid/812,239.108.3.44:49152
-KUWAIT TV1 (Delay 7/8h),http://162.212.178.70:4842/bysid/815,239.108.3.47:49152
-Church Channel,http://162.212.178.70:4442/bysid/319,239.104.1.63:49152
-CANAL ALGERIE,http://162.212.178.69:4442/bysid/808,236.4.3.40:49152
-EEE NETWORK,http://162.212.178.70:4442/bysid/11,239.104.0.11:49152
-TBN TV,http://162.212.178.70:4442/bysid/318,239.104.1.62:49152
-KUWAIT TV1 (Delay 7/8h),http://162.212.178.69:4042/bysid/815,236.0.3.47:49152
-HOPE CHANNEL,http://162.212.178.69:4742/bysid/10,236.7.0.10:49152
-HOPE CHANNEL,http://162.212.178.69:4742/bysid/201,236.7.0.201:49152
-SABA World Promo,http://162.212.178.70:4542/bysid/819,239.105.3.51:49152
-SABA World Promo,http://162.212.178.70:4542/bysid/1522,239.105.5.242:49152
-AL EKHBARIYA,http://162.212.178.69:4042/bysid/805,236.0.3.37:49152
-SABA World Promo,http://162.212.178.70:4542/bysid/829,239.105.3.61:49152
-HOPE CHANNEL,http://162.212.178.69:4742/bysid/1,236.7.0.1:49152
-Parole Di Vita,http://162.212.178.70:4442/bysid/21,239.104.0.21:49152
-JORDAN TV,http://162.212.178.69:4042/bysid/812,236.0.3.44:49152
-SABA World Promo,http://162.212.178.70:4542/bysid/813,239.105.3.45:49152
-Al Mayadeen TV,http://162.212.178.70:4442/bysid/2,239.104.0.2:49152
-Al Sirat TV,http://162.212.178.70:4442/bysid/26,239.104.0.26:49152
-
+英国CCTV 4US,http://at0sat.tulix.tv:4542/bysid/882,236.5.3.114:49152
+英国AL EKHBARIYA,http://162.212.178.69:4442/bysid/805,236.4.3.37:49152
+英国OMAN TV HD,http://162.212.178.69:4442/bysid/802,236.4.3.34:49152
+英国SUDAN TV,http://162.212.178.69:4042/bysid/803,236.0.3.35:49152
+英国KUWAIT TV1 (Delay 7/8h),http://162.212.178.69:4442/bysid/815,236.4.3.47:49152
+英国Al Maghribia,http://162.212.178.70:4442/bysid/380,239.104.1.124:49152
+英国OMAN TV HD,http://162.212.178.69:4042/bysid/802,236.0.3.34:49152
+英国HISPAN TV,http://162.212.178.70:4542/bysid/1532,239.105.5.252:49152
+英国CGTN F,http://at0sat.tulix.tv:4542/bysid/3,236.5.0.3:49152
+英国RDP Internacional,http://162.212.178.69:4242/bysid/609,236.2.2.97:49152
+英国CGTN,http://at0sat.tulix.tv:4542/bysid/883,236.5.3.115:49152
+英国JORDAN TV,http://162.212.178.69:4442/bysid/812,236.4.3.44:49152
+英国CGTN DOCUMENTARY,http://at0sat.tulix.tv:4542/bysid/8,236.5.0.8:49152
+英国iFILM ENGLISH,http://162.212.178.70:4542/bysid/1533,239.105.5.253:49152
+英国LLBN His-Word TV,http://162.212.178.69:4742/bysid/11,236.7.0.11:49152
+英国SUDAN TV,http://162.212.178.69:4442/bysid/803,236.4.3.35:49152
+英国SAUDI TV HD,http://162.212.178.69:4242/bysid/10,236.2.0.10:49152
+英国Daystar,http://162.212.178.69:4742/bysid/2,236.7.0.2:49152
+英国KTV AL AKHBAR (Delay 7/8h),http://162.212.178.69:4442/bysid/816,236.4.3.48:49152
+英国Iran E Arayee SD,http://162.212.178.69:4242/bysid/16,236.2.0.16:49152
+英国CGTN DOCUMENTARY,http://162.212.178.69:4542/bysid/8,236.5.0.8:49152
+英国ESPERANZA TV,http://162.212.178.69:4742/bysid/12,236.7.0.12:49152
+英国KTV AL AKHBAR (Delay 7/8h),http://162.212.178.69:4042/bysid/816,236.0.3.48:49152
+英国Smile of a Child,http://162.212.178.70:4442/bysid/321,239.104.1.65:49152
+英国PRESS TV,http://162.212.178.70:4542/bysid/1531,239.105.5.251:49152
+英国CGTN F,http://162.212.178.69:4542/bysid/3,236.5.0.3:49152
+英国CANAL ALGERIE,http://162.212.178.69:4042/bysid/808,236.0.3.40:49152
+英国Saudi - Sunnah,http://162.212.178.69:4242/bysid/9,236.2.0.9:49152
+英国ESPERANZA TV,http://162.212.178.69:4742/bysid/202,236.7.0.202:49152
+英国RTPI,http://162.212.178.69:4242/bysid/608,236.2.2.96:49152
+英国2M Morocco,http://162.212.178.70:4442/bysid/381,239.104.1.125:49152
+英国Saudi - Quran,http://162.212.178.69:4242/bysid/8,236.2.0.8:49152
+英国CGTN,http://162.212.178.69:4542/bysid/883,236.5.3.115:49152
+英国Positiv,http://162.212.178.70:4442/bysid/322,239.104.1.66:49152
+英国Tele Congo,http://162.212.178.70:4442/bysid/524,239.104.2.12:49152
+英国TVGE Internacional,http://162.212.178.69:4742/bysid/4,236.7.0.4:49152
+英国Libya Al Watanya,http://162.212.178.69:4242/bysid/7,236.2.0.7:49152
+英国CCTV 4US,http://162.212.178.69:4542/bysid/882,236.5.3.114:49152
+英国SBN Domestic,http://162.212.178.69:4742/bysid/71,236.7.0.71:49152
+英国Radio Congo,http://162.212.178.70:4442/bysid/525,239.104.2.13:49152
+英国CANAL ALGERIE,http://162.212.178.70:4842/bysid/808,239.108.3.40:49152
+英国SUDAN TV,http://162.212.178.70:4842/bysid/803,239.108.3.35:49152
+英国AL EKHBARIYA,http://162.212.178.70:4842/bysid/805,239.108.3.37:49152
+英国OMAN TV HD,http://162.212.178.70:4842/bysid/802,239.108.3.34:49152
+英国KTV AL AKHBAR (Delay 7/8h),http://162.212.178.70:4842/bysid/816,239.108.3.48:49152
+英国JORDAN TV,http://162.212.178.70:4842/bysid/812,239.108.3.44:49152
+英国KUWAIT TV1 (Delay 7/8h),http://162.212.178.70:4842/bysid/815,239.108.3.47:49152
+英国Church Channel,http://162.212.178.70:4442/bysid/319,239.104.1.63:49152
+英国CANAL ALGERIE,http://162.212.178.69:4442/bysid/808,236.4.3.40:49152
+英国EEE NETWORK,http://162.212.178.70:4442/bysid/11,239.104.0.11:49152
+英国TBN TV,http://162.212.178.70:4442/bysid/318,239.104.1.62:49152
+英国KUWAIT TV1 (Delay 7/8h),http://162.212.178.69:4042/bysid/815,236.0.3.47:49152
+英国HOPE CHANNEL,http://162.212.178.69:4742/bysid/10,236.7.0.10:49152
+英国HOPE CHANNEL,http://162.212.178.69:4742/bysid/201,236.7.0.201:49152
+英国SABA World Promo,http://162.212.178.70:4542/bysid/819,239.105.3.51:49152
+英国SABA World Promo,http://162.212.178.70:4542/bysid/1522,239.105.5.242:49152
+英国AL EKHBARIYA,http://162.212.178.69:4042/bysid/805,236.0.3.37:49152
+英国SABA World Promo,http://162.212.178.70:4542/bysid/829,239.105.3.61:49152
+英国HOPE CHANNEL,http://162.212.178.69:4742/bysid/1,236.7.0.1:49152
+英国Parole Di Vita,http://162.212.178.70:4442/bysid/21,239.104.0.21:49152
+英国JORDAN TV,http://162.212.178.69:4042/bysid/812,236.0.3.44:49152
+英国SABA World Promo,http://162.212.178.70:4542/bysid/813,239.105.3.45:49152
+英国Al Mayadeen TV,http://162.212.178.70:4442/bysid/2,239.104.0.2:49152
+英国Al Sirat TV,http://162.212.178.70:4442/bysid/26,239.104.0.26:49152
 
 📡咪咕頻道,#genre#
 CCTV1综合,http://xch819.cn:7788/608807420

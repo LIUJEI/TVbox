@@ -1221,34 +1221,34 @@ CETV4,http://204.12.221.218:8181/3m1080p/cetv4.m3u8
 
 👑會員頻道_0000,#genre#
 移动网专用,
+齐藤丽.咖啡店搭讪温柔,https://t33.cdn2020.com/video/m3u8/2023/04/18/a703c32c/index.m3u8
+爸气十足EP13.会金发巨学生,https://t33.cdn2020.com/video/m3u8/2022/08/25/a7773b7b/index.m3u8
+维秘传媒.菲欧娜.奴的调教,https://t33.cdn2020.com/video/m3u8/2023/01/26/bddb00b4/index.m3u8
+望月优奈.海贼王REO同COSPLAY,https://t33.cdn2020.com/video/m3u8/2022/10/06/4ff17848/index
+白婷婷.和兄弟的假戏真做,https://t33.cdn2020.com/video/m3u8/2022/11/25/976bd772/index.m3u8
+豆传媒.ID5249.凌萱.富二代强上巨按摩师,https://t33.cdn2020.com/video/m3u8/2023/03/22/77680922/index.m3u8
 豆传媒.ID5229.刘小姗.顶级时间管理.老婆闺蜜极限偷,https://t33.cdn2020.com/video/m3u8/2023/03/04/3a564435/index.m3u8
 豆传媒.ID5222.莉娜.初恋的最清澈,https://t33.cdn2020.com/video/m3u8/2023/02/19/380e6253/index.m3u8
-PS029.齐藤丽.咖啡店搭讪温柔,https://t33.cdn2020.com/video/m3u8/2023/04/18/a703c32c/index.m3u8
-TZ-072.爸气十足EP13.会金发巨学生,https://t33.cdn2020.com/video/m3u8/2022/08/25/a7773b7b/index.m3u8
-维秘传媒.菲欧娜.奴的调教,https://t33.cdn2020.com/video/m3u8/2023/01/26/bddb00b4/index.m3u8
-TZ-076.望月优奈.海贼王REO同COSPLAY,https://t33.cdn2020.com/video/m3u8/2022/10/06/4ff17848/index.m3u8
-91BCM-008.白婷婷.和兄弟的假戏真做,https://t33.cdn2020.com/video/m3u8/2022/11/25/976bd772/index.m3u8
-豆传媒.ID5249.凌萱.富二代强上巨按摩师,https://t33.cdn2020.com/video/m3u8/2023/03/22/77680922/index.m3u8
-91CM-092.何苗.上错轿车找对郎,https://t33.cdn2020.com/video/m3u8/2021/05/06/bab3e931/index.m3u8
-IPZZ-435 まくった,https://t33.cdn2020.com/video/m3u8/2025/09/16/71d96b7b/index.m3u8
+何苗.上错轿车找对郎,https://t33.cdn2020.com/video/m3u8/2021/05/06/bab3e931/index.m3u8
+ まくった,https://t33.cdn2020.com/video/m3u8/2025/09/16/71d96b7b/index.m3u8
 Hard Core,http://live.redtraffic.xyz/hardcore.m3u8
 91BCM-010.莫夕慈.毕业多年后再前,https://t33.cdn2020.com/video/m3u8/2022/11/26/55201a46/index.m3u8
-QDED006.萌少女比初验,https://t33.cdn2020.com/video/m3u8/2022/11/19/0ca144bd/index.m3u8
-QDED005.极品纸春了,https://t33.cdn2020.com/video/m3u8/2022/11/19/53307c7c/index.m3u8
+萌少女比初验,https://t33.cdn2020.com/video/m3u8/2022/11/19/0ca144bd/index.m3u8
+极品纸春了,https://t33.cdn2020.com/video/m3u8/2022/11/19/53307c7c/index.m3u8
 豆传媒.ID5272.瑶瑶.上班嫖援郎是同事,https://t33.cdn2020.com/video/m3u8/2023/04/14/48e49328/index.m3u8
 豆传媒.ID5244.莉娜.风上司醉酒同事,https://t33.cdn2020.com/video/m3u8/2023/03/25/0181fea6/index.m3u8
 豆传媒.ID5223.芳.温泉馆风欠,https://t33.cdn2020.com/video/m3u8/2023/02/19/3262abe3/index.m3u8
-JDKR030.香月怜.抗日.我的家庭健教练,https://t33.cdn2020.com/video/m3u8/2023/04/14/3a8ccd5d/index.m3u8
+香月怜.抗日.我的家庭健教练,https://t33.cdn2020.com/video/m3u8/2023/04/14/3a8ccd5d/index.m3u8
 维秘传媒.香菜公主.小货独特按摩,https://t33.cdn2020.com/video/m3u8/2023/01/31/aa8e5031/index.m3u8
 豆传媒.ID5273.雯茜.扶弟魔身还债,https://t33.cdn2020.com/video/m3u8/2023/04/14/f58eb228/index.m3u8
 Interracial HD,http://live.redtraffic.xyz/interracial.m3u8
-QD012.洁咪.为用其极,https://t33.cdn2020.com/video/m3u8/2022/10/21/e5887107/index.m3u8
+洁咪.为用其极,https://t33.cdn2020.com/video/m3u8/2022/10/21/e5887107/index.m3u8
 Livecams,http://cdn.adultiptv.net/livecams.m3u8
 豆传媒.ID5251.夏绯.瑜伽的课程,https://t33.cdn2020.com/video/m3u8/2023/04/11/8d2b08c1/index.m3u8
-QDSS012.女神.考研的最后一关,https://t33.cdn2020.com/video/m3u8/2022/11/19/89423ffe/index.m3u8
-QDZH001.妈妈饥渴难耐诱奸儿子,https://t33.cdn2020.com/video/m3u8/2022/11/03/4b22fff5/index.m3u8
-IPZZ-677 手がカレン,https://t33.cdn2020.com/video/m3u8/2025/10/20/7c57d33a/index.m3u8
-91CM-093.杨思敏.搭讪美,https://t33.cdn2020.com/video/m3u8/2021/05/07/a5345f8f/index.m3u8
+女神.考研的最后一关,https://t33.cdn2020.com/video/m3u8/2022/11/19/89423ffe/index.m3u8
+妈妈饥渴难耐诱奸儿子,https://t33.cdn2020.com/video/m3u8/2022/11/03/4b22fff5/index.m3u8
+手がカレン,https://t33.cdn2020.com/video/m3u8/2025/10/20/7c57d33a/index.m3u8
+杨思敏.搭讪美,https://t33.cdn2020.com/video/m3u8/2021/05/07/a5345f8f/index.m3u8
 豆传媒.ID5242.刘小姗.精虫上脑的感闺蜜,https://t33.cdn2020.com/video/m3u8/2023/03/14/c70717d2/index.m3u8
 Big Tits,http://live.redtraffic.xyz/bigtits.m3u8
 91BCM-009.白婷婷.丈夫的计谋,https://t33.cdn2020.com/video/m3u8/2022/11/25/8012b1e6/index.m3u8

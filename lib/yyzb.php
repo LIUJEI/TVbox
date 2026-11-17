@@ -1221,10 +1221,8 @@ CETV4,http://204.12.221.218:8181/3m1080p/cetv4.m3u8
 
 👑會員頻道_0000,#genre#
 移动网专用,
-BlondeTeen2,http://xionggroup.uk:2347/livehttpplay?channel_id=18211
-FilthyTaboo,http://xionggroup.uk:2347/livehttpplay?channel_id=18217
-FakeHostel,http://xionggroup.uk:2347/livehttpplay?channel_id=18214
-AMATEUREURO,http://xionggroup.uk:2347/livehttpplay?channel_id=18209
+豆传媒.ID5229.刘小姗.顶级时间管理.老婆闺蜜极限偷,https://t33.cdn2020.com/video/m3u8/2023/03/04/3a564435/index.m3u8
+豆传媒.ID5222.莉娜.初恋的最清澈,https://t33.cdn2020.com/video/m3u8/2023/02/19/380e6253/index.m3u8
 PS029.齐藤丽.咖啡店搭讪温柔,https://t33.cdn2020.com/video/m3u8/2023/04/18/a703c32c/index.m3u8
 TZ-072.爸气十足EP13.会金发巨学生,https://t33.cdn2020.com/video/m3u8/2022/08/25/a7773b7b/index.m3u8
 维秘传媒.菲欧娜.奴的调教,https://t33.cdn2020.com/video/m3u8/2023/01/26/bddb00b4/index.m3u8
@@ -1234,8 +1232,6 @@ TZ-076.望月优奈.海贼王REO同COSPLAY,https://t33.cdn2020.com/video/m3u8/20
 91CM-092.何苗.上错轿车找对郎,https://t33.cdn2020.com/video/m3u8/2021/05/06/bab3e931/index.m3u8
 IPZZ-435 まくった,https://t33.cdn2020.com/video/m3u8/2025/09/16/71d96b7b/index.m3u8
 Hard Core,http://live.redtraffic.xyz/hardcore.m3u8
-豆传媒.ID5229.刘小姗.顶级时间管理.老婆闺蜜极限偷,https://t33.cdn2020.com/video/m3u8/2023/03/04/3a564435/index.m3u8
-豆传媒.ID5222.莉娜.初恋的最清澈,https://t33.cdn2020.com/video/m3u8/2023/02/19/380e6253/index.m3u8
 91BCM-010.莫夕慈.毕业多年后再前,https://t33.cdn2020.com/video/m3u8/2022/11/26/55201a46/index.m3u8
 QDED006.萌少女比初验,https://t33.cdn2020.com/video/m3u8/2022/11/19/0ca144bd/index.m3u8
 QDED005.极品纸春了,https://t33.cdn2020.com/video/m3u8/2022/11/19/53307c7c/index.m3u8

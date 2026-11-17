@@ -269,13 +269,13 @@
 {
   "name": "🌃综合传媒",
   "type": 0,
-  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/传媒.pnp",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/传媒.php",
   "epg": "https://epg.112114.eu.org/?ch={name}&date={date}"
 },
 {
   "name": "🌃经典珍藏",
   "type": 0,
-  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/珍藏.pnp",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/珍藏.php",
   "epg": "https://epg.112114.eu.org/?ch={name}&date={date}"
 }]
 }

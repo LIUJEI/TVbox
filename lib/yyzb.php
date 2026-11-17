@@ -43,70 +43,134 @@ TVBS新闻,http://61.221.215.25:8800/hls/9/index.m3u8
 韩国tvchosun,http://onair.cdn.tvchosun.com/origin1/_definst_/tvchosun_s1/playlist.m3u8
 韩国ANTV,http://antvlive.ab5c6921.cdnviet.com/antv/chunklist.m3u8
 美国CookingChannel,http://23.237.104.106:8080/USA_COOKING/index.m3u8
-VH1,http://23.237.104.106:8080/USA_VH1/index.m3u8
-AnimalPlanet,http://23.237.104.106:8080/USA_ANIMAL_PLANET/index.m3u8
-BETO TV LIFESTYLE ENGLISH,http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8
-BBC  NEWS,http://23.237.104.106:8080/USA_BBC_NEWS/mpegts
-Crime&Investigation,http://23.237.104.106:8080/USA_CRIME_INVESTIGATION/mpegts
-SHOWTIME_FAMILY,http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/tracks-v1a1/mono.m3u8
-Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
-CNA亚洲新闻,https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m3u8
-CNA亚洲新闻,http://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_4.m3u8
-RT Documentary,https://rt-rtd.rttv.com/live/rtdoc/playlist_4500Kb.m3u8
-30A TV,http://30a-tv.com/my999.m3u8
-TVA,http://fms.tvavicenza.it:1935/live/diretta_1/playlist.m3u8
-CNN EN ESPAÑOL,https://amg00803-amg00803c3-rakuten-us-5347.playouts.now.amagi.tv/playlist/amg00803-cnnfastinternational-cnnesponal-rakutenus/playlist.m3u8
-EWTN Asia-Pacific,https://cdn3.wowza.com/1/QmVNUVhTNTZSS3Uz/YWQ0aHpi/hls/live/playlist.m3u8
-NAT_GEO_WILD,http://23.237.104.106:8080/USA_NAT_GEO_WILD/tracks-v1a1/mono.m3u8
-Outdoor Channel,http://23.237.104.106:8080/USA_OUTDOOR/index.m3u8
-ITV HD,http://cdn10.live-tv.od.ua:8081/itvrv/abr/playlist.m3u8
-WE TV,http://23.237.104.106:8080/USA_WE_TV/tracks-v1a1/mono.m3u8
-EWTN Canada,https://cdn3.wowza.com/1/YW5wSWZiRGd2eFlU/bGV0aVBq/hls/live/playlist.m3u8
-ABC,https://d4ybyqrhce41r.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-xumo-linear-nbcu-hlsv3/master.m3u8?ads.channelId=99991626
-Syfy,http://23.237.104.106:8080/USA_SYFY/index.m3u8
-CGTN俄语,https://0472.org/hls/cgtne.m3u8
-TLC,http://79.127.238.228:14433
-BNC news,https://blacknewschannel-vizio.amagi.tv/playlist.m3u8
-FOOD_NETWORK,http://23.237.104.106:8080/USA_FOOD_NETWORK/tracks-v1a1/mono.m3u8
-CNN HD,https://turnerlive.warnermediacdn.com/hls/live/586495/cnngo/cnn_slate/VIDEO_0_3564000.m3u8
-NBCNewsNOW,https://d4whmvwm0rdvi.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-nbcu-linear/3e088b25-3e79-4f34-bbdf-afbcd40497f3/4.m3u8
-THE WEATHER CHANNEL,https://twcprod-live.twc-tv.com/v1/manifest/b4d4d63a49309cc5140171fb2e92485c31be1e9e/DSP_6228e4760505741a116f1ba2_twcprod-live/6bf09ce5-366b-463c-b67e-c4b799f73c3f/3.m3u8
-Womens_Sports_Network,https://d39accvx65hq9o.cloudfront.net/Womens_Sports_Network480.m3u8
-SonyOneFAVESUK,https://8a4805800dac428ebbf1d3cde0cdcf87.mediatailor.us-west-2.amazonaws.com/v1/manifest/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-806-UK-SONYONEFAVES-LG_UK/f3dfc4d0-f5ec-4ea8-b4b0-d0db3982bd9c/0.m3u8
-BRAVO,http://41.205.93.154/BRAVO/tracks-v1a1/mono.m3u8
-DW ESPAÑOL,https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8
-HLN,http://23.237.104.106:8080/USA_HLN/tracks-v1a1/mono.m3u8
-WionNews,https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8
-CNN H,https://d3fzntptkfpmvg.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-6rc4k0y56fezj/CNNFAST_GB.m3u8
-ANIMALPLANET,http://41.205.93.154/ANIMALPLANET/tracks-v1a1/mono.m3u8
-Grace Network,https://livecdn.live247stream.com/grace/tv/playlist.m3u8
-TheWeatherNetworkCA,https://amg01442-pelmorexcorp-theweathernetwork-lgca-f0v2i.amagi.tv/ts-us-e2-n1/playlist/amg01442-pelmorexcorp-theweathernetwork-lgca/cb553d1e7f6c678a93d43e61d4ef41a4da2427fc087a8d6933fb4b926bc10f41f8eda29ab30fb02b04940fa73f4e380d4d1a9a4ace0362d7b66aa9515b7d121b9d81a20a99d94e5cd58d5d5173f7651b52f91016d6354b59f1dd3724c97db9700e16a82e6b553982f449de2e109add5f947e2d8eb3dd7f39635a4ffc0c0bb4e207bcfae25a5bdb6ab3a54a1a9d7e41e6d341d4d61cead2c95a9f15876bf9409b92ed898214d0819635ac50b06051026317f7817d808759b3cc936a3c917023436c3a8ccea8da6b0aaf646663d5dee09a58a550a4e624857379ba10885c903f986ebf1bab933ecac380fe72710697f074530295d78cb7a14a59d067ffb1a7c8606c8bff027944d01fb6484703a5cef424b6ea23b7951ab8ee127753c19556d59ca293e1b1804fee49a0adcfb90d72714d252fa360f8db07b528d96be6cf03314a4856be935acaf4b6345d596eb6b061e236298af2a4ade25449a0071a5efb2ed55a111eab5e0947c900cda7661ce3400b812673f24847e628988305c59a819f6c50b4dad40cfc60fabb1ec0ef70c2075562219cc7026b7775408aad0c62317dd00be0d6dce8740c0de3f3c8f2b22352690233773aa2c1c24fb6a1e40c312b9b234c06751404d811d71bb96a2d3b1be82389ed631a84023263e2a22954596982d1a184f5b9a0298e5bf6f9d41a0a046d5a8d16387c2ab9da8c5dee765f7f685a851b6547cf733030d1a1e8d7bea55aefb85b8b144e3b54e0d42a1b7d381b620e88de6fd34ef0e175d3fdf17be8dfbf2f1ffb56cf00148d9ede79f6e98dc2460be2c43d755cb6e317fa5118e933f80eb5880db2dc54020f72444dd48757fa56bdadf7ad40a10888792a5dcf4792b8dee9ad0c3de695597d3a0f54036642735e60d2b0ee4d265ad3881ed678dbb116c32d55372c09d986104c85e7790f993b6a12d5caa5b08aee3322f54ddb5bfa452d926a575c8bab39ee90fcfafc861d336abc8d826a9a9cd2f9a6bbcb226d45683f95ce4b4672d42a82eb6d84963952dcb4b9e5b016fff449a8d9fed41bd77ecdfeb207ba9599bec863164a5f448eb99d983afaccc7c12619a12003178e9eecb444f6dfae0e7beb2780cf673ce856f63ab8283eff6c6b38c419537fb4ea9c2e600a61aa900711cd36ae233332d2c5886d3ac8cc35422cf180da0056850412e5080b2ffc3cb2aabe6a66efa81c1359b64b2e826381c499715871eebd5565124d5d45368015637bad7e4bb50abee1d5b46a0b8715c55a6ce837fc9417ef8924dadee8bfeee9316ea2b72b13f104e842f900c6cb80f53deb0235ff26c15432e88f9ccdc9eac6a5c6904b094fd817cd7ba71cfee99ad14d746d2b8e306a1f17ab6784616f749bcb52c6a23f09a7ceed0fc67c39660a063fc21cfed155677663b1a41ab9d879697d6320e2a154e1f3d5f0cc38fa11be2c62b4dd46123a594b5558e06e0921/26/1920x1080_8048040/index.m3u8
-Boomerang,http://23.237.104.106:8080/USA_BOOMERANG/index.m3u8
-ITV,http://cdn10.live-tv.od.ua:8081/itvrv/abr-lq/playlist.m3u8
-ViceTV,http://23.237.104.106:8080/USA_VICETV/index.m3u8
-BBC TWO,https://0145451975a64b35866170fd2e8fa486.mediatailor.eu-west-1.amazonaws.com/v1/manifest/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-5987/52449019-c378-4e85-b20e-1f51e0d5bb4a/4.m3u8
-Bloomberg 2K,https://liveprodusphoenixeast.akamaized.net/USPhx-HD/Channel-TX-USPhx-AWS-virginia-1/Source-USPhx-16k-1-s6lk2-BP-07-02-81ykIWnsMsg_live.m3u8
-wild tv,https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476/variant/22100055.m3u8
-CourtTV,https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/ts-us-w2-n2/playlist/amg01438-ewscrippscompan-courttv-tablo/cb543e1f796c648e9dd43c66cef340a1f9431fde1d6988693eb5518975d10724d4efa89da914ac30578f6680255f314120369809a11f11afce7ba83e357978738388c33b99c5476ee78a74736eac7f1d56e00d13c03d285aedc43644c531bc720053cf0c6d5d3dc4fd2af5340d98d5158a7b2c95adc361277d4a3cce0b0ca7f941a6fce64346de7eb5e4484b962711e3805fc8804dea9dd55ac8429b27a317998ff18dd2178182c432f801e3643b69480ef132919cb33f9ef1d80011937f2f06355ae8a4e191245ea77433977c62a9c501de00c7885fe12a57e945f0c7e3414de3824738c01880d444830ef5c34ef87b2b4981f6a98bb41d3cb361c489e6d3744648977e6d6ac677d12e2739dfa88544c48b3897b52a8ba0660e309bd16c9589b78faf9d8c49dc0af987ccd86c127132513dd114e2bb7dcb25d84fadcc3828480211fecd1b97d099161b4a7babac12941f12b2decba4da0d30c5295b79e072d65600239d603932b563a9d46c2cba270c842734b40d66d70cafee5e9acdbfca357b8daca013af50bee035858c45c30b1b560db4fe292d206d6dc0e263775d5acb57ebdecfa13a492fdfb7f5bca7773d1432035d1c8181b620c86ea1dbeebe6c35ae77d381bec7ce4ef0ae61894f303a0b/103/1920x1080_5058864/index.m3u8
-CNN H,https://d3hnx79nr9mhdw.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-1u2levt4fksmr/CNNFAST_GB.m3u8
-FOX NEWS NOW,http://138.121.15.230:9002/FOX-NEWS/index.m3u8
-BRAVO,http://41.205.93.154/BRAVO/index.m3u8
-NBC 26,https://content.uplynk.com/channel/1fbfb28ae5044f619f75ae0adb011989.m3u8
-Global Toronto,https://live.corusdigitaldev.com/groupd/live/8970c668-40cd-4ca9-8c4d-25fd04f619b5/live.isml/master.m3u8?checkedby:iptvcat.com
-E,http://23.237.104.106:8080/USA_E/tracks-v1a1/mono.m3u8
-XITENuevoLatino,https://d3bsgqzbpkrvbb.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-w288eaw03izg1/075ea560-48b3-46ee-a540-4652a11b6496/3.m3u8
-BritBoxMysteriesUK,https://1d7f286dfb844497ac68dd9d6eeb6ea6.mediatailor.us-west-2.amazonaws.com/v1/manifest/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-796-BRITBOXMYSTERIES-LG_US/a623a951-0765-40f6-83dd-307e7c64a4f5/0.m3u8
-HLN,http://23.237.104.106:8080/USA_HLN/index.m3u8
-Global News,https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/master.m3u8?checkedby:iptvcat.com
-Global BC,https://live.corusdigitaldev.com/groupa/live/48a5882b-a1ec-42d7-bfd7-6c2739e737da/live.isml/master.m3u8?checkedby:iptvcat.com
-CGTN Documentary,https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master480p.m3u8
-CNN HD,https://turnerlive.warnermediacdn.com/hls/live/586495/cnngo/cnn_slate/VIDEO_3_1464000.m3u8
-BBC EARTH,https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist540p.m3u8
-Global News,https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/master.m3u8
-MSNBC,http://primep2.tv:826/live/SourPatchKid/nlnE4DVQUs/102192.ts
-Ion,https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/a5e7ebd8-80a4-49ed-8337-3f63f84673cc/1.m3u8
-The design network,https://amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlistR240p.m3u8
-CWGold,https://d1d726ny1vain2.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-femoe55fvrdvc/3bef8470-bcb1-49b1-a816-0737fa4c27cd/0.m3u8
+美国VH1,http://23.237.104.106:8080/USA_VH1/index.m3u8
+美国AnimalPlanet,http://23.237.104.106:8080/USA_ANIMAL_PLANET/index.m3u8
+美国BETO TV LIFESTYLE ENGLISH,http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8
+美国BBC  NEWS,http://23.237.104.106:8080/USA_BBC_NEWS/mpegts
+美国Crime&Investigation,http://23.237.104.106:8080/USA_CRIME_INVESTIGATION/mpegts
+美国SHOWTIME_FAMILY,http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/tracks-v1a1/mono.m3u8
+美国Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
+美国CNA亚洲新闻,https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m3u8
+美国CNA亚洲新闻,http://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_4.m3u8
+美国RT Documentary,https://rt-rtd.rttv.com/live/rtdoc/playlist_4500Kb.m3u8
+美国30A TV,http://30a-tv.com/my999.m3u8
+美国TVA,http://fms.tvavicenza.it:1935/live/diretta_1/playlist.m3u8
+美国CNN EN ESPAÑOL,https://amg00803-amg00803c3-rakuten-us-5347.playouts.now.amagi.tv/playlist/amg00803-cnnfastinternational-cnnesponal-rakutenus/playlist.m3u8
+美国EWTN Asia-Pacific,https://cdn3.wowza.com/1/QmVNUVhTNTZSS3Uz/YWQ0aHpi/hls/live/playlist.m3u8
+美国NAT_GEO_WILD,http://23.237.104.106:8080/USA_NAT_GEO_WILD/tracks-v1a1/mono.m3u8
+美国Outdoor Channel,http://23.237.104.106:8080/USA_OUTDOOR/index.m3u8
+美国ITV HD,http://cdn10.live-tv.od.ua:8081/itvrv/abr/playlist.m3u8
+美国WE TV,http://23.237.104.106:8080/USA_WE_TV/tracks-v1a1/mono.m3u8
+美国EWTN Canada,https://cdn3.wowza.com/1/YW5wSWZiRGd2eFlU/bGV0aVBq/hls/live/playlist.m3u8
+美国ABC,https://d4ybyqrhce41r.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-xumo-linear-nbcu-hlsv3/master.m3u8?ads.channelId=99991626
+美国Syfy,http://23.237.104.106:8080/USA_SYFY/index.m3u8
+美国CGTN俄语,https://0472.org/hls/cgtne.m3u8
+美国TLC,http://79.127.238.228:14433
+美国BNC news,https://blacknewschannel-vizio.amagi.tv/playlist.m3u8
+美国FOOD_NETWORK,http://23.237.104.106:8080/USA_FOOD_NETWORK/tracks-v1a1/mono.m3u8
+美国CNN HD,https://turnerlive.warnermediacdn.com/hls/live/586495/cnngo/cnn_slate/VIDEO_0_3564000.m3u8
+美国NBCNewsNOW,https://d4whmvwm0rdvi.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-nbcu-linear/3e088b25-3e79-4f34-bbdf-afbcd40497f3/4.m3u8
+美国THE WEATHER CHANNEL,https://twcprod-live.twc-tv.com/v1/manifest/b4d4d63a49309cc5140171fb2e92485c31be1e9e/DSP_6228e4760505741a116f1ba2_twcprod-live/6bf09ce5-366b-463c-b67e-c4b799f73c3f/3.m3u8
+美国Womens_Sports_Network,https://d39accvx65hq9o.cloudfront.net/Womens_Sports_Network480.m3u8
+美国SonyOneFAVESUK,https://8a4805800dac428ebbf1d3cde0cdcf87.mediatailor.us-west-2.amazonaws.com/v1/manifest/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-806-UK-SONYONEFAVES-LG_UK/f3dfc4d0-f5ec-4ea8-b4b0-d0db3982bd9c/0.m3u8
+美国BRAVO,http://41.205.93.154/BRAVO/tracks-v1a1/mono.m3u8
+美国DW ESPAÑOL,https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8
+美国HLN,http://23.237.104.106:8080/USA_HLN/tracks-v1a1/mono.m3u8
+美国WionNews,https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8
+美国CNN H,https://d3fzntptkfpmvg.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-6rc4k0y56fezj/CNNFAST_GB.m3u8
+美国ANIMALPLANET,http://41.205.93.154/ANIMALPLANET/tracks-v1a1/mono.m3u8
+美国Grace Network,https://livecdn.live247stream.com/grace/tv/playlist.m3u8
+美国TheWeatherNetworkCA,https://amg01442-pelmorexcorp-theweathernetwork-lgca-f0v2i.amagi.tv/ts-us-e2-n1/playlist/amg01442-pelmorexcorp-theweathernetwork-lgca/cb553d1e7f6c678a93d43e61d4ef41a4da2427fc087a8d6933fb4b926bc10f41f8eda29ab30fb02b04940fa73f4e380d4d1a9a4ace0362d7b66aa9515b7d121b9d81a20a99d94e5cd58d5d5173f7651b52f91016d6354b59f1dd3724c97db9700e16a82e6b553982f449de2e109add5f947e2d8eb3dd7f39635a4ffc0c0bb4e207bcfae25a5bdb6ab3a54a1a9d7e41e6d341d4d61cead2c95a9f15876bf9409b92ed898214d0819635ac50b06051026317f7817d808759b3cc936a3c917023436c3a8ccea8da6b0aaf646663d5dee09a58a550a4e624857379ba10885c903f986ebf1bab933ecac380fe72710697f074530295d78cb7a14a59d067ffb1a7c8606c8bff027944d01fb6484703a5cef424b6ea23b7951ab8ee127753c19556d59ca293e1b1804fee49a0adcfb90d72714d252fa360f8db07b528d96be6cf03314a4856be935acaf4b6345d596eb6b061e236298af2a4ade25449a0071a5efb2ed55a111eab5e0947c900cda7661ce3400b812673f24847e628988305c59a819f6c50b4dad40cfc60fabb1ec0ef70c2075562219cc7026b7775408aad0c62317dd00be0d6dce8740c0de3f3c8f2b22352690233773aa2c1c24fb6a1e40c312b9b234c06751404d811d71bb96a2d3b1be82389ed631a84023263e2a22954596982d1a184f5b9a0298e5bf6f9d41a0a046d5a8d16387c2ab9da8c5dee765f7f685a851b6547cf733030d1a1e8d7bea55aefb85b8b144e3b54e0d42a1b7d381b620e88de6fd34ef0e175d3fdf17be8dfbf2f1ffb56cf00148d9ede79f6e98dc2460be2c43d755cb6e317fa5118e933f80eb5880db2dc54020f72444dd48757fa56bdadf7ad40a10888792a5dcf4792b8dee9ad0c3de695597d3a0f54036642735e60d2b0ee4d265ad3881ed678dbb116c32d55372c09d986104c85e7790f993b6a12d5caa5b08aee3322f54ddb5bfa452d926a575c8bab39ee90fcfafc861d336abc8d826a9a9cd2f9a6bbcb226d45683f95ce4b4672d42a82eb6d84963952dcb4b9e5b016fff449a8d9fed41bd77ecdfeb207ba9599bec863164a5f448eb99d983afaccc7c12619a12003178e9eecb444f6dfae0e7beb2780cf673ce856f63ab8283eff6c6b38c419537fb4ea9c2e600a61aa900711cd36ae233332d2c5886d3ac8cc35422cf180da0056850412e5080b2ffc3cb2aabe6a66efa81c1359b64b2e826381c499715871eebd5565124d5d45368015637bad7e4bb50abee1d5b46a0b8715c55a6ce837fc9417ef8924dadee8bfeee9316ea2b72b13f104e842f900c6cb80f53deb0235ff26c15432e88f9ccdc9eac6a5c6904b094fd817cd7ba71cfee99ad14d746d2b8e306a1f17ab6784616f749bcb52c6a23f09a7ceed0fc67c39660a063fc21cfed155677663b1a41ab9d879697d6320e2a154e1f3d5f0cc38fa11be2c62b4dd46123a594b5558e06e0921/26/1920x1080_8048040/index.m3u8
+美国Boomerang,http://23.237.104.106:8080/USA_BOOMERANG/index.m3u8
+美国ITV,http://cdn10.live-tv.od.ua:8081/itvrv/abr-lq/playlist.m3u8
+美国ViceTV,http://23.237.104.106:8080/USA_VICETV/index.m3u8
+美国BBC TWO,https://0145451975a64b35866170fd2e8fa486.mediatailor.eu-west-1.amazonaws.com/v1/manifest/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-5987/52449019-c378-4e85-b20e-1f51e0d5bb4a/4.m3u8
+美国Bloomberg 2K,https://liveprodusphoenixeast.akamaized.net/USPhx-HD/Channel-TX-USPhx-AWS-virginia-1/Source-USPhx-16k-1-s6lk2-BP-07-02-81ykIWnsMsg_live.m3u8
+美国wild tv,https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476/variant/22100055.m3u8
+美国CourtTV,https://amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv/ts-us-w2-n2/playlist/amg01438-ewscrippscompan-courttv-tablo/cb543e1f796c648e9dd43c66cef340a1f9431fde1d6988693eb5518975d10724d4efa89da914ac30578f6680255f314120369809a11f11afce7ba83e357978738388c33b99c5476ee78a74736eac7f1d56e00d13c03d285aedc43644c531bc720053cf0c6d5d3dc4fd2af5340d98d5158a7b2c95adc361277d4a3cce0b0ca7f941a6fce64346de7eb5e4484b962711e3805fc8804dea9dd55ac8429b27a317998ff18dd2178182c432f801e3643b69480ef132919cb33f9ef1d80011937f2f06355ae8a4e191245ea77433977c62a9c501de00c7885fe12a57e945f0c7e3414de3824738c01880d444830ef5c34ef87b2b4981f6a98bb41d3cb361c489e6d3744648977e6d6ac677d12e2739dfa88544c48b3897b52a8ba0660e309bd16c9589b78faf9d8c49dc0af987ccd86c127132513dd114e2bb7dcb25d84fadcc3828480211fecd1b97d099161b4a7babac12941f12b2decba4da0d30c5295b79e072d65600239d603932b563a9d46c2cba270c842734b40d66d70cafee5e9acdbfca357b8daca013af50bee035858c45c30b1b560db4fe292d206d6dc0e263775d5acb57ebdecfa13a492fdfb7f5bca7773d1432035d1c8181b620c86ea1dbeebe6c35ae77d381bec7ce4ef0ae61894f303a0b/103/1920x1080_5058864/index.m3u8
+美国CNN H,https://d3hnx79nr9mhdw.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-1u2levt4fksmr/CNNFAST_GB.m3u8
+美国FOX NEWS NOW,http://138.121.15.230:9002/FOX-NEWS/index.m3u8
+美国BRAVO,http://41.205.93.154/BRAVO/index.m3u8
+美国NBC 26,https://content.uplynk.com/channel/1fbfb28ae5044f619f75ae0adb011989.m3u8
+美国Global Toronto,https://live.corusdigitaldev.com/groupd/live/8970c668-40cd-4ca9-8c4d-25fd04f619b5/live.isml/master.m3u8?checkedby:iptvcat.com
+美国E,http://23.237.104.106:8080/USA_E/tracks-v1a1/mono.m3u8
+美国XITENuevoLatino,https://d3bsgqzbpkrvbb.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-w288eaw03izg1/075ea560-48b3-46ee-a540-4652a11b6496/3.m3u8
+美国BritBoxMysteriesUK,https://1d7f286dfb844497ac68dd9d6eeb6ea6.mediatailor.us-west-2.amazonaws.com/v1/manifest/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-796-BRITBOXMYSTERIES-LG_US/a623a951-0765-40f6-83dd-307e7c64a4f5/0.m3u8
+美国HLN,http://23.237.104.106:8080/USA_HLN/index.m3u8
+美国Global News,https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/master.m3u8?checkedby:iptvcat.com
+美国Global BC,https://live.corusdigitaldev.com/groupa/live/48a5882b-a1ec-42d7-bfd7-6c2739e737da/live.isml/master.m3u8?checkedby:iptvcat.com
+美国CGTN Documentary,https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master480p.m3u8
+美国CNN HD,https://turnerlive.warnermediacdn.com/hls/live/586495/cnngo/cnn_slate/VIDEO_3_1464000.m3u8
+美国BBC EARTH,https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist540p.m3u8
+美国Global News,https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/master.m3u8
+美国MSNBC,http://primep2.tv:826/live/SourPatchKid/nlnE4DVQUs/102192.ts
+美国Ion,https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/a5e7ebd8-80a4-49ed-8337-3f63f84673cc/1.m3u8
+美国The design network,https://amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlistR240p.m3u8
+美国CWGold,https://d1d726ny1vain2.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-femoe55fvrdvc/3bef8470-bcb1-49b1-a816-0737fa4c27cd/0.m3u8
+CCTV 4US,http://at0sat.tulix.tv:4542/bysid/882,236.5.3.114:49152
+AL EKHBARIYA,http://162.212.178.69:4442/bysid/805,236.4.3.37:49152
+OMAN TV HD,http://162.212.178.69:4442/bysid/802,236.4.3.34:49152
+SUDAN TV,http://162.212.178.69:4042/bysid/803,236.0.3.35:49152
+KUWAIT TV1 (Delay 7/8h),http://162.212.178.69:4442/bysid/815,236.4.3.47:49152
+Al Maghribia,http://162.212.178.70:4442/bysid/380,239.104.1.124:49152
+OMAN TV HD,http://162.212.178.69:4042/bysid/802,236.0.3.34:49152
+HISPAN TV,http://162.212.178.70:4542/bysid/1532,239.105.5.252:49152
+CGTN F,http://at0sat.tulix.tv:4542/bysid/3,236.5.0.3:49152
+RDP Internacional,http://162.212.178.69:4242/bysid/609,236.2.2.97:49152
+CGTN,http://at0sat.tulix.tv:4542/bysid/883,236.5.3.115:49152
+JORDAN TV,http://162.212.178.69:4442/bysid/812,236.4.3.44:49152
+CGTN DOCUMENTARY,http://at0sat.tulix.tv:4542/bysid/8,236.5.0.8:49152
+iFILM ENGLISH,http://162.212.178.70:4542/bysid/1533,239.105.5.253:49152
+LLBN His-Word TV,http://162.212.178.69:4742/bysid/11,236.7.0.11:49152
+SUDAN TV,http://162.212.178.69:4442/bysid/803,236.4.3.35:49152
+SAUDI TV HD,http://162.212.178.69:4242/bysid/10,236.2.0.10:49152
+Daystar,http://162.212.178.69:4742/bysid/2,236.7.0.2:49152
+KTV AL AKHBAR (Delay 7/8h),http://162.212.178.69:4442/bysid/816,236.4.3.48:49152
+Iran E Arayee SD,http://162.212.178.69:4242/bysid/16,236.2.0.16:49152
+CGTN DOCUMENTARY,http://162.212.178.69:4542/bysid/8,236.5.0.8:49152
+ESPERANZA TV,http://162.212.178.69:4742/bysid/12,236.7.0.12:49152
+KTV AL AKHBAR (Delay 7/8h),http://162.212.178.69:4042/bysid/816,236.0.3.48:49152
+Smile of a Child,http://162.212.178.70:4442/bysid/321,239.104.1.65:49152
+PRESS TV,http://162.212.178.70:4542/bysid/1531,239.105.5.251:49152
+CGTN F,http://162.212.178.69:4542/bysid/3,236.5.0.3:49152
+CANAL ALGERIE,http://162.212.178.69:4042/bysid/808,236.0.3.40:49152
+Saudi - Sunnah,http://162.212.178.69:4242/bysid/9,236.2.0.9:49152
+ESPERANZA TV,http://162.212.178.69:4742/bysid/202,236.7.0.202:49152
+RTPI,http://162.212.178.69:4242/bysid/608,236.2.2.96:49152
+2M Morocco,http://162.212.178.70:4442/bysid/381,239.104.1.125:49152
+Saudi - Quran,http://162.212.178.69:4242/bysid/8,236.2.0.8:49152
+CGTN,http://162.212.178.69:4542/bysid/883,236.5.3.115:49152
+Positiv,http://162.212.178.70:4442/bysid/322,239.104.1.66:49152
+Tele Congo,http://162.212.178.70:4442/bysid/524,239.104.2.12:49152
+TVGE Internacional,http://162.212.178.69:4742/bysid/4,236.7.0.4:49152
+Libya Al Watanya,http://162.212.178.69:4242/bysid/7,236.2.0.7:49152
+CCTV 4US,http://162.212.178.69:4542/bysid/882,236.5.3.114:49152
+SBN Domestic,http://162.212.178.69:4742/bysid/71,236.7.0.71:49152
+Radio Congo,http://162.212.178.70:4442/bysid/525,239.104.2.13:49152
+CANAL ALGERIE,http://162.212.178.70:4842/bysid/808,239.108.3.40:49152
+SUDAN TV,http://162.212.178.70:4842/bysid/803,239.108.3.35:49152
+AL EKHBARIYA,http://162.212.178.70:4842/bysid/805,239.108.3.37:49152
+OMAN TV HD,http://162.212.178.70:4842/bysid/802,239.108.3.34:49152
+KTV AL AKHBAR (Delay 7/8h),http://162.212.178.70:4842/bysid/816,239.108.3.48:49152
+JORDAN TV,http://162.212.178.70:4842/bysid/812,239.108.3.44:49152
+KUWAIT TV1 (Delay 7/8h),http://162.212.178.70:4842/bysid/815,239.108.3.47:49152
+Church Channel,http://162.212.178.70:4442/bysid/319,239.104.1.63:49152
+CANAL ALGERIE,http://162.212.178.69:4442/bysid/808,236.4.3.40:49152
+EEE NETWORK,http://162.212.178.70:4442/bysid/11,239.104.0.11:49152
+TBN TV,http://162.212.178.70:4442/bysid/318,239.104.1.62:49152
+KUWAIT TV1 (Delay 7/8h),http://162.212.178.69:4042/bysid/815,236.0.3.47:49152
+HOPE CHANNEL,http://162.212.178.69:4742/bysid/10,236.7.0.10:49152
+HOPE CHANNEL,http://162.212.178.69:4742/bysid/201,236.7.0.201:49152
+SABA World Promo,http://162.212.178.70:4542/bysid/819,239.105.3.51:49152
+SABA World Promo,http://162.212.178.70:4542/bysid/1522,239.105.5.242:49152
+AL EKHBARIYA,http://162.212.178.69:4042/bysid/805,236.0.3.37:49152
+SABA World Promo,http://162.212.178.70:4542/bysid/829,239.105.3.61:49152
+HOPE CHANNEL,http://162.212.178.69:4742/bysid/1,236.7.0.1:49152
+Parole Di Vita,http://162.212.178.70:4442/bysid/21,239.104.0.21:49152
+JORDAN TV,http://162.212.178.69:4042/bysid/812,236.0.3.44:49152
+SABA World Promo,http://162.212.178.70:4542/bysid/813,239.105.3.45:49152
+Al Mayadeen TV,http://162.212.178.70:4442/bysid/2,239.104.0.2:49152
+Al Sirat TV,http://162.212.178.70:4442/bysid/26,239.104.0.26:49152
 
 
 📡咪咕頻道,#genre#

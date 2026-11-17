@@ -11,11 +11,11 @@ TVBS新闻,http://61.221.215.25:8800/hls/9/index.m3u8
 凤凰中文,http://183.237.95.108:9901/tsfile/live/1103_1.m3u8?key=txiptv&playlive=1&authid=0
 生命电视,http://61.216.67.119:1935/lifetv/lifetv.stream/manifest.m3u8
 凤凰卫视,http://120.238.94.82:9901/tsfile/live/1062_1.m3u8?key=txiptv&playlive=1&authid=0
-公视,http://211.72.174.95:8116/0.ts
-华视,http://211.72.174.95:8114/0.ts
-民视,http://211.72.174.95:8115/0.ts
-中视,http://211.72.174.95:8113/0.ts
-台视,http://211.72.174.95:8112/0.ts
+公视影视,http://211.72.174.95:8116/0.ts
+华视影视,http://211.72.174.95:8114/0.ts
+民视影视,http://211.72.174.95:8115/0.ts
+中视影视,http://211.72.174.95:8113/0.ts
+台视影视,http://211.72.174.95:8112/0.ts
 TVBS新闻,https://d2jc41c1shgcol.cloudfront.net/live/tvbsnewsqt/playlist.m3u8
 民视新闻,http://38.64.72.148/hls/modn/list/4012/chunklist1.m3u8
 凤凰香港,http://bobohome.ignorelist.com:20247/fengshows?id=3.m3u8

@@ -2465,11 +2465,3 @@ QD002.金宝娜.捷运痴汉偷袭,https://t33.cdn2020.com/video/m3u8/2022/10/21
 香蕉2,rtmp://112.29.121.74/live/易發TV-xjt
 松视1,rtmp://112.29.121.74/live/易發TV-s1t
 惊艳2,http://ctrl.yunshipin.bbroot.com:8080/streams/ds7fcf8th2/gc/playlist.m3u8
-极限电影,http://128.14.206.166/pull-f5.flive.douyincdn.com/live/cx_ddeea82ff347ac7ca7de44b6aad6a.flv
-惊艳(挂梯),http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/85.ts
-潘多拉(挂梯),http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/86.ts
-彩虹(挂梯),http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/87.ts
-松1(挂梯),http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/88.ts
-松2(挂梯),http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/89.ts
-松3(挂梯),http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/90.ts
-香蕉(挂梯),http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/117.ts

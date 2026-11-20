@@ -79,7 +79,7 @@
     "key" : "csp_爱影" , 
     "name" : "💋┃影視┃爱影" , 
     "type": 3,
-    "api": "csp_Jpys",
+    "api": "csp_Aiying",
     "ext": "https://www.gs4x7nq4.com,https://y2s52n7.com"
 },
 {
@@ -97,24 +97,10 @@
     "indexs": 0
 },
 {
-    "key": "csp_米诺",
-    "name": "🍚┃影視┃米诺",
-    "type": 3,
-    "api": "csp_AppMN",
-    "indexs": 0
-},
-{
     "key": "csp_懂片帝",
     "name": "🍭┃影視┃懂片",
     "type": 3,
     "api": "csp_DongPian",
-    "indexs": 0
-},
-{
-    "key": "csp_杜北",
-    "name": "🍸┃影視┃杜北",
-    "type": 3,
-    "api": "csp_Dubk",
     "indexs": 0
 },
 {
@@ -191,12 +177,6 @@
     "name": "🐧┃影視┃企鹅4K",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/qq4K.js"
-},
-{
-    "key": "dr_小山影视",
-    "name": "🌰┃影視┃山楂4K",
-    "type": 3,
-    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/xiaosan.js"
 },
 {
     "key": "fengyei",

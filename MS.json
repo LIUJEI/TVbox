@@ -62,6 +62,61 @@
     "ext": "https://www.pjb777.top/ky4kbgq7b273.json"
 },
 {
+    "key": "河豚影视",
+    "name": "河豚 | 免扫4K",
+    "type": 3,
+    "api": "csp_AppHT",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+},
+{
+      "key": "八戒影视",
+      "name": "八戒 | 影视",
+      "type": 3,
+      "api": "csp_AppBJ",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1
+},
+{
+      "key": "dodotv22",
+      "name": "도도티비 | 朝鲜族",
+      "type": 3,
+      "api": "csp_AppDODO",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1
+    },
+    {
+      "key": "showtv20",
+      "name": "쇼티비 | 朝鲜族",
+      "type": 3,
+      "api": "csp_AppSHOWTV",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1
+    },
+    {
+      "key": "meetgo17",
+      "name": "미트고 | 朝鲜族",
+      "type": 3,
+      "api": "csp_AppMEETGO",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1
+    },
+    {
+      "key": "tvzzang5",
+      "name": "티비짱 | 朝鲜族",
+      "type": 3,
+      "api": "csp_AppTVZZANG",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1
+    },
+    
+{
     "key": "csp_农民",
     "name": "🌾┃影視┃农民",
     "type": 3,

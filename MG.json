@@ -25,28 +25,22 @@
     "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/公告.php"
 },
 {
-    "key": "js_mohe",
-    "name": "🈴┃魔盒┃首页",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/魔盒.js"
-},
-{
     "key": "js_mohezb",
     "name": "🈴┃魔盒┃直播",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/glzb.js"
 },
 {
-    "key": "dr_小山影视",
-    "name": "🆘┃山楂┃C4K",
+    "key": "dr_好趣",
+    "name": "🆚┃好趣┃直播",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/小山.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/好趣.js"
 },
 {
-    "key": "js_腾讯视频",
-    "name": "🆘┃企鹅┃C4K",
+    "key": "js_mohe",
+    "name": "🆚┃魔盒┃首页",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/qq4K.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/魔盒.js"
 },
 {
     "key": "dr_MTYY",
@@ -65,12 +59,6 @@
     "name": "🆚┃半日┃秒播",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/半日.js"
-},
-{
-    "key": "dr_剧下饭",
-    "name": "🆚┃下饭┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/下饭.js"
 },
 {
     "key": "dr_追剧影视",
@@ -646,11 +634,10 @@
     "ext": "https://www.lovedan.net/api.php/provide/vod"
 },
 {
-    "key":"spider_2097848346373787648",
-    "name":"🈚┃热播┃C4T",
-    "type":4,
-    "api":"https://banyeomni.780420.xyz:17777/api/tvbox/source/2097848346373787648?token=banye666",
-    "filterable":0
+    "key": "js_腾讯视频",
+    "name": "🈚┃企鹅┃C4K",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/qq4K.js"
 },
 {
     "key":"spider_2097848347502055424",

@@ -37,6 +37,13 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/好趣.js"
 },
 {
+    "key": "js_好趣",
+    "name": "🇨🇳分享直播",
+    "type": 3,
+    "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/好趣.js"
+},
+{
     "key": "js_mohe",
     "name": "🆚┃魔盒┃首页",
     "type": 3,

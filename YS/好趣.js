@@ -49,7 +49,7 @@ let categoryCache = {};
 
 function init(ext) {}
 
-function getHtml(url, referer) {
+function getHtml(url, referer, encoding) {
     const res = req(url, {
         headers: {
             "User-Agent": UA,
@@ -57,7 +57,8 @@ function getHtml(url, referer) {
             "Accept-Encoding": "identity"
         },
         timeout: TIMEOUT,
-        encoding: "GBK"
+        encoding: encoding || "GBK",
+        charset: encoding || "GBK"
     });
     if (!res) return "";
     if (typeof res === "string") return res;
@@ -214,6 +215,66 @@ function detail(ids) {
     });
 }
 
+function playResult(url, parse, referer) {
+    const header = { "User-Agent": UA };
+    if (referer) header["Referer"] = referer;
+    return JSON.stringify({ parse: parse, url: url, header: header });
+}
+
+function safeDecode(url) {
+    try { return decodeURIComponent(url); } catch (e) { return url; }
+}
+
+function absoluteUrl(url, baseUrl) {
+    url = decodeHtml(url).trim();
+    if (!url) return "";
+    if (url.indexOf("//") === 0) return "https:" + url;
+    if (/^https?:\/\//i.test(url)) return url;
+    const origin = /^(https?:\/\/[^/]+)/i.exec(baseUrl);
+    if (url.charAt(0) === "/" && origin) return origin[1] + url;
+    return baseUrl.substring(0, baseUrl.lastIndexOf("/") + 1) + url;
+}
+
+function nestedPlayerUrl(playerUrl) {
+    const match = /[?&](?:id|url|src|play)=([^&]+)/i.exec(playerUrl);
+    if (!match) return "";
+    const value = safeDecode(match[1]);
+    return /^https?:\/\//i.test(value) ? value : "";
+}
+
+function extractMediaUrl(html, baseUrl) {
+    const text = String(html || "").replace(/\\\//g, "/");
+    const source = /<source\b[^>]*src=["']([^"']+)["']/i.exec(text);
+    if (source && /\.m3u8(?:$|\?)/i.test(source[1])) return absoluteUrl(source[1], baseUrl);
+    const media = /https?:\/\/[^\s"'<>]+\.m3u8(?:\?[^\s"'<>]*)?/i.exec(text);
+    return media ? decodeHtml(media[0]) : "";
+}
+
+function resolveIframe(url, pageUrl) {
+    const nested = nestedPlayerUrl(url);
+    const target = nested || url;
+    const html = getHtml(target, pageUrl, "UTF8");
+    if (/^\s*#EXTM3U/i.test(html)) return { url: target, referer: pageUrl, parse: 0 };
+    let media = extractMediaUrl(html, target);
+    if (media) return { url: media, referer: target, parse: 0 };
+
+    const idMatch = /[?&]id=([^&]+)/i.exec(target);
+    if (idMatch && /app\.hfbtc\.cn\/shows\//i.test(html)) {
+        const channel = safeDecode(idMatch[1]).replace(/[^a-z0-9_-]/gi, "");
+        const numberRe = new RegExp("n\\[['\"]" + channel + "['\"]\\]\\s*=\\s*(\\d+)", "i");
+        const number = numberRe.exec(html);
+        const apiBase = /https?:\/\/app\.hfbtc\.cn\/shows\/\d+\//i.exec(html);
+        if (number && apiBase) {
+            const apiUrl = apiBase[0] + number[1] + ".html";
+            const apiHtml = getHtml(apiUrl, target, "UTF8");
+            media = extractMediaUrl(apiHtml, apiUrl);
+            if (media) return { url: media, referer: apiUrl, parse: 0 };
+        }
+    }
+    if (nested && !/\.php(?:$|\?)/i.test(nested)) return { url: nested, referer: "", parse: 1 };
+    return null;
+}
+
 function play(flag, id, vipFlags) {
     const pageUrl = fixUrl(String(id || ""));
     const html = getHtml(pageUrl, MOBILE_HOST + "/");
@@ -223,19 +284,15 @@ function play(flag, id, vipFlags) {
         const url = fixUrl(parts[1] || "");
         const type = String(parts[2] || "").toLowerCase();
         if (url) {
-            const direct = type !== "iframe" || /\.m3u8(?:$|\?)/i.test(url);
-            return JSON.stringify({
-                parse: direct ? 0 : 1,
-                url: url,
-                header: { "User-Agent": UA, "Referer": pageUrl }
-            });
+            if (type !== "iframe" || /\.m3u8(?:$|\?)/i.test(url)) return playResult(url, 0, pageUrl);
+            try {
+                const resolved = resolveIframe(url, pageUrl);
+                if (resolved) return playResult(resolved.url, resolved.parse, resolved.referer);
+            } catch (e) {}
+            return playResult(url, 1, pageUrl);
         }
     }
-    return JSON.stringify({
-        parse: 1,
-        url: pageUrl,
-        header: { "User-Agent": UA, "Referer": MOBILE_HOST + "/" }
-    });
+    return playResult(pageUrl, 1, MOBILE_HOST + "/");
 }
 
 function parseSearch(html) {

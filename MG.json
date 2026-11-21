@@ -43,6 +43,24 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/魔盒.js"
 },
 {
+    "key": "dr_懂片帝",
+    "name": "🆚┃懂片┃秒播",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/懂片.py"
+},
+{
+    "key": "dr_河豚",
+    "name": "🆚┃河豚┃秒播",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/河豚.py"
+},
+{
+    "key": "dr_豆播AI",
+    "name": "🆚┃豆播┃秒播",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/豆播AI.py"
+},
+{
     "key": "dr_MTYY",
     "name": "🆚┃麥田┃秒播",
     "type": 3,
@@ -83,12 +101,6 @@
     "name": "🆚┃咕噜┃秒播",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/咕噜.js"
-},
-{
-    "key": "dr_懂片帝",
-    "name": "🆚┃懂片┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/懂片.py"
 },
 {
     "key": "dr_王子TV",

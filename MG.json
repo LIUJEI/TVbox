@@ -85,10 +85,10 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/咕噜.js"
 },
 {
-    "key": "dr_奇优影视",
-    "name": "🆚┃奇优┃秒播",
+    "key": "dr_懂片帝",
+    "name": "🆚┃懂片┃秒播",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/奇优.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/懂片.py"
 },
 {
     "key": "dr_王子TV",

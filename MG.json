@@ -31,10 +31,10 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/glzb.js"
 },
 {
-    "key": "dr_好趣",
-    "name": "🈴┃好趣┃直播",
+    "key": "dr_央视",
+    "name": "🈴┃央视┃栏目",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/好趣.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/央视.py"
 },
 {
     "key": "js_mohe",

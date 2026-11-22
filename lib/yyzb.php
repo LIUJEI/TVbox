@@ -658,7 +658,7 @@ CCTV2,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.102:10250$中国IPTV
 CCTV3,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.122:10370$中国IPTV
 CCTV4,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.138:10466$中国IPTV
 CCTV5,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.123:10376$中国IPTV
-CCTV5+,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.234:9484$中国IPTV
+CCTV5体育,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.234:9484$中国IPTV
 CCTV6,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.124:10382$中国IPTV
 CCTV7,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.103:10256$中国IPTV
 CCTV8,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.125:10388$中国IPTV
@@ -1092,7 +1092,7 @@ CCTV2,http://222.223.41.27:8888/hls/2/index.m3u8$中国IPTV
 CCTV3,http://222.223.41.27:8888/hls/3/index.m3u8$中国IPTV
 CCTV4,http://222.223.41.27:8888/hls/4/index.m3u8$中国IPTV
 CCTV5,http://222.223.41.27:8888/hls/5/index.m3u8$中国IPTV
-CCTV5+,http://183.129.255.66:8480/hls/6/index.m3u8$中国IPTV
+CCTV5体育,http://183.129.255.66:8480/hls/6/index.m3u8$中国IPTV
 CCTV6,http://222.223.41.27:8888/hls/6/index.m3u8$中国IPTV
 CCTV7,http://222.223.41.27:8888/hls/7/index.m3u8$中国IPTV
 CCTV8,http://222.223.41.27:8888/hls/8/index.m3u8$中国IPTV

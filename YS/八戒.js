@@ -2,7 +2,7 @@ const DOMAIN_CFG = 'http://osstexll.oss-rg-china-mainland.aliyuncs.com/domainPat
 const UA = 'okhttp/4.12.0';
 const PLAY_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1';
 const DEVICE_ID = '2d590b9842d064a1';
-const PREFIX = '【琉🔹芸❤广告勿信👉剧情】📢';
+const PREFIX = '【琉🔹璃❤广告勿信👉剧情】📢';
 
 let host = '';
 let userid = '';
@@ -130,6 +130,7 @@ async function category(tid, pg, filter, extend = {}) {
 
 async function detail(id) {
     try {
+        id = str(Array.isArray(id) ? id[0] : id);
         const data = json(await httpPost('/api/v1/app/play/movieDetails', {
             id,
             source: 0,

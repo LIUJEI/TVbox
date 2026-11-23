@@ -73,6 +73,12 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/看客.py"
 },
 {
+    "key": "dr_搜剧AI",
+    "name": "🆚┃搜剧┃影視",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/搜剧.js"
+},
+{
     "key": "dr_MTYY",
     "name": "🆚┃麥田┃秒播",
     "type": 3,

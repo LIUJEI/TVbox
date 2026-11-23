@@ -61,12 +61,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/河豚.py"
 },
 {
-    "key": "dr_咕噜",
-    "name": "🆚┃咕噜┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/咕噜.py"
-},
-{
     "key": "dr_苹果",
     "name": "🆚┃苹果┃影視",
     "type": 3,
@@ -149,6 +143,12 @@
     "name": "🆚┃茶杯┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/茶杯.js"
+},
+{
+    "key": "dr_咕噜",
+    "name": "🆚┃咕噜┃秒播",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/咕噜.js"
 },
 {
     "key": "dr_剧圈",
@@ -640,11 +640,10 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/qq4K.js"
 },
 {
-    "key":"spider_2097848347502055424",
-    "name":"🈚┃天堂┃C4T",
-    "type":4,
-    "api":"https://banyeomni.780420.xyz:17777/api/tvbox/source/2097848347502055424?token=banye666",
-    "filterable":0
+    "key": "py_咕噜",
+    "name": "🈚┃咕噜┃C4K",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/咕噜.py"
 },
 {
     "key":"csp_影探",

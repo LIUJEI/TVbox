@@ -49,6 +49,18 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/魔盒.js"
 },
 {
+    "key": "dr_搜剧AI",
+    "name": "🆚┃搜剧┃影視",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/搜剧.js"
+},
+{
+    "key": "dr_八戒",
+    "name": "🆚┃八戒┃影視",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/八戒.js"
+},
+{
     "key": "dr_懂片帝",
     "name": "🆚┃懂片┃秒播",
     "type": 3,
@@ -71,12 +83,6 @@
     "name": "🆚┃看客┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/看客.py"
-},
-{
-    "key": "dr_搜剧AI",
-    "name": "🆚┃搜剧┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/搜剧.js"
 },
 {
     "key": "dr_MTYY",

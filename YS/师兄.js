@@ -1,5 +1,4 @@
-// 师兄 APP TVBox QuickJS 爬虫
-// 移植自 csp_AppV7，配置全部内置
+// 师兄 APP TVBox Quick琉芸JS版 爬虫
 // AES-128-CBC 加密请求 + Base64URL + RSA 播放响应解密
 
 const DEFAULT_CFG = {
@@ -598,7 +597,7 @@ function detail(ids) {
         vod_id: text(info.vod_id) || id,
         vod_name: text(info.vod_name),
         vod_pic: text(info.vod_pic),
-        vod_content: text(info.vod_content),
+        vod_content:'【琉🔹芸❤广告勿信👉剧情】📢'+ text(info.vod_content),
         vod_remarks: text(info.vod_remarks) || text(info.vod_state),
         vod_year: text(info.vod_year),
         vod_area: text(info.vod_area),

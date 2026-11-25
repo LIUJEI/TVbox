@@ -58,12 +58,7 @@
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/八戒.js"
 },
-{
-    "key": "dr_懂片帝",
-    "name": "🆚┃懂片┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/懂片.py"
-},
+
 {
     "key": "dr_河豚",
     "name": "🆚┃河豚┃秒播",
@@ -214,12 +209,7 @@
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/快映.js"
 },
-{
-    "key": "dr_央视",
-    "name": "🈴┃央视┃栏目",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/央视.py"
-},
+
 {
     "key": "dr_毒舌",
     "name": "🆚┃毒舌┃影視",
@@ -560,6 +550,12 @@
     "ext": "https://www.lovedan.net/api.php/provide/vod"
 },
 {
+    "key": "py_懂片帝",
+    "name": "🈚┃懂片┃C4K",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/懂片.py"
+},
+{
     "key": "js_腾讯视频",
     "name": "🈚┃企鹅┃C4K",
     "type": 3,
@@ -585,6 +581,12 @@
     "api":"http://110.42.66.100:12678/api.php",
     "playUrl":"json:http://110.42.66.100:5666/api/?key=c31bfd818ac47875ab4922f03834afcc&url=",
     "indexs": 0
+},
+{
+    "key": "dr_央视",
+    "name": "🈚┃央视┃栏目",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/央视.py"
 },
 {
     "key": "ConfigCenter",

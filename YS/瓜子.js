@@ -324,12 +324,29 @@ function rsaPrivParams(b64der) {
     const n = derIntBytes(derReadTLV(inner, r).val);
     derReadTLV(inner, r);
     const d = derIntBytes(derReadTLV(inner, r).val);
-    return { n: n, d: d };
+    const primeP = derIntBytes(derReadTLV(inner, r).val);
+    const primeQ = derIntBytes(derReadTLV(inner, r).val);
+    const dp = derIntBytes(derReadTLV(inner, r).val);
+    const dq = derIntBytes(derReadTLV(inner, r).val);
+    const qinv = derIntBytes(derReadTLV(inner, r).val);
+    return { n: n, d: d, p: primeP, q: primeQ, dp: dp, dq: dq, qinv: qinv };
 }
 function bnCmp(a, b) {
     let i = a.length > b.length ? a.length : b.length;
     while (i-- > 0) { const x = a[i] || 0, y = b[i] || 0; if (x !== y) return x > y ? 1 : -1; }
     return 0;
+}
+function bnAdd(a, b) {
+    const out = [];
+    let carry = 0;
+    const len = Math.max(a.length, b.length);
+    for (let i = 0; i < len; i++) {
+        const sum = (a[i] || 0) + (b[i] || 0) + carry;
+        out.push(sum & 0xffff);
+        carry = Math.floor(sum / 65536);
+    }
+    if (carry) out.push(carry);
+    return out.length ? out : [0];
 }
 function bnSub(a, b) {
     const out = [];
@@ -403,6 +420,30 @@ function biToBytes(a, k) {
     }
     return out;
 }
+function bigFromBytes(bytes) {
+    let value = BigInt(0), base = BigInt(256);
+    for (let i = 0; i < bytes.length; i++) value = value * base + BigInt(bytes[i]);
+    return value;
+}
+function bigToBytes(value, length) {
+    const out = new Array(length), base = BigInt(256);
+    for (let i = length - 1; i >= 0; i--) {
+        out[i] = Number(value % base);
+        value = value / base;
+    }
+    return out;
+}
+function bigModPow(base, exponent, modulus) {
+    const zero = BigInt(0), one = BigInt(1), two = BigInt(2);
+    let result = one;
+    base %= modulus;
+    while (exponent > zero) {
+        if (exponent % two === one) result = result * base % modulus;
+        base = base * base % modulus;
+        exponent /= two;
+    }
+    return result;
+}
 function biModPow(b, e, m) {
     b = bnMod(b, m);
     let r = [1];
@@ -422,17 +463,37 @@ function biModPow(b, e, m) {
 }
 function rsaPubEncJS(b64der, msgBytes) {
     const pp = RSA_PUB || (RSA_PUB = rsaPubParams(b64der));
-    const n = biFromBytes(pp.n), k = pp.n.length, ps = [];
+    const k = pp.n.length, ps = [];
     if (msgBytes.length > k - 11) throw new Error("RSA message");
     for (let i = 0; i < k - 3 - msgBytes.length; i++) ps.push(1 + Math.floor(Math.random() * 255));
     const em = [0, 2].concat(ps).concat([0]).concat(msgBytes);
-    return biToBytes(biModPow(biFromBytes(em), pp.e, n), k);
+    if (typeof BigInt === "function") {
+        return bigToBytes(bigModPow(bigFromBytes(em), BigInt(pp.e), bigFromBytes(pp.n)), k);
+    }
+    return biToBytes(biModPow(biFromBytes(em), pp.e, biFromBytes(pp.n)), k);
+}
+function rsaPrivDecCRT(pp, cipherBytes) {
+    const n = biFromBytes(pp.n), k = pp.n.length, c = biFromBytes(cipherBytes);
+    if (bnCmp(c, n) >= 0) return [];
+    let value;
+    if (pp.p && pp.q && pp.dp && pp.dq && pp.qinv) {
+        const p = biFromBytes(pp.p), q = biFromBytes(pp.q);
+        const m1 = biModPow(bnMod(c, p), biFromBytes(pp.dp), p);
+        const m2 = biModPow(bnMod(c, q), biFromBytes(pp.dq), q);
+        const diff = bnCmp(m1, m2) >= 0 ? bnSub(m1, m2) : bnSub(bnAdd(m1, p), m2);
+        const h = bnMod(bnMul(biFromBytes(pp.qinv), diff), p);
+        value = bnAdd(m2, bnMul(q, h));
+    } else value = biModPow(c, biFromBytes(pp.d), n);
+    return biToBytes(value, k);
 }
 function rsaPrivDecJS(b64der, cipherBytes) {
     const pp = RSA_PRIV || (RSA_PRIV = rsaPrivParams(b64der));
-    const n = biFromBytes(pp.n), d = biFromBytes(pp.d), k = pp.n.length, c = biFromBytes(cipherBytes);
-    if (bnCmp(c, n) >= 0) return [];
-    const em = biToBytes(biModPow(c, d, n), k);
+    let em;
+    if (typeof BigInt === "function") {
+        const n = bigFromBytes(pp.n), c = bigFromBytes(cipherBytes);
+        if (c >= n) return [];
+        em = bigToBytes(bigModPow(c, bigFromBytes(pp.d), n), pp.n.length);
+    } else em = rsaPrivDecCRT(pp, cipherBytes);
     if (em[0] !== 0 || em[1] !== 2) return [];
     let i = 2;
     while (i < em.length && em[i] !== 0) i++;
@@ -679,7 +740,7 @@ function detail(ids) {
     return JSON.stringify({ list: [{
         vod_id: id, vod_name: text(info.vod_name), vod_pic: text(info.vod_pic) + PIC_UA,
         vod_remarks: text(info.new_continue), vod_year: text(info.vod_addtime), vod_area: text(info.vod_area),
-        vod_actor: text(info.vod_actor), vod_director: text(info.vod_director), vod_content:'【琉🔹芸❤广告勿信👉剧情】📢'+ text(info.vod_use_content),
+        vod_actor: text(info.vod_actor), vod_director: text(info.vod_director), vod_content: text(info.vod_use_content),
         vod_play_from: "瓜子视频", vod_play_url: episodes.join("#")
     }] });
 }

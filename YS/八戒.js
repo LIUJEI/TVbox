@@ -201,7 +201,7 @@ function detail(ids) {
         vod_id: text(desc.id),
         vod_name: text(desc.name),
         vod_pic: text(desc.cover),
-        vod_content: text(desc.introduce),
+        vod_content:'【琉🔹璃❤广告勿信👉剧情】📢'+ text(desc.introduce),
         vod_remarks: '',
         vod_year: text(desc.year),
         vod_area: text(desc.area),

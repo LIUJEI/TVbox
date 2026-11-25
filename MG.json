@@ -41,10 +41,10 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/搜剧AI.js"
 },
 {
-    "key": "dr_看剧AI",
-    "name": "🆚┃看剧┃影視",
+    "key": "dr_懂片",
+    "name": "🆚┃懂片┃影視",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/看剧AI.js"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/懂片.js"
 },
 {
     "key": "dr_星辰AI",
@@ -64,6 +64,12 @@
     "name": "🆚┃河豚┃秒播",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/河豚.js"
+},
+{
+    "key": "dr_看剧AI",
+    "name": "🆚┃看剧┃影視",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/看剧AI.js"
 },
 {
     "key": "dr_苹果",

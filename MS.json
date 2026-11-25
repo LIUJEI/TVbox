@@ -28,10 +28,11 @@
     "ext": {"url": "http://v.rbotv.cn"}
 },
 {
-    "key": "看剧",
-    "name": "🏍┃影視┃看剧",
+    "key": "ixcyy",
+    "name": "🏍┃影視┃星辰",
     "type": 3,
-    "api": "csp_KanJuAI"
+    "api": "csp_Ixcyy",
+    "ext": "https://www.ixcyy.tv"
 },
 {
     "key": "csp_ixcyy",
@@ -48,19 +49,19 @@
     "ext": "https://www.pjb777.top/ky4kbgq7b273.json"
 },
 {
-    "key": "河豚影视",
-    "name": "🐬┃影視┃河豚",
+    "key": "搜剧AI",
+    "name": "🎈┃影視┃搜剧",
     "type": 3,
-    "api": "csp_AppHT",
+    "api": "csp_SouJu",
     "indexs": 0
 },
 {
-    "key": "八戒影视",
-    "name": "🐖┃影視┃八戒",
+    "key": "秋蝉",
+    "name": "🛸┃影視┃秋蝉",
     "type": 3,
-    "api": "csp_AppBJ",
+    "api": "csp_Bdjmcc",
     "indexs": 0
-},   
+},
 {
     "key": "csp_农民",
     "name": "🌾┃影視┃农民",
@@ -122,20 +123,6 @@
     "name": "🥑┃影視┃瓜子",
     "type": 3,
     "api": "csp_Gz360",
-    "indexs": 0
-},
-{
-    "key": "csp_骚火影视",
-    "name": "♨️┃影視┃骚火",
-    "type": 3,
-    "api": "csp_SaoHuo",
-    "ext": "https://shdy5.us"
-},
-{
-    "key": "csp_1905",
-    "name": "📽┃影視┃老片",
-    "type": 3,
-    "api": "csp_Web1905",
     "indexs": 0
 },
 {

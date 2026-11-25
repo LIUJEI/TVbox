@@ -108,6 +108,12 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/半日.js"
 },
 {
+    "key": "dr_瓜子",
+    "name": "🆚┃瓜子┃秒播",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/瓜子.js"
+},
+{
     "key": "dr_追剧影视",
     "name": "🆚┃追剧┃秒播",
     "type": 3,

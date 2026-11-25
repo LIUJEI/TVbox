@@ -1,4 +1,5 @@
 // 师兄 APP TVBox QuickJS 爬虫
+// 移植自 csp_AppV7，配置全部内置
 // AES-128-CBC 加密请求 + Base64URL + RSA 播放响应解密
 
 const DEFAULT_CFG = {
@@ -404,10 +405,11 @@ function appHeaders() {
 }
 function api(method, data) {
     try {
+        // 原始文本 POST 使用 body；data 会被部分影视仓宿主按表单处理
         const res = req(CFG.host + '/v7/logs', {
             method: 'POST',
             headers: appHeaders(),
-            data: requestBody(method, data),
+            body: requestBody(method, data),
             timeout: TIMEOUT
         });
         let content = res && res.content !== undefined ? text(res.content).trim() : '';
@@ -596,7 +598,7 @@ function detail(ids) {
         vod_id: text(info.vod_id) || id,
         vod_name: text(info.vod_name),
         vod_pic: text(info.vod_pic),
-        vod_content:'【琉🔹璃❤广告勿信👉剧情】📢'+ text(info.vod_content),
+        vod_content: text(info.vod_content),
         vod_remarks: text(info.vod_remarks) || text(info.vod_state),
         vod_year: text(info.vod_year),
         vod_area: text(info.vod_area),

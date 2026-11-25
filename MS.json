@@ -28,20 +28,6 @@
     "ext": {"url": "http://v.rbotv.cn"}
 },
 {
-    "key": "ixcyy",
-    "name": "🏍┃影視┃星辰",
-    "type": 3,
-    "api": "csp_Ixcyy",
-    "ext": "https://www.ixcyy.tv"
-},
-{
-    "key": "csp_ixcyy",
-    "name": "🌟┃影視┃星晨",
-    "type": 3,
-    "api": "csp_XingChen",
-    "ext": "https://www.ixcyy.tv"
-},
-{
     "key": "csp_快映fox",
     "name": "🎞┃影視┃快映",
     "type": 3,

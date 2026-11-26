@@ -442,6 +442,13 @@
     "ext":""
 },
 {
+    "key":"dr_红果",
+    "name":"🈺┃红果┃短剧",
+    "type":3,
+    "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/du/红果.py",
+    "ext":""
+},
+{
     "key":"dr_酷狗",
     "name":"🈸┃酷狗┃音乐",
     "type":3,

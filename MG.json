@@ -568,6 +568,12 @@
     "ext": "https://www.lovedan.net/api.php/provide/vod"
 },
 {
+    "key": "py_山楂",
+    "name": "🈚┃山楂┃C4K",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/山楂.py"
+},
+{
     "key": "py_懂片帝",
     "name": "🈚┃懂片┃C4K",
     "type": 3,

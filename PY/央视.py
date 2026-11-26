@@ -135,14 +135,14 @@ class Spider(Spider):  # 元类 默认的元类 type
 			]
 			if pg==1:
 				videos = channelMap
-		else:
+		elif tid=='栏目大全':
 			htmlText =self.webReadFile(urlStr=url,header=self.header)
-		if tid=='栏目大全':
 			index=htmlText.rfind(');')
 			if index>-1:
 				htmlText=htmlText[3:index]
 				videos =self.get_list1(html=htmlText,tid=tid)
 		else:
+			htmlText =self.webReadFile(urlStr=url,header=self.header)
 			videos =self.get_list(html=htmlText,tid=tid)
 		#print(videos)
 		

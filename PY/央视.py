@@ -133,8 +133,7 @@ class Spider(Spider):  # 元类 默认的元类 type
 				{'vod_id':'CCTV-16','vod_name':'CCTV-16 奥林匹克','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/10/25/1635135784989_544.jpg','vod_remarks':'高清直播'},
 				{'vod_id':'CCTV-17','vod_name':'CCTV-17 农业农村','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2019/8/1/1564649404989_544.jpg','vod_remarks':'高清直播'}
 			]
-			if pg==1:
-				videos = channelMap
+			videos = channelMap
 		elif tid=='栏目大全':
 			htmlText =self.webReadFile(urlStr=url,header=self.header)
 			index=htmlText.rfind(');')

@@ -131,15 +131,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/qq4K.js"
 },
 {
-    "key": "fengyei",
-    "name": "🍁┃影視┃枫叶",
-    "type": 3,
-    "api": "csp_XBPQ",
-    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/fengyei.php",
-    "indexs": 0
-},
-
-{
     "key": "csp_蓝鸟",
     "name": "🐦┃蓝鸟┃APP",
     "type": 3,

@@ -268,44 +268,7 @@
       "playerType":2,
       "timeout":10
       },
-     {
-      "name":"📢资源宝藏库-制作维护",
-      "type":0,
-      "url":"http://rihou.cc:555/gggg.nzk",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-
-     {
-      "name":"🎠香港频道",
-      "type":0,
-      "url":"https://live.hacks.tools/tv/ipv4/categories/hong_kong.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"👽台湾频道",
-      "type":0,
-      "url":"https://live.hacks.tools/tv/ipv4/categories/taiwan.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🛫澳门频道",
-      "type":0,
-      "url":"https://live.hacks.tools/tv/ipv4/categories/macau.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
+    {
       "name":"🛒河南组播",
       "type":0,
       "url":"https://gh-proxy.com/https://raw.githubusercontent.com/q1017673817/iptvz/refs/heads/main/zubo_all.txt",
@@ -313,7 +276,7 @@
       "logo":"https://gongdian.top/tv/taibiao/{name}.png",
       "playerType":2,
       "timeout":10
-      },
+      }, 
      {
       "name":"🌈凤凰MoMo",
       "type":0,
@@ -324,24 +287,6 @@
       "timeout":10
       },
      {
-      "name":"☀️develop202",
-      "type":0,
-      "url":"https://gh-proxy.com/https://raw.githubusercontent.com/develop202/migu_video/refs/heads/main/interface.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"☃️广东iptv4",
-      "type":0,
-      "url":"https://gh-proxy.org/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      }, 
-     {
       "name":"🔥火麒麟interface",
       "type":0,
       "url":"https://gh-proxy.com/https://raw.githubusercontent.com/develop202/migu_video/refs/heads/main/interface.txt",
@@ -350,15 +295,7 @@
       "playerType":2,
       "timeout":10
       }, 
-     {
-      "name":"🛫北京rtp",
-      "type":0,
-      "url":"https://raw.giteeusercontent.com/yuweirong6684/tv-live-streaming-source/raw/master/rtp.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },     
+        
      {
       "name":"✨lwr851",
       "type":0,
@@ -378,15 +315,6 @@
       "timeout":10
       },
      {
-      "name":"📡国内电视",
-      "type":0,
-      "url":"https://live.hacks.tools/tv/iptv4.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
       "name":"🛰️国际电视",
       "type":0,
       "url":"https://live.hacks.tools/iptv/index.m3u",
@@ -395,64 +323,11 @@
       "playerType":2,
       "timeout":10
       },
-     {
-      "name":"🌏全球10000+频道",
-      "type":0,
-      "url":"https://bestiptv.hacks.tools/api/download?type=all&slug=index",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },  
-     {
-      "name":"🏀体育赛事",
-      "type":0,
-      "url":"http://43.251.226.110:9991/qm0jue",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🚓广东联通",
-      "type":0,
-      "url":"https://gitee.com/hw2837/iptv/raw/master/hw",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
+  
      {
       "name":"🐨港台测试",
       "type":0,
       "url":"https://gitee.com/zwssina/yunduanyuan/raw/master/SB",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🪱环球smart",
-      "type":0,
-      "url":"https://tmxk.pp.ua/smart-cn.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🌊海外电视",
-      "type":0,
-      "url":"https://vip.iptv365.org/live2025.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🌞Gather电视直播",
-      "type":0,
-      "url":"https://tv.iill.top/m3u/Gather",
       "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
       "logo":"https://gongdian.top/tv/taibiao/{name}.png",
       "playerType":2,
@@ -476,15 +351,7 @@
       "playerType":2,
       "timeout":10
       },
-     {
-      "name":"🛰️讴歌直播",
-      "type":0,
-      "url":"https://xn--dkw0c.v.nxog.top/m/tv/?ou=20b",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
+     
      {
       "name":"🌍小橙子易看",
       "type":0,
@@ -512,15 +379,7 @@
       "playerType":2,
       "timeout":10
       },
-     {
-      "name":"📺全国组播",
-      "type":0,
-      "url":"https://d.kstore.dev/download/8344/全国组播.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
+     
      {
       "name":"📡上海5266",
       "type":0,
@@ -530,60 +389,9 @@
       "playerType":2,
       "timeout":10
       },
-     {
-      "name":"🎤汕头电信",
-      "type":0,
-      "url":"https://freetv.fun/test_channels_china_original_new.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🌍港奥台国际",
-      "type":0,
-      "url":"http://tv123.vvvv.ee/tv.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🤖74直播源",
-      "type":0,
-      "url":"https://im5k.fun/vip.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🌃香港hong_kong",
-      "type":0,
-      "url":"https://t.freetv.fun/m3u/playlist_original.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🛰️港台直播",
-      "type":0,
-      "url":"https://feer-cdn-bp.xpnb.qzz.io/xnkl.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🛰️港台直播",
-      "type":0,
-      "url":"https://feer-cdn-bp.xpnb.qzz.io/xnkl.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
+    
+  
+   
      {
       "name":"💳卡卡西线路",
       "type":0,
@@ -593,15 +401,7 @@
       "playerType":2,
       "timeout":10
       },
-     {
-      "name":"🛩️高清港澳x22c",
-      "type":0,
-      "url":"https://raw.bgithub.xyz/x22c/okk/refs/heads/master/output/ipv4/result.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
+     
      {
       "name":"🐉青龙电视",
       "type":0,
@@ -629,16 +429,6 @@
       "playerType":2,
       "timeout":10
       },
-    
-     {
-      "name":"🔋电信Kimentanm",
-      "type":0,
-      "url":"https://raw.bgithub.xyz/Kimentanm/aptv/refs/heads/master/m3u/iptv.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
      {
       "name":"🌸北京itvlist",
       "type":0,
@@ -657,15 +447,7 @@
       "playerType":2,
       "timeout":10
       },
-     {
-      "name":"⛈️暮雨直播",
-      "type":0,
-      "url":"https://4key.cn/FP",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
+     
      {
       "name":"📠迪基直播",
       "type":0,
@@ -675,78 +457,9 @@
       "playerType":2,
       "timeout":10
       },
-     {
-      "name":"🐦‍🔥蜂巢综合",
-      "type":0,
-      "url":"https://pan.ymxx.net/f/l8PIv/444.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🪻蜂巢最新",
-      "type":0,
-      "url":"https://pan.ymxx.net/f/x5BFz/555.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🤽体育直播",
-      "type":0,
-      "url":"http://101.34.236.223:1999",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🌅晴天电视",
-      "type":0,
-      "url":"http://rihou.cc:567/qtsd",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🐼熊猫电视直播",
-      "type":0,
-      "url":"https://iptv.catvod.com/tv.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🌾直播线路-米米",
-      "type":0,
-      "url":"https://gitee.com/yimi321/tv/raw/master/tv.png",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🐅欢乐直播-虎牙",
-      "type":0,
-      "url":"https://gongdian.top/tv/Mursor/huyayqk.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🐟欢乐直播-斗鱼",
-      "type":0,
-      "url":"https://gongdian.top/tv/Mursor/douyuyqk.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
+    
+     
+     
      {
       "name":"🪼直播线路-CXS",
       "type":0,
@@ -756,24 +469,8 @@
       "playerType":2,
       "timeout":10
       },
-     {
-      "name":"⛰️山东地方台",
-      "type":0,
-      "url":"http://www.52top.com.cn:678/play/山东地方/sdql.php",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🎞️点播-万部电影",
-      "type":0,
-      "url":"https://pan.ymxx.net/f/0g1HE/%E4%B8%87%E9%83%A8%E7%94%B5%E5%BD%B110000.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
+    
+     
      {
       "name":"🧐直播线路-咕咕",
       "type":0,
@@ -783,15 +480,7 @@
       "playerType":2,
       "timeout":10
       },
-     {
-      "name":"📏临测线路",
-      "type":0,
-      "url":"https://pan.ymxx.net/f/vBMSZ/临时测试.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
+    
      {
       "name":"🛰️港澳专线",
       "type":0,
@@ -801,51 +490,6 @@
       "playerType":2,
       "timeout":10
       },
-     {
-      "name":"📡港澳专享bbxx",
-      "type":0,
-      "url":"https://ghproxy.net/raw.githubusercontent.com/kimwang1978/collect-txt/refs/heads/main/bbxx.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🏞️风云直播",
-      "type":0,
-      "url":"http://iptv.4666888.xyz/FYTV.m3u",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"🧑🏻‍🌾♾️🍄PizazzGY🧑🏻‍🌾",
-      "type":0,
-      "url":"https://raw.bgithub.xyz/PizazzGY/TV/refs/heads/master/output/ipv4/result.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-     {
-      "name":"♥资源宝库🌅",
-      "type":0,
-      "url":"https://cccimg.com/down.php/135a1c4e04ed20021ce9e0547c87000d.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-{
-  "name": "咪咕•多线",
-  "type": 0,
-  "url": "https://gitee.com/yuan301/tv/raw/master/A/z_v.png",
-  "epg": "http://epg.52sw.top:668/?ch={name}&date={date}",
-  "logo": "shturl.cc/3gFCMe8SiIwboe1gRrHxxu{name}.png",
-  "playerType": 2,
-  "timeout": 10
-},
 {
   "type": 0,
   "name": "咪咕•标清",
@@ -855,18 +499,12 @@
   "epg": "https://diyp4.112114.xyz/?ch={name}&date={date}",
   "logo": "https://gcore.jsdelivr.net/gh/taksssss/tv/icon/{name}.png"
 },
+
 {
-	"name": "高清•咪咕",
+  "name": "高清•咪咕",
 	"type": 0,
 	"url": "http://www.52top.com.cn:678/list.php?fileid=migu",
 	"epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
-  "logo": "https://www.cttv.vip/ys/images/{name}.png"
-},
-{
-  "name": "咪咕•高清",
-  "type": 0,
-  "url": "http://122.227.204.50:1905/",
-  "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
   "logo": "https://www.cttv.vip/ys/images/{name}.png"
 },
 {

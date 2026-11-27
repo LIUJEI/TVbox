@@ -114,31 +114,31 @@ class Spider(Spider):  # 元类 默认的元类 type
 		videos=[]
 		if tid=='直播大全':
 			channelList=[
-				('CCTV-1','CCTV-1 综合','cctv1'),
-				('CCTV-2','CCTV-2 财经','cctv2'),
-				('CCTV-3','CCTV-3 综艺','cctv3'),
-				('CCTV-4','CCTV-4 中文国际','cctv4'),
-				('CCTV-5','CCTV-5 体育','cctv5'),
-				('CCTV-5+','CCTV-5+ 体育赛事','cctv5plus'),
-				('CCTV-6','CCTV-6 电影','cctv6'),
-				('CCTV-7','CCTV-7 国防军事','cctv7'),
-				('CCTV-8','CCTV-8 电视剧','cctv8'),
-				('CCTV-9','CCTV-9 纪录','cctvjilu'),
-				('CCTV-10','CCTV-10 科教','cctv10'),
-				('CCTV-11','CCTV-11 戏曲','cctv11'),
-				('CCTV-12','CCTV-12 社会与法','cctv12'),
-				('CCTV-13','CCTV-13 新闻','cctv13'),
-				('CCTV-14','CCTV-14 少儿','cctvchild'),
-				('CCTV-15','CCTV-15 音乐','cctv15'),
-				('CCTV-16','CCTV-16 奥林匹克','cctv16'),
-				('CCTV-17','CCTV-17 农业农村','cctv17')
+				('CCTV-1','CCTV-1 综合','cctv1','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-2','CCTV-2 财经','cctv2','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-3','CCTV-3 综艺','cctv3','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-4','CCTV-4 中文国际','cctv4','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-5','CCTV-5 体育','cctv5','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-5+','CCTV-5+ 体育赛事','cctv5plus','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-6','CCTV-6 电影','cctv6','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-7','CCTV-7 国防军事','cctv7','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-8','CCTV-8 电视剧','cctv8','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-9','CCTV-9 纪录','cctvjilu','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-10','CCTV-10 科教','cctv10','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-11','CCTV-11 戏曲','cctv11','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-12','CCTV-12 社会与法','cctv12','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-13','CCTV-13 新闻','cctv13','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-14','CCTV-14 少儿','cctvchild','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-15','CCTV-15 音乐','cctv15','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-16','CCTV-16 奥林匹克','cctv16','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg'),
+				('CCTV-17','CCTV-17 农业农村','cctv17','//p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/11/19/1637293545457_544.jpg')
 			]
-			for cid,cname,slug in channelList:
+			for cid,cname,slug,pic in channelList:
 				liveUrl='https://tv.cctv.com/live/{0}/'.format(slug)
 				vod={
-					'vod_id':'直播大全###{0}###{1}#######{2}######'.format(cname,liveUrl,cid),
+					'vod_id':'直播大全###{0}###{1}###{2}#######{3}######'.format(cname,liveUrl,pic,cid),
 					'vod_name':cname,
-					'vod_pic':'',
+					'vod_pic':'https:'+pic,
 					'vod_remarks':'高清直播'
 				}
 				videos.append(vod)
@@ -174,7 +174,20 @@ class Spider(Spider):  # 元类 默认的元类 type
 				'CCTV-16':'cctv16','CCTV-17':'cctv17'
 			}
 			slug=channelSlug.get(id,'cctv1')
-			playUrl='{0}$https://tv.cctv.com/live/{1}/'.format(title,slug)
+			# liveplayer.js 硬编码的 6 路 CDN fallback
+			cdn_hosts=[
+				('myqcloud-txy','ldn{0}wbndtxy.liveplay.myqcloud.com'),
+				('myhwcdn-hwy','ldn{0}wbndhwy.cntv.myhwcdn.cn'),
+				('bdydns-bd','ldn{0}wbndbd.a.bdydns.com'),
+				('wscdns-cnc','ldn{0}wbndcnc.v.wscdns.com'),
+				('kcdnvip-ks','ldn{0}wbndks.v.kcdnvip.com'),
+				('myalicdn-ali','ldn{0}wbndali.v.myalicdn.com'),
+			]
+			cdn_urls=[]
+			for cname,chost in cdn_hosts:
+				u='http://{0}/ldn{1}wbnd/ld{1}_2/index.m3u8'.format(chost.format(slug),slug)
+				cdn_urls.append('{0}${1}'.format(cname,u))
+			playUrl='#'.join(cdn_urls)
 			vod={
 				"vod_id":array[0],
 				"vod_name":title,
@@ -291,7 +304,7 @@ class Spider(Spider):  # 元类 默认的元类 type
 		}
 		if flag=='CCTV直播':
 			url=id
-			parse=1
+			parse=0
 		elif flag=='CCTV':
 			url=self.get_m3u8(urlTxt=id)
 		else:
@@ -302,7 +315,7 @@ class Spider(Spider):  # 元类 默认的元类 type
 			except :
 				url=id
 				parse=1
-		if url.find('https:')<0:
+		if url.find('https:')<0 and flag!='CCTV直播':
 			url=id
 			parse=1
 		result["parse"] = parse#1=嗅探,0=播放

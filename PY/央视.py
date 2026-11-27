@@ -113,27 +113,35 @@ class Spider(Spider):  # 元类 默认的元类 type
 
 		videos=[]
 		if tid=='直播大全':
-			channelMap=[
-				{'vod_id':'CCTV-1','vod_name':'CCTV-1 综合','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786064989_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-2','vod_name':'CCTV-2 财经','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786084168_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-3','vod_name':'CCTV-3 综艺','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786142035_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-4','vod_name':'CCTV-4 中文国际','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786162470_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-5','vod_name':'CCTV-5 体育','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786182035_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-5+','vod_name':'CCTV-5+ 体育赛事','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2020/1/1/1577810984989_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-6','vod_name':'CCTV-6 电影','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786201632_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-7','vod_name':'CCTV-7 国防军事','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2019/8/1/1564649384989_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-8','vod_name':'CCTV-8 电视剧','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786222035_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-9','vod_name':'CCTV-9 纪录','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786242470_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-10','vod_name':'CCTV-10 科教','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786262035_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-11','vod_name':'CCTV-11 戏曲','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786281632_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-12','vod_name':'CCTV-12 社会与法','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786302035_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-13','vod_name':'CCTV-13 新闻','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786322470_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-14','vod_name':'CCTV-14 少儿','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786342035_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-15','vod_name':'CCTV-15 音乐','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2015/5/28/1432786361632_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-16','vod_name':'CCTV-16 奥林匹克','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2021/10/25/1635135784989_544.jpg','vod_remarks':'高清直播'},
-				{'vod_id':'CCTV-17','vod_name':'CCTV-17 农业农村','vod_pic':'https://p4.img.cctvpic.com/photoAlbum/page/performance/img/2019/8/1/1564649404989_544.jpg','vod_remarks':'高清直播'}
+			channelList=[
+				('CCTV-1','CCTV-1 综合','cctv1'),
+				('CCTV-2','CCTV-2 财经','cctv2'),
+				('CCTV-3','CCTV-3 综艺','cctv3'),
+				('CCTV-4','CCTV-4 中文国际','cctv4'),
+				('CCTV-5','CCTV-5 体育','cctv5'),
+				('CCTV-5+','CCTV-5+ 体育赛事','cctv5plus'),
+				('CCTV-6','CCTV-6 电影','cctv6'),
+				('CCTV-7','CCTV-7 国防军事','cctv7'),
+				('CCTV-8','CCTV-8 电视剧','cctv8'),
+				('CCTV-9','CCTV-9 纪录','cctvjilu'),
+				('CCTV-10','CCTV-10 科教','cctv10'),
+				('CCTV-11','CCTV-11 戏曲','cctv11'),
+				('CCTV-12','CCTV-12 社会与法','cctv12'),
+				('CCTV-13','CCTV-13 新闻','cctv13'),
+				('CCTV-14','CCTV-14 少儿','cctvchild'),
+				('CCTV-15','CCTV-15 音乐','cctv15'),
+				('CCTV-16','CCTV-16 奥林匹克','cctv16'),
+				('CCTV-17','CCTV-17 农业农村','cctv17')
 			]
-			videos = channelMap
+			for cid,cname,slug in channelList:
+				liveUrl='https://tv.cctv.com/live/{0}/'.format(slug)
+				vod={
+					'vod_id':'直播大全###{0}###{1}#######{2}######'.format(cname,liveUrl,cid),
+					'vod_name':cname,
+					'vod_pic':'',
+					'vod_remarks':'高清直播'
+				}
+				videos.append(vod)
 		elif tid=='栏目大全':
 			htmlText =self.webReadFile(urlStr=url,header=self.header)
 			index=htmlText.rfind(');')

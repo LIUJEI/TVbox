@@ -98,13 +98,6 @@
     "indexs": 0
 },
 {
-    "key": "csp_飞娱",
-    "name": "🍬┃影視┃飞娱",
-    "type": 3,
-    "api": "csp_Feiyu",
-    "indexs": 0
-},
-{
     "key": "csp_瓜子",
     "name": "🥑┃影視┃瓜子",
     "type": 3,
@@ -123,12 +116,6 @@
     "name": "🦓┃影視┃马猴",
     "type" : 3 , 
     "api" : "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/mahou.js"
-},
-{
-    "key": "js_腾讯视频",
-    "name": "🐧┃影視┃企鹅4K",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/qq4K.js"
 },
 {
     "key": "csp_蓝鸟",

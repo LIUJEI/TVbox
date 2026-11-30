@@ -1,6 +1,6 @@
 {
   /*-----------------------JAR包接口&壁纸接口(可替换)-----------------------*/
-  "spider": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/JAR/MS.jar;md5;98736d1596db04ff58b0a2905116c8ae",
+  "spider": "https://raw.gitcode.com/2501_90909032/oooo/blobs/7037162610e64b8810b46af07404a9021f1c0d93/261129.jar;md5;ecb9a88fae53033b6e42ba571ddeb31c",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
   "logo": "https://pic7.fukit.cn/autoupload/gE6Y0Af2tjXBCNig6CtNDI12_FRYNb81z6UPhMWD8iI/20251224/dJkT/1080X1080/logo.jpg/webp",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
@@ -48,6 +48,25 @@
     "api": "csp_Bdjmcc",
     "indexs": 0
 },
+{
+      "key": "蛋蛋鸭",
+      "name": "🦆看鸭丨蓝光秒播",
+      "type": 3,
+      "api": "csp_Kanya",
+      "searchable": 1,
+      "quick": 1,
+      "ext": "https://www.kankanya.pro"
+    },
+{
+      "key": "ixcyy",
+      "name": "🏡澜星丨蓝光影视",
+      "type": 3,
+      "api": "csp_Ixcyy",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "https://www.ixcyy.tv"
+    },    
 {
     "key": "csp_农民",
     "name": "🌾┃影視┃农民",
@@ -104,6 +123,15 @@
     "api": "csp_Gz360",
     "indexs": 0
 },
+{
+      "key": "1905",
+      "name": "🎥1905｜蓝光秒播",
+      "type": 3,
+      "api": "csp_Web1905",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
 {
     "key": "csp_哔哩视频",
     "name": "🧶┃哔哩┃视频",

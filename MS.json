@@ -310,7 +310,7 @@
     "key": "csp_Kugouyy",
     "name": "🎸┃酷狗┃音乐",
     "type":3,
-    "api": "csp_Kugou",
+    "api": "csp_Kugouyy",
     "ext": {
     "classes": [{"type_name": "酷狗","type_id": "Kugou"}]}
 },

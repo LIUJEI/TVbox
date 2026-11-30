@@ -64,7 +64,18 @@
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/八戒.js"
 },
-
+{
+    "key": "dr_米诺",
+    "name": "🈚┃米诺┃C4K",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/米诺.js"
+},
+{
+    "key": "dr_小鹿快看",
+    "name": "🈚┃小鹿┃C4K",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/小鹿.js"
+},
 {
     "key": "dr_河豚",
     "name": "🆚┃河豚┃秒播",
@@ -573,6 +584,7 @@
     "api": "csp_CAiys",
     "ext": "https://www.lovedan.net/api.php/provide/vod"
 },
+
 {
     "key": "py_山楂",
     "name": "🈚┃山楂┃C4K",

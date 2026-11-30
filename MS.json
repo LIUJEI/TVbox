@@ -310,7 +310,7 @@
     "key": "csp_Kugouyy",
     "name": "🎸┃酷狗┃音乐",
     "type":3,
-    "api": "csp_Kugouyy",
+    "api": "csp_Kugou",
     "ext": {
     "classes": [{"type_name": "酷狗","type_id": "Kugou"}]}
 },
@@ -402,135 +402,60 @@
 },
 {
     "key": "配置中心",
-    "name": "📥网盘丨配置中心",
+    "name": "🧰┃网盘┃配置",
     "type": 3,
     "api": "csp_Config",
     "indexs": 0
 },
 {
     "key": "网盘分享",
-    "name": "🌐网盘丨资源库",
+    "name": "👜┃网盘资源",
     "type": 3,
     "api": "csp_PanShare",
     "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/Tomorrow/refs/heads/master/json/share.json"
 },
- {
-      "key": "夸克网盘",
-      "name": "🗂️我的丨夸克网盘",
-      "type": 3,
-      "api": "csp_PanQuark",
-      "searchable": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list",
-        "ratio": 1.433
-      }
-    },
-    {
-      "key": "UC网盘",
-      "name": "🗂️我的丨UC网盘",
-      "type": 3,
-      "api": "csp_PanUC",
-      "searchable": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list",
-        "ratio": 1.433
-      }
-    },
-    {
-      "key": "百度网盘",
-      "name": "🗂️我的丨百度网盘",
-      "type": 3,
-      "api": "csp_PanBaidu",
-      "searchable": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list",
-        "ratio": 1.433
-      }
-    },
-    {
-      "key": "光鸭网盘",
-      "name": "🗂️我的丨光鸭网盘",
-      "type": 3,
-      "api": "csp_PanGuangya",
-      "searchable": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list",
-        "ratio": 1.433
-      }
-    },
-    {
-      "key": "迅雷云盘",
-      "name": "🗂️我的丨迅雷云盘",
-      "type": 3,
-      "api": "csp_PanXunlei",
-      "searchable": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list",
-        "ratio": 1.433
-      }
-    },
-    {
-      "key": "天翼云盘",
-      "name": "🗂️我的丨天翼云盘",
-      "type": 3,
-      "api": "csp_PanTianyi",
-      "searchable": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list",
-        "ratio": 1.433
-      }
-    },
-    {
-      "key": "123云盘",
-      "name": "🗂️我的丨123云盘",
-      "type": 3,
-      "api": "csp_Pan123",
-      "searchable": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list",
-        "ratio": 1.433
-      }
-    },
-    {
-      "key": "阿里云盘",
-      "name": "🗂️我的丨阿里网盘",
-      "type": 3,
-      "api": "csp_PanAli",
-      "searchable": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list",
-        "ratio": 1.433
-      }
-    },
-    {
-      "key": "115网盘",
-      "name": "🗂️我的丨115网盘",
-      "type": 3,
-      "api": "csp_Pan115",
-      "searchable": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list",
-        "ratio": 1.433
-      }
-    },
+{
+    "key": "夸克网盘",
+    "name": "🗂️┃我的┃夸克网盘",
+    "type": 3,
+    "api": "csp_PanQuark",
+    "indexs": 0
+},
+{
+    "key": "UC网盘",
+    "name": "🗂️┃我的┃UC网盘",
+    "type": 3,
+    "api": "csp_PanUC",
+    "indexs": 0
+},
+{
+    "key": "百度网盘",
+    "name": "🗂️┃我的┃百度网盘",
+    "type": 3,
+    "api": "csp_PanBaidu",
+    "indexs": 0
+},
+{
+    "key": "迅雷云盘",
+    "name": "🗂️┃我的┃迅雷云盘",
+    "type": 3,
+    "api": "csp_PanXunlei",
+    "indexs": 0
+},
+{
+    "key": "天翼云盘",
+    "name": "🗂️┃我的┃天翼云盘",
+    "type": 3,
+    "api": "csp_PanTianyi",
+    "indexs": 0
+},
+{
+    "key": "阿里云盘",
+    "name": "🗂️┃我的┃阿里网盘",
+    "type": 3,
+    "api": "csp_PanAli",
+    "indexs": 0
+},
 {
     "key": "指南",
     "name": "💿原盘｜4K_iso",

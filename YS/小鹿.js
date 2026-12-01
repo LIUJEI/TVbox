@@ -1,5 +1,4 @@
-// 小鹿快看 - QuickJS 独立版
-// 由 小鹿.py 转换, 模板骨架参考 半日.js
+// 小鹿快看 - Quick琉芸JS 独立版
 // 协议: 固定 AES-256-CBC 密钥/IV 解密响应, HMAC-SHA256 签名启动配置, GET 请求
 // 启动时拉取 /app-config/launch/json 获取真实 base_url 与远程 VOD 规则
 
@@ -210,6 +209,8 @@ let ruleUrls = [];
 let CONFIG = {};
 let configExpires = 0;
 const CACHE = {};
+// 线路解析速度记录 (运行时自适应, key=线路名): { total, count, min } 单位 ms
+const LINE_SPEED = {};
 
 // ==================== 公共工具 ====================
 function S(x) { return x === null || x === undefined ? "" : String(x); }
@@ -626,13 +627,55 @@ async function category(tid, pg, filter, extend) {
     }
 }
 
+// ==================== 线路按解析速度排序 ====================
+// 记录某条线路解析到真实地址的耗时(ms), 播放越多排序越准
+function recordLineSpeed(name, ms) {
+    name = clean(name); // 归一化 key, 与 detail 读取端保持一致
+    if (!name || ms < 0) return;
+    let s = LINE_SPEED[name];
+    if (!s) { s = { total: 0, count: 0, min: Infinity }; LINE_SPEED[name] = s; }
+    s.total += ms; s.count += 1;
+    if (ms < s.min) s.min = ms;
+}
+function lineAvgMs(name) {
+    const s = LINE_SPEED[clean(name)];
+    return s && s.count ? s.total / s.count : null;
+}
+// 该线路是否含直链视频 (无需解析, 速度最快)
+function lineHasDirect(lineUrl) {
+    for (const ep of String(lineUrl || "").split("#")) {
+        if (!ep) continue;
+        const di = ep.indexOf("$");
+        const u = di >= 0 ? ep.substring(di + 1) : ep;
+        if (!u) continue;
+        if ((u.indexOf("http://") === 0 || u.indexOf("https://") === 0) && directVideo(u)) return true;
+    }
+    return false;
+}
+// 无历史记录时的启发式估算耗时(ms): 直链 < json解析 < 网页嗅探 < 令牌/无解析器
+function lineHeuristicMs(info, lineName, lineUrl) {
+    if (lineHasDirect(lineUrl)) return 10;
+    let hasJson = false, hasMixed = false;
+    for (const p of routeParsers(info, lineName)) {
+        const t = String((p && p.type) || "json").toLowerCase();
+        if (t === "json") hasJson = true; else hasMixed = true;
+    }
+    if (hasJson) return 800;
+    if (hasMixed) return 2500;
+    return 5000;
+}
+function lineSpeedKey(info, lineName, lineUrl) {
+    const known = lineAvgMs(lineName);
+    return known !== null ? known : lineHeuristicMs(info, lineName, lineUrl);
+}
+
 async function detail(ids) {
     try {
         const vodId = S(Array.isArray(ids) ? ids[0] : ids).trim();
         const info = await detailInfo(vodId);
         const fromList = S(info.vod_play_from).split("$$$");
         const urlList = S(info.vod_play_url).split("$$$");
-        const names = [], playlists = [];
+        const lines = []; // { name, rawName, rawUrl, playlist } —— rawName/rawUrl 与原始 fromList/urlList 对齐, 用于速度判定
         for (let i = 0; i < fromList.length; i++) {
             const routeName = clean(fromList[i]) || ("线路" + (i + 1));
             const line = i < urlList.length ? urlList[i] : "";
@@ -646,8 +689,19 @@ async function detail(ids) {
                 if (!playUrl) continue;
                 episodes.push(title + "$" + vodId + "@" + playUrl);
             }
-            if (episodes.length) { names.push(routeName); playlists.push(episodes.join("#")); }
+            if (episodes.length) {
+                lines.push({ name: routeName, rawName: fromList[i], rawUrl: line, playlist: episodes.join("#"), idx: i });
+            }
         }
+        // 按解析速度升序排序 (快的在前): 有实测耗时用实测, 无则用启发式估算; 同速保持原顺序
+        lines.sort((a, b) => {
+            const ka = lineSpeedKey(info, a.rawName, a.rawUrl);
+            const kb = lineSpeedKey(info, b.rawName, b.rawUrl);
+            if (ka !== kb) return ka - kb;
+            return a.idx - b.idx;
+        });
+        const names = lines.map((l) => l.name);
+        const playlists = lines.map((l) => l.playlist);
         const vod = {
             vod_id: vodId,
             vod_name: clean(info.vod_name),
@@ -702,44 +756,56 @@ async function play(flag, id, vipFlags) {
     const sp = splitPlayId(id);
     let vodId = sp[0], playUrl = S(sp[1]).trim();
     const uaHdr = { "User-Agent": CFG.ua };
-    if (!playUrl) return JSON.stringify({ parse: 0, url: "" });
-    if ((playUrl.indexOf("http://") === 0 || playUrl.indexOf("https://") === 0) && directVideo(playUrl)) {
-        return JSON.stringify({ parse: 0, url: playUrl, header: uaHdr });
-    }
-    let parsers = [];
-    try {
-        const info = vodId ? await detailInfo(vodId) : {};
-        parsers = routeParsers(info, flag);
-    } catch (e) { parsers = []; }
-    if (!parsers.length) {
-        const isWeb = (playUrl.indexOf("http://") === 0 || playUrl.indexOf("https://") === 0) && !directVideo(playUrl);
-        return JSON.stringify({ parse: isWeb ? 1 : 0, url: playUrl, header: uaHdr });
-    }
-    for (const parser of parsers) {
-        if (!parser || typeof parser !== "object" || !parser.url) continue;
+    const t0 = Date.now();
+    let res;
+    if (!playUrl) {
+        res = { parse: 0, url: "" };
+    } else if ((playUrl.indexOf("http://") === 0 || playUrl.indexOf("https://") === 0) && directVideo(playUrl)) {
+        res = { parse: 0, url: playUrl, header: uaHdr };
+    } else {
+        let parsers = [];
         try {
-            const template = S(parser.url);
-            const encoded = pyQuote(playUrl);
-            const parserUrl = template.indexOf("{url}") >= 0 ? template.split("{url}").join(encoded) : template + encoded;
-            const parserType = S(parser.type || "json").toLowerCase();
-            if (parserType !== "json") {
-                return JSON.stringify({ parse: 1, url: parserUrl, header: uaHdr });
+            const info = vodId ? await detailInfo(vodId) : {};
+            parsers = routeParsers(info, flag);
+        } catch (e) { parsers = []; }
+        if (!parsers.length) {
+            const isWeb = (playUrl.indexOf("http://") === 0 || playUrl.indexOf("https://") === 0) && !directVideo(playUrl);
+            res = { parse: isWeb ? 1 : 0, url: playUrl, header: uaHdr };
+        } else {
+            res = null;
+            for (const parser of parsers) {
+                if (!parser || typeof parser !== "object" || !parser.url) continue;
+                try {
+                    const template = S(parser.url);
+                    const encoded = pyQuote(playUrl);
+                    const parserUrl = template.indexOf("{url}") >= 0 ? template.split("{url}").join(encoded) : template + encoded;
+                    const parserType = S(parser.type || "json").toLowerCase();
+                    if (parserType !== "json") { res = { parse: 1, url: parserUrl, header: uaHdr }; break; }
+                    const headers = parser.header || parser.headers || {};
+                    let root = null;
+                    for (let attempt = 0; attempt < 2; attempt++) {
+                        try { root = JSON.parse((await httpGet(parserUrl, headers, 20000)) || ""); break; }
+                        catch (e) { if (attempt === 0) await sleep(200); }
+                    }
+                    if (!root || typeof root !== "object") continue;
+                    const finalUrl = absUrl(jsonPath(root, parser.jsonPlayUrl || "url"), parserUrl);
+                    if (finalUrl.indexOf("http://") === 0 || finalUrl.indexOf("https://") === 0) {
+                        res = { parse: 0, url: finalUrl, header: uaHdr }; break;
+                    }
+                } catch (e) { continue; }
             }
-            const headers = parser.header || parser.headers || {};
-            let root = null;
-            for (let attempt = 0; attempt < 2; attempt++) {
-                try { root = JSON.parse((await httpGet(parserUrl, headers, 20000)) || ""); break; }
-                catch (e) { if (attempt === 0) await sleep(200); }
+            if (!res) {
+                const isWeb = playUrl.indexOf("http://") === 0 || playUrl.indexOf("https://") === 0;
+                res = { parse: isWeb ? 1 : 0, url: playUrl, header: uaHdr };
             }
-            if (!root || typeof root !== "object") continue;
-            const finalUrl = absUrl(jsonPath(root, parser.jsonPlayUrl || "url"), parserUrl);
-            if (finalUrl.indexOf("http://") === 0 || finalUrl.indexOf("https://") === 0) {
-                return JSON.stringify({ parse: 0, url: finalUrl, header: uaHdr });
-            }
-        } catch (e) { continue; }
+        }
     }
-    const isWeb = playUrl.indexOf("http://") === 0 || playUrl.indexOf("https://") === 0;
-    return JSON.stringify({ parse: isWeb ? 1 : 0, url: playUrl, header: uaHdr });
+    // 记录线路解析速度: 直出(parse 0 有 url)记真实耗时; 走嗅探(parse 1)记较慢惩罚, 使其排序下沉
+    if (res.url) {
+        if (res.parse === 0) recordLineSpeed(flag, Date.now() - t0);
+        else recordLineSpeed(flag, Math.max(3000, Date.now() - t0));
+    }
+    return JSON.stringify(res);
 }
 
 const __api = { init: init, home: home, homeVod: homeVod, category: category, detail: detail, play: play, search: search };

@@ -584,7 +584,18 @@
     "api": "csp_CAiys",
     "ext": "https://www.lovedan.net/api.php/provide/vod"
 },
-
+{
+    "key": "py_米诺",
+    "name": "🈚┃米诺┃C4K",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/米诺.py"
+},
+{
+    "key": "py_小鹿快看",
+    "name": "🈚┃小鹿┃C4K",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/小鹿.py"
+},
 {
     "key": "py_山楂",
     "name": "🈚┃山楂┃C4K",
@@ -598,16 +609,16 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/懂片.py"
 },
 {
-    "key": "js_腾讯视频",
-    "name": "🈚┃企鹅┃C4K",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/qq4K.js"
-},
-{
     "key": "py_咕噜",
     "name": "🈚┃咕噜┃C4K",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/咕噜.py"
+},
+{
+    "key": "py_腾讯视频",
+    "name": "🈚┃企鹅┃C4K",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/qq4K.js"
 },
 {
     "key":"csp_影探",

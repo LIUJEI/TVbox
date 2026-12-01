@@ -82,7 +82,6 @@
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/河豚.js"
 },
-
 {
     "key": "dr_苹果",
     "name": "🆚┃苹果┃影視",
@@ -93,7 +92,7 @@
     "key": "dr_看客",
     "name": "🆚┃看客┃影視",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/看客.py"
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/看客.js"
 },
 {
     "key": "dr_MTYY",

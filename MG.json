@@ -66,19 +66,19 @@
 },
 {
     "key": "dr_米诺",
-    "name": "🈚┃米诺┃C4K",
+    "name": "🈚┃米诺┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/米诺.js"
 },
 {
     "key": "dr_小鹿快看",
-    "name": "🈚┃小鹿┃C4K",
+    "name": "🈚┃小鹿┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/小鹿.js"
 },
 {
     "key": "dr_河豚",
-    "name": "🆚┃河豚┃秒播",
+    "name": "🆚┃河豚┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/河豚.js"
 },

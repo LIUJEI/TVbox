@@ -112,12 +112,6 @@
     "ext": {"cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"}
 },
 {
-    "key": "csp_大马猴",
-    "name": "🦓┃影視┃马猴",
-    "type" : 3 , 
-    "api" : "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/mahou.js"
-},
-{
     "key": "csp_蓝鸟",
     "name": "🐦┃蓝鸟┃APP",
     "type": 3,
@@ -281,9 +275,8 @@
     "key": "csp_Kugouyy",
     "name": "🎸┃酷狗┃音乐",
     "type":3,
-    "api": "csp_Kugou",
-    "ext": {
-    "classes": [{"type_name": "酷狗","type_id": "Kugou"}]}
+    "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/酷狗.js",
+    "changeable":0
 },
 {
     "key": "csp_kwms",

@@ -35,22 +35,29 @@
     "ext": "https://www.pjb777.top/ky4kbgq7b273.json"
 },
 {
-    "key": "ixcyy",
+    "key": "csp_ixcyy",
     "name": "💢┃影視┃星晨",
     "type": 3,
     "api": "csp_Ixcyy",
     "ext": "https://www.ixcyy.tv"
 },
-
 {
-    "key": "搜剧AI",
+    "key": "csp_蛋蛋鸭",
+    "name": "🦆┃影視┃看鸭",
+    "type": 3,
+    "api": "csp_Kanya",
+    "quick": 1,
+    "ext": "https://www.kankanya.pro"
+},
+{
+    "key": "csp_搜剧AI",
     "name": "🎈┃影視┃搜剧",
     "type": 3,
     "api": "csp_SouJu",
     "indexs": 0
 },
 {
-    "key": "秋蝉",
+    "key": "csp_秋蝉",
     "name": "🛸┃影視┃秋蝉",
     "type": 3,
     "api": "csp_Bdjmcc",

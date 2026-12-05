@@ -640,32 +640,6 @@
 ],
 "parses": [
 {
-    "name": "虾米",
-    "type": 0,
-    "url": "https://jx.xmflv.com/?url=",
-    "ext": {
-    "flag": [
-    "qq",
-    "腾讯",
-    "qiyi",
-    "爱奇艺",
-    "奇艺",
-    "youku",
-    "优酷",
-    "sohu",
-    "搜狐",
-    "letv",
-    "乐视",
-    "mgtv",
-    "芒果",
-    "imgo",
-    "rx",
-    "ltnb",
-    "bilibili",
-    "1905",
-    "xigua"]}
-},	
-{
     "name": "飘逸",
     "url": "https://www.playm3u8.cn/jiexi.php?url=",
     "type": 0,
@@ -720,23 +694,30 @@
     "user-agent": "Mozilla/5.0(Linux;Android13;V2049ABuild/TP1A.220624.014;wv)AppleWebKit/537.36(KHTML,likeGecko)Version/4.0Chrome/116.0.0.0MobileSafari/537.36"}}
 },
 {
-    "name": "爱豆",
+    "name": "小虾米",
     "type": 0,
-    "url": "https://jx.aidouer.net/?url=",
+    "url": "https://jx.xmflv.com/?url=",
     "ext": {
-    "header": {
-    "user-agent": "Mozilla/5.0(Linux;Android13;V2049ABuild/TP1A.220624.014;wv)AppleWebKit/537.36(KHTML,likeGecko)Version/4.0Chrome/116.0.0.0MobileSafari/537.36",
-    "referer": "https://jiejie.uk/"}}
-},
-{
-    "name": "咸鱼",
-    "type": 0,
-    "url": "https://jx.xymp4.cc/?url="
-},
-{
-    "name": "七七",
-    "type": 0,
-    "url": "https://jx.77flv.cc/?url="
+    "flag": [
+    "qq",
+    "腾讯",
+    "qiyi",
+    "爱奇艺",
+    "奇艺",
+    "youku",
+    "优酷",
+    "sohu",
+    "搜狐",
+    "letv",
+    "乐视",
+    "mgtv",
+    "芒果",
+    "imgo",
+    "rx",
+    "ltnb",
+    "bilibili",
+    "1905",
+    "xigua"]}
 }],
 	
 "flags":["youku","qq","QQ","iqiyi","qiyi","letv","sohu","pptv","PPTV","mgtv","wasu","bilibili","m1905","seven","m78","mtv","sjs","dbs","yds","HNB","JL4K"],

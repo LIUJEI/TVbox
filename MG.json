@@ -101,6 +101,12 @@
    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/熊猫.js"
 },
 {
+   "key": "dr_C影院",
+   "name": "🆚┃青阳┃秒播",
+   "type": 3,
+   "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/C影院.js"
+},
+{
     "key": "dr_半日",
     "name": "🆚┃半日┃秒播",
     "type": 3,

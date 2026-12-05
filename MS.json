@@ -363,28 +363,28 @@
     "name": "🥉┃腾讯┃官源",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://tv.203511.xyz/js/腾云驾雾.js"
+    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/腾云.js"
 },
 {
     "key": "dr_奇珍异兽",
     "name": "🦚┃奇艺┃官源",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://tv.203511.xyz/js/奇珍异兽.js"
+    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/奇珍.js"
 },
 {
     "key": "dr_百忙无果",
     "name": "🥈┃芒果┃官源",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://tv.203511.xyz/js/百忙无果.js"
+    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/百忙.js"
 },
 {
     "key": "dr_优酷",
     "name": "🍇┃优酷┃官源",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://tv.203511.xyz/js/优酷.js"
+    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/优酷.js"
 },
 {
     "key": "liuliys",

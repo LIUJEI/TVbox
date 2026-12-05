@@ -95,6 +95,12 @@
    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/饭团.js"
 },
 {
+   "key": "dr_熊猫",
+   "name": "🆚┃熊猫┃秒播",
+   "type": 3,
+   "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/熊猫.js"
+},
+{
     "key": "dr_半日",
     "name": "🆚┃半日┃秒播",
     "type": 3,

@@ -362,14 +362,14 @@
     "key": "dr_腾云驾雾",
     "name": "🥉┃腾讯┃官源",
     "type": 3,
-    "api": "https://tv.203511.xyz/lib/drpy2.min.js",
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
     "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/腾云.js"
 },
 {
     "key": "dr_奇珍异兽",
     "name": "🦚┃奇艺┃官源",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
+    "api": "https://tv.203511.xyz/lib/drpy2.min.js",
     "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/奇珍.js"
 },
 {

@@ -323,7 +323,19 @@
       "playerType":2,
       "timeout":10
       },
-  
+  {
+          "name": "XPB源",
+          "type": 0,
+          "url": "https://xpb.mhfs.eu.org/HZ.txt",
+          "epg": "https://epg.112114.eu.org/?ch={name}&date={date}"
+        },
+        {
+          "name": "速度源",
+          "type": 0,
+          "url": "https://ghfast.top/raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
+          "epg": "https://epg.112114.eu.org/?ch={name}&date={date}"
+        },
+
      {
       "name":"🐨港台测试",
       "type":0,
@@ -379,7 +391,6 @@
       "playerType":2,
       "timeout":10
       },
-     
      {
       "name":"📡上海5266",
       "type":0,
@@ -389,9 +400,6 @@
       "playerType":2,
       "timeout":10
       },
-    
-  
-   
      {
       "name":"💳卡卡西线路",
       "type":0,

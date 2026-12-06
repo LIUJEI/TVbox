@@ -708,7 +708,7 @@
 {
     "name": "📺魔盒💓咪咕",
 	"type": 0,
-	"url": "https://gitee.com/lyun_1_0/TS/raw/main/lib/yyzb.php",
+	"url": "https://testingcf.jsdelivr.net/gh/LIUJEI/TB@master/drpy/mgzb.php",
 	"epg": "https://epg.112114.eu.org/?ch={name}&date={date}"
 },
 {

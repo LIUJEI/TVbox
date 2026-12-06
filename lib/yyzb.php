@@ -1,7 +1,11 @@
 🇨🇳魔盒公告🇨🇳,#genre#
 更新时间：2026.11.17,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
 更新公告：看心情,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
-东方超清,https://bp-resource-dfl.bestv.cn/148/3/video.m3u8$•4K
+东方4K,https://bp-resource-dfl.bestv.cn/148/3/video.m3u8$•4K
+苏州4K,https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8
+河北4K,https://event.pull.hebtv.com:443/live/live101.m3u8
+湖南4K,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+浙江4K,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
 TVBS新闻,https://d2jc41c1shgcol.cloudfront.net/live/tvbsnewsqt/playlist.m3u8
 民视新闻,http://38.64.72.148/hls/modn/list/4012/chunklist1.m3u8
 凤凰香港,http://bobohome.ignorelist.com:20247/fengshows?id=3.m3u8
@@ -517,10 +521,6 @@ CCTV17,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.152:10548$中国IPTV
 陕西卫视,http://ikuai.hanxiaowang.win:3344/udp/239.254.96.186:9196$中国IPTV
 三沙卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.171:10662$中国IPTV
 厦门卫视,http://ikuai.hanxiaowang.win:3344/udp/239.69.1.127:10400$中国IPTV
-苏州4K,https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8
-河北4K,https://event.pull.hebtv.com:443/live/live101.m3u8
-湖南4K,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
-浙江4K,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
 CCTV1,http://222.223.41.27:8888/hls/1/index.m3u8$中国IPTV
 CCTV2,http://222.223.41.27:8888/hls/2/index.m3u8$中国IPTV
 CCTV3,http://222.223.41.27:8888/hls/3/index.m3u8$中国IPTV

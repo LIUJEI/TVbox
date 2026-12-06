@@ -335,7 +335,12 @@
           "url": "https://ghfast.top/raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
           "epg": "https://epg.112114.eu.org/?ch={name}&date={date}"
         },
-
+{
+          "name": "网友1",
+          "type": 0,
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/zhuxinfu88/tvlist/main/iptv.txt",
+          "epg": "https://epg.112114.eu.org/?ch={name}&date={date}"
+        },
      {
       "name":"🐨港台测试",
       "type":0,

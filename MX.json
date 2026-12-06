@@ -260,23 +260,19 @@
 "ads": ["wan.51img1.com","iqiyi.hbuioo.com","vip.ffzyad.com"],
 "lives": [
 {
-      "name":"🛰️全球电视直播",
-      "type":0,
-      "url":"https://gh-proxy.org/https://raw.githubusercontent.com/tianze889/tvds/refs/heads/main/fyzb.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      },
-    {
-      "name":"🛒河南组播",
-      "type":0,
-      "url":"https://gh-proxy.com/https://raw.githubusercontent.com/q1017673817/iptvz/refs/heads/main/zubo_all.txt",
-      "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-      "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-      "playerType":2,
-      "timeout":10
-      }, 
+  "name":"🛰️全球电视直播",
+  "type":0,
+  "url":"https://gh-proxy.org/https://raw.githubusercontent.com/tianze889/tvds/refs/heads/main/fyzb.txt",
+  "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
+  "logo":"https://gongdian.top/tv/taibiao/{name}.png"
+},
+{
+  "name":"🛒河南组播",
+  "type":0,
+  "url":"https://gh-proxy.com/https://raw.githubusercontent.com/q1017673817/iptvz/refs/heads/main/zubo_all.txt",
+  "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
+  "logo":"https://gongdian.top/tv/taibiao/{name}.png"
+}, 
      {
       "name":"🌈凤凰MoMo",
       "type":0,

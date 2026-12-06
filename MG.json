@@ -709,8 +709,7 @@
     "name": "📺魔盒💓咪咕",
 	"type": 0,
 	"url": "https://gitee.com/lyun_1_0/TS/raw/main/lib/yyzb.php",
-	"epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
-    "logo": "https://www.cttv.vip/ys/images/{name}.png"
+	"epg": "https://epg.112114.eu.org/?ch={name}&date={date}"
 },
 {
     "name": "📺魔盒💓直播",

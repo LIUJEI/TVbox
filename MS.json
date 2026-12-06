@@ -404,6 +404,11 @@
 ],
 "parses": [	
 {
+    "name": "🧭聚合",
+    "type": 3,
+    "url": "Web"
+},
+{
     "name": "观潮",
     "type": 1,
     "url": "http://zxy-th1.jsszks.dpdns.org:8090/?url="

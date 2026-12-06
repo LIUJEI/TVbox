@@ -708,7 +708,7 @@
 {
     "name": "📺魔盒💓咪咕",
 	"type": 0,
-	"url": "https://testingcf.jsdelivr.net/gh/LIUJEI/TB@master/drpy/mgzb.txt",
+	"url": "https://gitee.com/lyun_1_0/TS/raw/main/lib/mgzb.txt",
 	"epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
     "logo":"https://gongdian.top/tv/taibiao/{name}.png"
 },

@@ -2,11 +2,6 @@
 更新时间：2026.11.17,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
 更新公告：看心情,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 东方超清,https://bp-resource-dfl.bestv.cn/148/3/video.m3u8$•4K
-凤凰中文,http://bobohome.ignorelist.com:20247/fengshows?id=2.m3u8
-东森超视,http://38.64.72.148:80/hls/modn/list/2013/chunklist0.m3u8
-凤凰卫视,http://120.196.235.42:9901/tsfile/live/1036_1.m3u8?key=txiptv&playlive=1&authid=0
-生命电视,http://61.216.67.119:1935/lifetv/lifetv.stream/manifest.m3u8
-凤凰卫视,http://120.238.94.82:9901/tsfile/live/1062_1.m3u8?key=txiptv&playlive=1&authid=0
 公视影视,http://211.72.174.95:8116/0.ts
 华视影视,http://211.72.174.95:8114/0.ts
 民视影视,http://211.72.174.95:8115/0.ts

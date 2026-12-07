@@ -2,7 +2,7 @@
 /*-----------------------JAR包接口&壁纸接口(可替换)-----------------------*/
 
   "warningText":"💕永久完全免费，切勿付费购买💕",  
-  "spider": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/JAR/MX.jar;md5;838FBE72364335C3380C810C4BEEF2C7",
+  "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TS/main/JAR/MX.jar;md5;55BBC901A6792C1B0281129D3E7285A0",
   "danmaku": "http://127.0.0.1:2525/danmu?name={name}&epid={episode}",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=AowuWapper&mode=2",
 
@@ -499,6 +499,98 @@
     "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/轻音乐.js",
     "changeable":0
 },
+{
+    "key": "csp_kxyy",
+    "name": "🆑┃开心影院",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/kxyy.json"
+},
+{
+    "key": "csp_yxxq35",
+    "name": "🆑┃映像星球",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/yxxq35.json"
+},
+{
+    "key": "csp_dmyy13",
+    "name": "🆑┃大米星球",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/dmyy13.json"
+},
+{
+    "key": "csp_sdzemu",
+    "name": "🆑┃努努影院",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/sdzemu.json"
+},
+{
+    "key": "csp_ikanys",
+    "name": "🆑┃爱看影视",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/ikanys.json"
+},
+{
+    "key": "csp_netflixgc",
+    "name": "🆑┃奈飞工厂",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/netflixgc.json"
+},
+{
+    "key": "csp_555k64",
+    "name": "🆑┃555电影",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/555k64.json"
+},
+{
+    "key": "csp_dbku",
+    "name": "🆑┃独播库",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/dbku.json"
+},
+{
+    "key": "csp_appmovie",
+    "name": "🆑┃APP影院",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/appmovie.json"
+},
+{
+    "key": "csp_77dpw",
+    "name": "🆑┃66大片网",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/77dpw.json"
+},
+{
+    "key": "csp_bttwo",
+    "name": "🆑┃两个BT影视",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/bttwo.json"
+},
+{
+    "key": "csp_hellociqryx6e",
+    "name": "🆑┃极光影视",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/hellociqryx6e.json"
+},
+{
+    "key": "csp_kpkuang",
+    "name": "🆑┃看片狂人",
+    "type": 3,
+    "api": "csp_Webys",
+    "ext": "http://box.iqinu.com/json/rule/kpkuang.json"
+},
+
 {
     "key": "csp_巨量资源",
     "name": "🆑┃巨量┃影院",

@@ -107,6 +107,18 @@
    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/C影院.js"
 },
 {
+   "key": "dr_华视",
+   "name": "🆚┃华视┃秒播",
+   "type": 3,
+   "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/华视.js"
+},
+{
+   "key": "dr_咖咖",
+   "name": "🆚┃咖啡┃秒播",
+   "type": 3,
+   "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/咖咖.js"
+},
+{
     "key": "dr_半日",
     "name": "🆚┃半日┃秒播",
     "type": 3,

@@ -722,7 +722,7 @@
 },
 {
     "key": "csp_bttwo",
-    "name": "🆑┃两个┃┃影院",
+    "name": "🆑┃两个┃影院",
     "type": 3,
     "api": "csp_Webys",
     "ext": "http://box.iqinu.com/json/rule/bttwo.json"
@@ -734,7 +734,6 @@
     "api": "csp_Webys",
     "ext": "http://box.iqinu.com/json/rule/kpkuang.json"
 },
-
 {
     "key": "csp_巨量资源",
     "name": "🆑┃巨量┃影院",
@@ -764,33 +763,12 @@
     "ext": "https://caiji.jjzyapi.com/api.php/provide/vod"
 },
 {
-    "key": "csp_无尽资源",
-    "name": "🆑┃无尽┃影院",
-    "type": 3,
-    "api": "csp_CAiys",
-    "ext": "https://api.wujinapi.me/api.php/provide/vod"
-},
-{
     "key": "csp_360资源",
     "name": "🆑┃三六┃影院",
     "type": 3,
     "api": "csp_CAiys",
     "ext": "https://360zy.com/api.php/provide/vod"
 }, 
-{
-    "key": "csp_爱奇艺",
-    "name": "🆑┃爱奇┃艺采",
-    "type": 3,
-    "api": "csp_CAiys",
-    "ext": "https://www.iqiyizyapi.com/api.php/provide/vod"
-},
-{
-    "key": "csp_创享影院",
-    "name": "🆑┃创享┃影院",
-    "type": 3,
-    "api": "csp_CAiys",
-    "ext": "https://ys.cxkjg.cn/api/provide/vod"
-},
 {
     "key": "csp_龙马影院",
     "name": "🆑┃龙马┃影院",
@@ -806,11 +784,11 @@
     "ext": "https://www.huyaapi.com/api.php/provide/vod"
 },
 {
-    "key": "csp_西瓜影院",
-    "name": "🆑┃西瓜┃影院",
+    "key": "csp_无尽资源",
+    "name": "🆑┃无尽┃影院",
     "type": 3,
     "api": "csp_CAiys",
-    "ext": "https://xiguazy.tv/api.php/provide/vod"
+    "ext": "https://api.wujinapi.me/api.php/provide/vod"
 },
 {
     "key": "csp_艾旦资源",

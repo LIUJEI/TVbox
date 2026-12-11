@@ -2,7 +2,6 @@
 更新时间：2026.11.17,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
 更新公告：看心情,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 北京卫视4K,http://106.111.244.12:58099/rtp/239.49.0.42:8000
-TVBS新闻,https://d2jc41c1shgcol.cloudfront.net/live/tvbsnewsqt/playlist.m3u8
 民视新闻,http://38.64.72.148/hls/modn/list/4012/chunklist1.m3u8
 凤凰香港,http://bobohome.ignorelist.com:20247/fengshows?id=3.m3u8
 寰宇新闻,http://128.14.206.166/pull-f5.flive.douyincdn.com/live/hyxw.flv

@@ -245,12 +245,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/蓝鸟.js"
 },
 {
-    "key": "dr_蓝鹰",
-    "name": "🆚┃蓝鹰┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/蓝鹰.js"
-},
-{
     "key": "dr_好看",
     "name": "🆚┃好看┃影視",
     "type": 3,
@@ -281,12 +275,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/嫖鸭.js"
 },
 {
-    "key": "dr_猎手影视",
-    "name": "🆚┃猎手┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/猎手.js"
-},
-{
     "key": "dr_加菲猫",
     "name": "🆚┃菲猫┃影視",
     "type": 3,
@@ -311,12 +299,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/米诺.js"
 },
 {
-    "key": "dr_苹果",
-    "name": "🆚┃苹果┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/苹果AI.js"
-},
-{
     "key": "dr_dongpian",
     "name": "🆚┃懂片┃影視",
     "type": 3,
@@ -329,14 +311,8 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/鬼片.js"
 },
 {
-    "key": "dr_央视",
-    "name": "🈚┃央视┃栏目",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/PY/央视.py"
-},
-{
-    "key": "dr_天堂",
-    "name": "🆚┃天堂┃影視",
+    "key": "dr_苹果",
+    "name": "🆚┃苹果┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/苹果.js"
 },
@@ -752,39 +728,11 @@
     "ext": "http://box.iqinu.com/json/rule/sdzemu.json"
 },
 {
-    "key": "csp_ikanys",
-    "name": "🆑┃爱看┃影视",
-    "type": 3,
-    "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/ikanys.json"
-},
-{
-    "key": "csp_netflixgc",
-    "name": "🆑┃奈飞┃工厂",
-    "type": 3,
-    "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/netflixgc.json"
-},
-{
     "key": "csp_555k64",
     "name": "🆑┃三五┃电影",
     "type": 3,
     "api": "csp_Webys",
     "ext": "http://box.iqinu.com/json/rule/555k64.json"
-},
-{
-    "key": "csp_dbku",
-    "name": "🆑┃独播┃影院",
-    "type": 3,
-    "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/dbku.json"
-},
-{
-    "key": "csp_appmovie",
-    "name": "🆑┃爬虫┃影院",
-    "type": 3,
-    "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/appmovie.json"
 },
 {
     "key": "csp_77dpw",

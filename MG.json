@@ -644,13 +644,6 @@
     "ext": "http://xn--oev29b.top/files/json/光棍影视.json"
 },
 {
-    "key": "BPQ_小米影视",
-    "name": "🆑┃小米┃影院",
-    "type": 3,
-    "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/小米影视.json"
-},
-{
     "key": "BPQ_全视影视",
     "name": "🆑┃全视┃影院",
     "type": 3,

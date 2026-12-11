@@ -50,6 +50,13 @@
     "ext": "https://www.kankanya.pro"
 },
 {
+    "key": "河豚影视",
+    "name": "┃影視┃河豚",
+    "type": 3,
+    "api": "csp_AppHT",
+    "indexs": 0
+},
+{
     "key": "csp_搜剧AI",
     "name": "🎈┃影視┃搜剧",
     "type": 3,

@@ -777,13 +777,6 @@
     "ext": "http://jhysj.jiaheyy.top/api.php/provide/vod"
 },
 {
-    "key": "csp_虎牙影院",
-    "name": "🆑┃虎牙┃影院",
-    "type": 3,
-    "api": "csp_CAiys",
-    "ext": "https://www.huyaapi.com/api.php/provide/vod"
-},
-{
     "key": "csp_无尽资源",
     "name": "🆑┃无尽┃影院",
     "type": 3,

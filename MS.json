@@ -64,6 +64,12 @@
     "indexs": 0
 },
 {
+    "key": "csp_懂片",
+    "name": "🥨┃影視┃懂片",
+    "type": 3,
+    "api": "csp_DongPian"
+},
+{
     "key": "csp_秋蝉",
     "name": "🛸┃影視┃秋蝉",
     "type": 3,

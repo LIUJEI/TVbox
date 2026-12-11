@@ -1,6 +1,6 @@
 {
   /*-----------------------JAR包接口&壁纸接口(可替换)-----------------------*/
-    "spider": "https://gitee.com/lyun_1_0/TS/raw/main/JAR/MS.jar;md5;EED4403D90B3C439C0861F838DB63037",
+    "spider": "https://gitee.com/lyun_1_0/TS/raw/main/MS.jar;md5;EED4403D90B3C439C0861F838DB63037",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
   "logo": "https://pic7.fukit.cn/autoupload/gE6Y0Af2tjXBCNig6CtNDI12_FRYNb81z6UPhMWD8iI/20251224/dJkT/1080X1080/logo.jpg/webp",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
@@ -99,13 +99,6 @@
     "indexs": 0
 },
 {
-    "key": "csp_一起看",
-    "name": "🏵┃影視┃奈菲",
-    "type": 3,
-    "api": "csp_AppYQK",
-    "indexs": 0
-},
-{
     "key": "csp_独播",
     "name": "🎯┃影視┃独播",
     "type": 3,
@@ -146,16 +139,23 @@
     "ua": "okhttp/3.10.0"}
 },
 {
-    "key": "csp_蓝鹰",
-    "name": "🦅┃蓝鹰┃APP",
+    "key": "师兄",
+    "name": "💠┃师兄┃APP",
     "type": 3,
-    "api": "csp_AppQi",
+    "api": "csp_AppV7",
     "ext": {
-    "url": "http://103.217.190.91:5566",
-    "dataKey": "hagYExMdMkeWfemK",
-    "dataIv": "hagYExMdMkeWfemK",
-    "init": "initV122",
-    "ua": "okhttp/3.10.0"}
+    "host": "http://app2.dsx.ac/ndsx.php",
+    "version": "4.0.6",
+    "version_number": "4006",
+    "pk_id": "com.qdsj.zxt.hzjc",
+    "build_time": "1790053427039",
+    "sign_md5": "56a4bb80bd67422e9c5b48f003d445c8",
+    "apk_length": "59954699",
+    "platform": "",
+    "platform_version": "TP1A.220624.014",
+    "user_agent": "Dart/3.11 (dart:io)",
+    "private_key": "MIICdgIBADANBgkqhkiG9w0BAQEFAASCAmAwggJcAgEAAoGBAO9omsi+ys7fmBH3w1d0DfvRAQlj0wLB1BI3Xsb9WSiu4lEc1Me+XubnzTxaQPCBbnuZURerRrO981n9GhsQkDcWmtW+X1mpCllOWt8bbnWwKPsHqemRFxncDWE/d0nA9yrZn6nLVy/J7DJ3cVJlIs9bNLArqEiR8KVrAf1PNSLXAgMBAAECgYBGPn3z2q8s5cP7uaOSHFYiBZ/1PlniXDa6JY7ked9YJX/35qqz9LJps6evRpf5OTDOiRyXAkUbZedqBu5K9KArSGVyxp/Vym4b0siEVeM8qq9Gbf74lHPH+L+X/NmXemydwZHR1lU9PiLJVMsh8o6aAazkB8ijZcsNMyYZUSH36QJBAPvHq511Uz45lx5BtVSZClcUnqPRFSmNnRdjATikDzFTObemnGJU3eL/7VIPWtjEj9LvGP/WyX6gyo1zKc8BRtUCQQDza9oFnSmMHPkvrll/zMxcy3FeOTW0hctBhdIMbBmjJJyhlfTmBOvxwm8I91F05ydkSZ1yLuLhAjLxbjqs2fD7AkB/KOHQvW+UTqu22ULGfiCNyFkyrSc9/EqphBQa0ijmJX1R9nCm7Ou/eLgYKK8eKW/l/WGn3IeZT4XdGJu185QdAkBthqmivQRktuSoP5qlllCdsCxiaPtxLoI2CTBpxnoCngab7g0zMiO3s/Sh5CYSo69lwHnHVrFe7M5fM2nTPHzhAkEAiJETUvYFwCVKNGTYMzUg7v3QblqYXB+IhzcU37sHZOn6a46V5eJDadavIvuEmoxJHWTybi+1ZkN7LeUUg4ylCw=="
+    }
 },
 {
     "key": "csp_魔方",

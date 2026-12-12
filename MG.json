@@ -741,21 +741,21 @@
     "name":"芒果资源",
     "type":3,
     "api": "csp_CAiys",
-    "ext": "https://caiji.mgzyapi.com/api.php/provide/vod/at/xml/"
+    "ext": "https://caiji.mgzyapi.com/api.php/provide/vod"
 },
 {
     "key":"母鸡资源",
     "name":"母鸡资源",
     "type":3,
     "api": "csp_CAiys",
-    "ext": "https://mujiziyuan00.com/api.php/provide/vod/?ac=list"
+    "ext": "https://mujiziyuan00.com/api.php/provide/vod"
 },
 {
     "key":"三哥资源",
     "name":"三哥资源",
     "type":3,
     "api": "csp_CAiys",
-    "ext": "https://hhzyapi.com/api.php/provide/vod/?ac=list"
+    "ext": "https://hhzyapi.com/api.php/provide/vod"
 },
 {
     "key":"大众资源",

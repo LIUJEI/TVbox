@@ -1,9 +1,9 @@
-// ================== 影视·小苹果APP · TVBox QuickJS ==================
-// 小苹果 (苹果.py v1.0.0.3) 
-// 原生App协议: protobuf + AES-128/256 + RSA(BigInt), 纯JS实现
-// host 从腾讯云COS配置动态获取; 加密核心与已验证的人人.js一致(同密钥同服务端)
-// 二进制POST: body传Latin-1字符串, Content-Type带charset=ISO-8859-1; buffer:2收base64
+// ================== 影视·小苹果APP · TVBox Quick琉芸JS版 ==================
 
+// 原生App协议: protobuf + AES-128/256 + RSA(BigInt), 纯JS实现
+// 二进制POST: body传Latin-1字符串, Content-Type带charset=ISO-8859-1; buffer:2收base64
+// 小苹果APP v1.0.0.8 (com.hhkxxl.xcydzkj) 
+// 配置可选: {"host":"http://...","page_size":24}，也可直接传 http(s) 地址
 // ==================== 基础编码 ====================
 const B64C = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 function b64enc(bytes) {
@@ -53,7 +53,11 @@ function utf8dec(bytes) {
         if (c < 0x80) out += String.fromCharCode(c);
         else if (c < 0xE0) out += String.fromCharCode(((c & 31) << 6) | (bytes[i++] & 63));
         else if (c < 0xF0) out += String.fromCharCode(((c & 15) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63));
-        else { i += 3; out += ""; }
+        else {
+            const cp = ((c & 7) << 18) | ((bytes[i++] & 63) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63);
+            const v = cp - 0x10000;
+            out += String.fromCharCode(0xD800 + (v >> 10), 0xDC00 + (v & 1023));
+        }
     }
     return out;
 }
@@ -165,553 +169,951 @@ function aesCbcEnc(key, iv, bytes) {
     return out;
 }
 
-// ==================== RSA (纯JS大数模幂, PKCS1 v1.5) ====================
-// 16位字小端大数运算，兼容低版本QuickJS（无BigInt）
-function bnFromHex(hex) {
-    if (hex.indexOf("0x") === 0) hex = hex.substring(2);
-    const a = [];
-    let i = hex.length;
-    while (i > 0) {
-        const j = i > 4 ? i - 4 : 0;
-        a.push(parseInt(hex.substring(j, i), 16));
-        i = j;
-    }
-    return a;
+// ==================== RSA SPKI + 16-bit limb modpow (no BigInt) ====================
+const PUB1_B64 = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCr8SzZhjYy+rsya1K09t8d2K50pWFoBkgUqMpKOiW+3IEVKd4eTdvg9RSOjQ82kypL6R9BnsmrS1V8s4PVDwjQbUtYhTPPC9Hz16qY7rpD6m0d2vr09/UpWQ5uOy9PR0QTrsioveZ+DIe9jc3C+zBCu/kZSY/R8stwJoiitki3gwIDAQAB";
+const RSA_CACHE = {};
+const BN_BASE = 65536;
+
+function derLen(buf, pos) {
+    let first = buf[pos++];
+    if (first < 0x80) return [first, pos];
+    const count = first & 0x7f;
+    let value = 0;
+    for (let i = 0; i < count; i++) value = value * 256 + buf[pos++];
+    return [value, pos];
 }
-const RSA_N = bnFromHex("0x9db8d1277f119a2ee411939001cd71e13d5e37ce2d34b021e32e8f0161cf968bac579b66f8bf48b6f12ab85a53422a1b1e7edf5fcfc90efea2ebebfd36da8d5172e394edee0614bdd4f569cd383c1105849859df8af27aa923fb405039991011915aa8eb73bc7a68c97703ec699d690b6cf08bb2e85bbae504dedbf4f6878ea7");
-function bnCmp(a, b) {
-    let i = a.length > b.length ? a.length : b.length;
-    while (i-- > 0) {
-        const x = a[i] || 0, y = b[i] || 0;
-        if (x !== y) return x > y ? 1 : -1;
+
+function parseRsaSpki(pubB64) {
+    if (RSA_CACHE[pubB64]) return RSA_CACHE[pubB64];
+    const der = b64dec(pubB64);
+    if (!der.length || der[0] !== 0x30) throw new Error("RSA SPKI sequence");
+    let r = derLen(der, 1);
+    let p = r[1];
+    if (der[p++] !== 0x30) throw new Error("RSA SPKI algorithm");
+    r = derLen(der, p);
+    p = r[1] + r[0];
+    if (der[p++] !== 0x03) throw new Error("RSA bit string");
+    r = derLen(der, p);
+    p = r[1] + 1; // skip unused-bits byte
+    if (der[p++] !== 0x30) throw new Error("RSA public sequence");
+    r = derLen(der, p);
+    p = r[1];
+    if (der[p++] !== 0x02) throw new Error("RSA modulus tag");
+    r = derLen(der, p);
+    const nStart = r[1], nEnd = nStart + r[0];
+    let nBytes = der.slice(nStart, nEnd);
+    p = nEnd;
+    if (der[p++] !== 0x02) throw new Error("RSA exponent tag");
+    r = derLen(der, p);
+    const eStart = r[1], eEnd = eStart + r[0];
+    let e = 0;
+    for (let i = eStart; i < eEnd; i++) e = e * 256 + der[i];
+    while (nBytes.length > 1 && nBytes[0] === 0) nBytes = nBytes.slice(1);
+    const out = { n: bnFromBytes(nBytes), nBytes: nBytes, e: e, k: nBytes.length };
+    RSA_CACHE[pubB64] = out;
+    return out;
+}
+
+function bnFromBytes(bytes) {
+    const r = [];
+    for (let i = bytes.length - 1; i >= 0; i -= 2) {
+        const lo = bytes[i];
+        const hi = i > 0 ? bytes[i - 1] : 0;
+        r.push(lo | (hi << 8));
     }
+    while (r.length && r[r.length - 1] === 0) r.pop();
+    return r;
+}
+
+function bnCmp(a, b) {
+    if (a.length !== b.length) return a.length > b.length ? 1 : -1;
+    for (let i = a.length - 1; i >= 0; i--) if (a[i] !== b[i]) return a[i] > b[i] ? 1 : -1;
     return 0;
 }
+
+function bnTrim(a) {
+    while (a.length && a[a.length - 1] === 0) a.pop();
+    return a;
+}
+
 function bnSub(a, b) {
-    const out = [];
+    const r = new Array(a.length);
     let borrow = 0;
     for (let i = 0; i < a.length; i++) {
-        let d = (a[i] || 0) - (b[i] || 0) - borrow;
-        if (d < 0) { d += 65536; borrow = 1; } else borrow = 0;
-        out.push(d);
+        let v = a[i] - (i < b.length ? b[i] : 0) - borrow;
+        if (v < 0) { v += BN_BASE; borrow = 1; } else borrow = 0;
+        r[i] = v;
     }
-    while (out.length > 1 && out[out.length - 1] === 0) out.pop();
-    return out.length ? out : [0];
+    return bnTrim(r);
 }
-function bnMul(a, b) {
-    const out = new Array(a.length + b.length + 1);
-    for (let i = 0; i < out.length; i++) out[i] = 0;
+
+function bnDoubleMod(a, n) {
+    const r = [];
+    let carry = 0;
     for (let i = 0; i < a.length; i++) {
-        let carry = 0;
-        for (let j = 0; j < b.length; j++) {
-            const t = a[i] * b[j] + out[i + j] + carry;
-            out[i + j] = t & 0xFFFF;
-            carry = Math.floor(t / 65536);
-        }
-        let k = i + b.length;
-        while (carry > 0) {
-            const t = out[k] + carry;
-            out[k] = t & 0xFFFF;
-            carry = Math.floor(t / 65536);
-            k++;
+        const v = a[i] * 2 + carry;
+        r.push(v % BN_BASE);
+        carry = Math.floor(v / BN_BASE);
+    }
+    if (carry) r.push(carry);
+    bnTrim(r);
+    return bnCmp(r, n) >= 0 ? bnSub(r, n) : r;
+}
+
+function bnAddMod(a, b, n) {
+    const len = Math.max(a.length, b.length), r = [];
+    let carry = 0;
+    for (let i = 0; i < len; i++) {
+        const v = (i < a.length ? a[i] : 0) + (i < b.length ? b[i] : 0) + carry;
+        r.push(v % BN_BASE);
+        carry = Math.floor(v / BN_BASE);
+    }
+    if (carry) r.push(carry);
+    bnTrim(r);
+    return bnCmp(r, n) >= 0 ? bnSub(r, n) : r;
+}
+
+function bnModBytes(bytes, n) {
+    let r = [];
+    for (let i = 0; i < bytes.length; i++) {
+        const v = bytes[i];
+        let bit = 128;
+        // Process the current byte through eight conditional doubles.
+        for (let j = 0; j < 8; j++) {
+            r = bnDoubleMod(r, n);
+            if (v & bit) r = bnAddMod(r, [1], n);
+            bit >>= 1;
         }
     }
-    while (out.length > 1 && out[out.length - 1] === 0) out.pop();
+    return r;
+}
+
+function bnMulMod(a, b, n) {
+    let r = [];
+    let base = bnCmp(a, n) >= 0 ? bnSub(a, n) : a.slice();
+    let x = b;
+    while (x.length) {
+        if (x[0] & 1) r = bnAddMod(r, base, n);
+        x = bnShiftRightOne(x);
+        if (x.length) base = bnDoubleMod(base, n);
+    }
+    return r;
+}
+
+function bnShiftRightOne(a) {
+    const r = new Array(a.length);
+    let carry = 0;
+    for (let i = a.length - 1; i >= 0; i--) {
+        const v = a[i];
+        r[i] = (v >> 1) | (carry ? 0x8000 : 0);
+        carry = v & 1;
+    }
+    return bnTrim(r);
+}
+
+function bnPowPublic(m, e, n) {
+    let r = [1], base = m;
+    let x = e;
+    while (x > 0) {
+        if (x & 1) r = bnMulMod(r, base, n);
+        x = Math.floor(x / 2);
+        if (x) base = bnMulMod(base, base, n);
+    }
+    return r;
+}
+
+function bnToFixedBytes(r, k) {
+    const out = new Array(k);
+    for (let i = 0; i < k; i++) {
+        const bit = (k - 1 - i) * 8;
+        const limb = Math.floor(bit / 16);
+        const shift = bit % 16;
+        out[i] = ((r[limb] || 0) >> shift) & 255;
+    }
     return out;
 }
-function bnBitLen(a) {
-    let i = a.length - 1;
-    while (i > 0 && a[i] === 0) i--;
-    let w = a[i], bits = i * 16;
-    while (w) { bits++; w = w >> 1; }
-    return bits;
-}
-function bnMod(x, m) {
-    let rem = [0];
-    const bits = bnBitLen(x);
-    for (let i = bits - 1; i >= 0; i--) {
-        let carry = 0;
-        for (let j = 0; j < rem.length; j++) {
-            const v = (rem[j] << 1) | carry;
-            rem[j] = v & 0xFFFF;
-            carry = v >> 16;
-        }
-        if (carry) rem.push(carry);
-        if (((x[i >> 4] || 0) >> (i & 15)) & 1) rem[0] = rem[0] | 1;
-        if (bnCmp(rem, m) >= 0) rem = bnSub(rem, m);
-    }
-    return rem;
-}
-function rsaEncrypt(msgBytes) {
-    const k = 128;
+
+function rsaEncrypt(pubB64, text) {
+    const key = parseRsaSpki(pubB64);
+    const msg = utf8enc(String(text));
+    const psLen = key.k - 3 - msg.length;
+    if (psLen < 8) throw new Error("RSA message too long");
     const ps = [];
-    for (let i = 0; i < k - 3 - msgBytes.length; i++) ps.push(1 + Math.floor(Math.random() * 255));
-    const em = [0, 2].concat(ps).concat([0]).concat(msgBytes);
-    let m = [], cur = 0, bits = 0;
-    for (let i = em.length - 1; i >= 0; i--) {
-        cur = cur | (em[i] << bits);
-        bits += 8;
-        if (bits >= 16) { m.push(cur & 0xFFFF); cur = cur >> 16; bits -= 16; }
-    }
-    if (bits > 0) m.push(cur);
-    if (!m.length) m = [0];
-    // 65537 = 2^16 + 1：连续平方16次再乘一次m
-    let r = m.slice();
-    for (let i = 0; i < 16; i++) r = bnMod(bnMul(r, r), RSA_N);
-    r = bnMod(bnMul(r, m), RSA_N);
-    const out = [];
-    cur = 0; bits = 0;
-    let idx = 0;
-    while (out.length < 128) {
-        while (bits < 8 && idx < r.length) { cur = cur | (r[idx++] << bits); bits += 16; }
-        out.unshift(cur & 0xFF);
-        cur = cur >> 8;
-        bits -= 8;
-    }
-    return out;
+    for (let i = 0; i < psLen; i++) ps.push(1 + Math.floor(Math.random() * 255));
+    const em = [0, 2].concat(ps, [0], msg);
+    const m = bnModBytes(em, key.n);
+    const r = bnPowPublic(m, key.e, key.n);
+    return b64enc(bnToFixedBytes(r, key.k));
 }
 
-// ==================== SHA-256 + HMAC ====================
-const SHA_K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
-function sha256(bytes) {
-    const data = bytes.slice();
-    const bitLen = data.length * 8;
-    data.push(0x80);
-    while (data.length % 64 !== 56) data.push(0);
-    for (let i = 7; i >= 0; i--) data.push(Math.floor(bitLen / Math.pow(256, i)) & 255);
-    let h = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-    const rr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
-    for (let off = 0; off < data.length; off += 64) {
-        const w = [];
-        for (let i = 0; i < 16; i++) w.push(((data[off + 4 * i] << 24) | (data[off + 4 * i + 1] << 16) | (data[off + 4 * i + 2] << 8) | data[off + 4 * i + 3]) >>> 0);
-        for (let i = 16; i < 64; i++) {
-            const s0 = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
-            const s1 = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
-            w.push((w[i - 16] + s0 + w[i - 7] + s1) >>> 0);
-        }
-        let [a, b, c, d, e, f, g, hh] = h;
-        for (let i = 0; i < 64; i++) {
-            const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
-            const ch = (e & f) ^ (~e & g);
-            const t1 = (hh + S1 + ch + SHA_K[i] + w[i]) >>> 0;
-            const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
-            const mj = (a & b) ^ (a & c) ^ (b & c);
-            const t2 = (S0 + mj) >>> 0;
-            hh = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
-        }
-        h = h.map((x, i) => (x + [a, b, c, d, e, f, g, hh][i]) >>> 0);
+// ==================== Protobuf ====================
+function readVarint(buf, pos) {
+    let value = 0, shift = 0;
+    while (pos.i < buf.length) {
+        const b = buf[pos.i++];
+        value += (b & 0x7f) * Math.pow(2, shift);
+        if (!(b & 0x80)) return value;
+        shift += 7;
+        if (shift > 63) throw new Error("varint too long");
     }
-    const out = [];
-    for (const x of h) out.push((x >>> 24) & 255, (x >>> 16) & 255, (x >>> 8) & 255, x & 255);
-    return out;
-}
-function hmacSha256(keyBytes, msgBytes) {
-    let key = keyBytes.length > 64 ? sha256(keyBytes) : keyBytes.slice();
-    while (key.length < 64) key.push(0);
-    const ipad = key.map(b => b ^ 0x36), opad = key.map(b => b ^ 0x5c);
-    return sha256(opad.concat(sha256(ipad.concat(msgBytes))));
+    throw new Error("unexpected EOF varint");
 }
 
-// ==================== protobuf ====================
+function pbParse(buf) {
+    if (!buf) return {};
+    if (typeof buf === "string") buf = utf8enc(buf);
+    const fields = {}, pos = { i: 0 };
+    while (pos.i < buf.length) {
+        const tag = readVarint(buf, pos);
+        const fn = Math.floor(tag / 8), wt = tag & 7;
+        let value;
+        if (wt === 0) value = readVarint(buf, pos);
+        else if (wt === 2) {
+            const len = readVarint(buf, pos);
+            if (pos.i + len > buf.length) throw new Error("unexpected EOF bytes");
+            value = buf.slice(pos.i, pos.i + len);
+            pos.i += len;
+        } else if (wt === 5) {
+            if (pos.i + 4 > buf.length) throw new Error("unexpected EOF fixed32");
+            value = buf[pos.i] | (buf[pos.i + 1] << 8) | (buf[pos.i + 2] << 16) | (buf[pos.i + 3] << 24);
+            pos.i += 4;
+        } else if (wt === 1) {
+            if (pos.i + 8 > buf.length) throw new Error("unexpected EOF fixed64");
+            value = 0;
+            for (let i = 7; i >= 0; i--) value = value * 256 + buf[pos.i + i];
+            pos.i += 8;
+        } else throw new Error("unsupported protobuf wire type " + wt);
+        if (!fields[fn]) fields[fn] = [];
+        fields[fn].push(value);
+    }
+    return fields;
+}
+
 function varintEnc(n) {
-    n = Number(n) || 0;
+    n = Math.floor(Number(n));
+    if (n < 0) throw new Error("negative varint");
     const out = [];
     while (true) {
-        const x = n % 128;
+        const b = n % 128;
         n = Math.floor(n / 128);
-        if (n > 0) out.push(x | 0x80);
-        else { out.push(x); return out; }
+        if (n) out.push(b | 0x80);
+        else { out.push(b); return out; }
     }
-}
-function fldEnc(num, wire, payload) {
-    const t = varintEnc((num << 3) | wire);
-    if (wire === 2) return t.concat(varintEnc(payload.length)).concat(payload);
-    return t.concat(payload);
-}
-function pbParse(buf) {
-    const out = [];
-    let i = 0;
-    while (i < buf.length) {
-        try {
-            let tag = 0, sh = 0;
-            while (true) { const b = buf[i++]; tag += (b & 0x7f) * Math.pow(2, sh); sh += 7; if (!(b & 0x80)) break; }
-            const fn = Math.floor(tag / 8), wt = tag % 8;
-            if (wt === 0) {
-                let v = 0; sh = 0;
-                while (true) { const b = buf[i++]; v += (b & 0x7f) * Math.pow(2, sh); sh += 7; if (!(b & 0x80)) break; }
-                out.push([fn, wt, v]);
-            } else if (wt === 2) {
-                let ln = 0; sh = 0;
-                while (true) { const b = buf[i++]; ln += (b & 0x7f) * Math.pow(2, sh); sh += 7; if (!(b & 0x80)) break; }
-                out.push([fn, wt, buf.slice(i, i + ln)]);
-                i += ln;
-            } else if (wt === 5) { out.push([fn, wt, buf.slice(i, i + 4)]); i += 4; }
-            else if (wt === 1) { out.push([fn, wt, buf.slice(i, i + 8)]); i += 8; }
-            else break;
-        } catch (e) { break; }
-    }
-    return out;
 }
 
-// ==================== 小苹果业务 ====================
-const DEFAULT_HOST = "http://122.228.193.211:18008";
-const CONFIG_URL = "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt";
-const NATIVE = utf8enc("ed5fdsgucxumegqa");
-const DATAIV = utf8enc("OC1A06E197EF10CF3F6058CA7A803B5E");
-const DATAKEY = utf8enc("S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==");
-const UA = "okhttp/3.12.1";
-const UDID_BYTES = [];
-for (let i = 0; i < 16; i++) UDID_BYTES.push(Math.floor(Math.random() * 256));
-const UDID = hexenc(UDID_BYTES).toUpperCase();
-const INTRO_PREFIX = "【琉🔹璃❤广告勿信👉剧情】📢";
+function pbStr(field, value) {
+    const b = typeof value === "string" ? utf8enc(value) : value;
+    return varintEnc(field * 8 + 2).concat(varintEnc(b.length), b);
+}
+
+function pbInt(field, value) {
+    return varintEnc(field * 8).concat(varintEnc(value));
+}
+
+function pbStrVal(pb, field, def) {
+    if (def === undefined) def = "";
+    const values = pb && pb[field];
+    if (!values || !values.length) return def;
+    const v = values[0];
+    return typeof v === "string" ? v : utf8dec(v);
+}
+
+function pbIntVal(pb, field, def) {
+    if (def === undefined) def = 0;
+    const values = pb && pb[field];
+    return values && values.length ? Number(values[0]) : def;
+}
+
+function pbFloatVal(pb, field, def) {
+    if (def === undefined) def = 0;
+    const values = pb && pb[field];
+    if (!values || !values.length) return def;
+    const buffer = new ArrayBuffer(4), view = new DataView(buffer);
+    view.setUint32(0, Number(values[0]) >>> 0, true);
+    return view.getFloat32(0, true);
+}
+
+// ==================== Constants / state ====================
+const PKG_NAME = "com.hhkxxl.xcydzkj";
+const APP_NAME_ENC = "%E5%B0%8F%E8%8B%B9%E6%9E%9C%E5%BD%B1%E8%A7%86";
+const APP_VER_CODE = "1008";
+const APP_VER_NAME = "1.0.0.8";
+const TENANT_ID = "xpg";
+const UA = "okhttp/4.12.0";
 const TIMEOUT = 20000;
+const CACHE_TTL = 1800;
+const PAGE_SIZE = 24;
+const SEP_PLAY_ID = "@@@";
+const INTRO_PREFIX = "【琉🔹芸❤广告勿信👉剧情】📢";
+const METHOD01_KEY = utf8enc("ed5fdsgucxumegqa");
+const SAFE_CODE = utf8enc("TKIWCKTAALPASTQVEDL4VFHOY2Q0PQ==");
+const SAFE_SECRET = utf8enc("OC1A06E197EF10CF3F6058CA7A803B5E");
+const DEFAULT_HOSTS = ["http://122.228.193.199:30399"];
+const COS_URLS = [
+    "https://xpgandroid01-1372779881.cos.ap-guangzhou.myqcloud.com/app_xpg_android.txt",
+    "https://xpgandroid02-1372779881.cos.ap-hongkong.myqcloud.com/app_xpg_android.txt",
+    "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
+    "https://xpgandroid04-1372779881.cos.ap-shanghai.myqcloud.com/app_xpg_android.txt",
+    "https://xpgandroid05-1372779881-1372779881.cos.ap-chengdu.myqcloud.com/app_xpg_android.txt"
+];
+const RAND_ALPHABET = "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const OFFICIAL_SOURCES = { youku: 1, qq: 1, qiyi: 1, mgtv: 1, bilibili: 1, sohu: 1, pptv: 1, leshi: 1, letv: 1, wasu: 1 };
+const FILTER_SPEC = [
+    ["showOrder", "extendSort", "vodOrderBy", "排序", false],
+    ["showCategory", "movieClass", "vodClass", "类型", true],
+    ["showRegion", "area", "vodArea", "地区", true],
+    ["showLanguage", "lang", "vodLang", "语言", true],
+    ["showYear", "year", "vodYear", "年份", true],
+    ["showState", "state", "vodState", "状态", true],
+    ["showVersion", "version", "vodVersion", "版本", true],
+    ["showStar", "star", "vodActor", "明星", true],
+    ["showDirector", "director", "vodDirector", "导演", true]
+];
 
-let _host = DEFAULT_HOST;
-let _site = CONFIG_URL;
-let _decrypt = "1";
+let _udid = "", _uuid = "";
+let _forcedHost = "", _pageSize = PAGE_SIZE;
+let _hosts = [], _hostsTs = 0, _pub2 = "", _zoneTs = 0;
+let _tagsCache = null, _tagsTs = 0;
+let _filtersCache = {};
 
-function rndStr(n) {
-    const c = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+function toInt(v, def) {
+    if (def === undefined) def = 0;
+    const n = parseInt(String(v === undefined || v === null ? "" : v).trim(), 10);
+    return isNaN(n) ? def : n;
+}
+
+function nowSec() { return Date.now() / 1000; }
+
+function randStr(length) {
+    const chars = RAND_ALPHABET.split("");
     let s = "";
-    for (let i = 0; i < n; i++) s += c[Math.floor(Math.random() * c.length)];
-    return s;
-}
-
-function paramsData(ts) {
-    const r16 = b64enc(utf8enc(rndStr(12)));
-    const sig = b64enc(rsaEncrypt(utf8enc(String(ts) + r16 + "1003")));
-    const b = b64enc(aesEcbEnc(DATAIV, utf8enc(String(ts) + r16)));
-    const J = { country: "CN", vName: "1.0.0.3", cpuId: "", young: 0, facturer: "OnePlus", pkg: "com.juechufsh.android.xpg1", uuid: UDID, resolution: "1080x2256", mac: "02%3A00%3A00%3A00%3A00%3A00", sig: sig, abid: "2557", model: "PJX110", plat: "android", udid: UDID, dpi: "480", net: "1", lang: "zh", random_str: r16, brand: "OnePlus", timestamp: ts, density: "3.0", appName: "%E5%B0%8F%E8%8B%B9%E6%9E%9C%E5%BD%B1%E8%A7%86", cpu: "arm64-v8a", chid: "10000", carrier: "%E8%81%94%E9%80%9A", sig2: b.substring(0, 8), v: 1, sig3: b.substring(8), tenantId: "xpg", _vOsCode: "36", vOs: "16", vApp: "1003", device: 0, androidID: UDID.substring(0, 16).toLowerCase() };
-    return hexenc(aesCbcEnc(NATIVE, NATIVE, utf8enc(JSON.stringify(J))));
-}
-
-function makeHeaders(ts, protobuf) {
-    return {
-        "User-Agent": UA, "Cache-Control": "no-cache",
-        "Accept": protobuf ? "application/x-protobuf" : "application/json",
-        "Content-Type": protobuf ? "application/x-protobuf" : "application/json; charset=utf-8",
-        "publicParams": JSON.stringify({ paramsData: paramsData(ts) })
-    };
-}
-
-function makeBody(kvs, ts) {
-    const f8 = rndStr(8);
-    const parts = [];
-    for (const k in kvs) { if (String(kvs[k])) parts.push(k + "=" + kvs[k]); }
-    const sb = parts.join("&");
-    const aes = f8 + b64enc(aesEcbEnc(DATAKEY, utf8enc(sb + ts)));
-    return fldEnc(1, 2, utf8enc(aes.substring(0, 20)))
-        .concat(fldEnc(2, 2, utf8enc(aes.substring(20))))
-        .concat(fldEnc(3, 2, utf8enc(rndStr(20))))
-        .concat(fldEnc(4, 0, varintEnc(ts)))
-        .concat(fldEnc(5, 2, utf8enc(f8)));
-}
-
-// 二进制POST: body传Latin-1字符串(每字节一字符), charset=ISO-8859-1使OkHttp逐字节发送; buffer:2收base64
-function postProto(ep, kvs) {
-    try {
-        const ts = Date.now();
-        const bodyBytes = makeBody(kvs, ts);
-        let bodyStr = "";
-        for (const b of bodyBytes) bodyStr += String.fromCharCode(b);
-        const headers = makeHeaders(ts, true);
-        headers["Content-Type"] = "application/x-protobuf; charset=ISO-8859-1";
-        const r = req(_host + ep, { method: "POST", headers: headers, body: bodyStr, buffer: 2, timeout: TIMEOUT });
-        const c = (r && r.content) || "";
-        return c ? b64dec(c) : [];
-    } catch (e) { return []; }
-}
-
-// JSON GET (getCategory / typeExtend / tag list)
-function getJson(ep) {
-    try {
-        const r = req(_host + ep, { headers: makeHeaders(Date.now(), false), timeout: TIMEOUT });
-        const c = (r && r.content) || "";
-        return c ? JSON.parse(c) : {};
-    } catch (e) { return {}; }
-}
-
-function dataOf(raw) {
-    for (const t of pbParse(raw)) { if (t[0] === 3 && t[1] === 2) return t[2]; }
-    return [];
-}
-function flatOf(g) {
-    const m = {};
-    for (const t of pbParse(g)) { m[t[0]] = t[1] === 2 ? utf8dec(t[2]) : t[2]; }
-    return m;
-}
-function picsOf(s) {
-    return (String(s || "").match(/https?:\/\/[^\x00-\x20"']+/g)) || [];
-}
-function cardOf(m) {
-    const vid = String(m[3] || "");
-    if (!vid || !m[5]) return null;
-    const p = picsOf(m[2]);
-    return { vod_id: vid, vod_name: m[5], vod_pic: p[0] || "", vod_remarks: m[13] || m[26] || "" };
-}
-function v5listOf(raw) {
-    const out = [], seen = {};
-    for (const t of pbParse(dataOf(raw))) {
-        if (t[0] === 1 && t[1] === 2) {
-            const c = cardOf(flatOf(t[2]));
-            if (c && !seen[c.vod_id]) { seen[c.vod_id] = 1; out.push(c); }
-        }
+    for (let i = 0; i < length - 1; i++) {
+        const j = i + Math.floor(Math.random() * (chars.length - i));
+        const t = chars[i]; chars[i] = chars[j]; chars[j] = t;
+        s += chars[i];
     }
-    return out;
+    return s + "=";
 }
 
-function isVideoFormat(url) {
-    return /\.(mp4|m3u8|flv|mkv|avi|ts|mov|mpd|m4a|wmv)(\?.*)?$/i.test(String(url));
-}
-
-// ==================== TVBox 接口 ====================
-function init(ext) {
-    let cfg = null;
-    try {
-        if (ext && typeof ext === "object") cfg = ext;
-        else if (typeof ext === "string" && ext.trim().charAt(0) === "{") cfg = JSON.parse(ext);
-    } catch (e) { cfg = null; }
-    if (cfg) {
-        if (cfg.host) _host = String(cfg.host).replace(/\/+$/, "");
-        if (cfg.site) _site = String(cfg.site);
-        if (cfg.decrypt != null) _decrypt = String(cfg.decrypt);
-    }
-    if (!cfg || !cfg.host) {
-        // 从COS配置获取最新域名
-        try {
-            const r = req(_site, { headers: { "User-Agent": UA }, timeout: 12000 });
-            const obj = JSON.parse((r && r.content) || "{}");
-            const domain = String(obj.domain || "").trim().replace(/\/+$/, "");
-            if (domain) _host = domain;
-        } catch (e) {}
-    }
-}
-
-function home(filter) {
-    const obj = getJson("/api/v3/drama/getCategory?orderBy=type_id");
-    const data = obj.data || [];
-    const classes = [], filters = {};
-    for (const item of data) {
-        if (!item || String(item.name || "") === "公告") continue;
-        const tid = String(item.id || ""), name = String(item.name || "");
-        if (!tid) continue;
-        classes.push({ type_id: tid, type_name: name });
-
-        // 优先 typeExtend 接口获取最新筛选
-        let fl = [];
-        try {
-            const extObj = getJson("/api/ex/v3/drama/typeExtend?cate=" + tid);
-            const extData = extObj.data || {};
-            const mapping = [["movieClass", "class", "类型"], ["area", "area", "地区"], ["lang", "lang", "语言"], ["year", "year", "年份"], ["extendSort", "extend_sort", "排序"]];
-            for (const mp of mapping) {
-                const value = extData[mp[0]] || "";
-                if (value) {
-                    const vals = String(value).split(",").filter(x => x);
-                    if (vals.length) fl.push({ key: mp[1], name: mp[2], value: vals.map(x => ({ n: x, v: x })) });
-                }
-            }
-        } catch (e) {}
-
-        // fallback: converUrl 解析
-        if (!fl.length) {
-            let ext = {};
-            try {
-                const rawFilter = item.converUrl || "";
-                ext = typeof rawFilter === "string" ? JSON.parse(rawFilter) : rawFilter;
-            } catch (e) { ext = {}; }
-            for (const key of ["class", "lang", "area", "year", "extend_sort"]) {
-                const value = (ext && ext[key]) || "";
-                if (value) {
-                    const vals = String(value).split("|").filter(x => x);
-                    if (vals.length) fl.push({ key: key, name: key, value: vals.map(x => ({ n: x, v: x })) });
-                }
-            }
-        }
-        if (fl.length) filters[tid] = fl;
-    }
-    return JSON.stringify({ "class": classes, filters: filters });
-}
-
-function _appendVod(videos, vod) {
-    if (!vod || typeof vod !== "object") return;
-    let pic = "";
-    const cover = vod.coverImage || vod.cover || {};
-    if (cover && typeof cover === "object") pic = cover.path || cover.thumb || cover.url || "";
-    videos.push({
-        vod_id: String(vod.id || vod.vod_id || ""),
-        vod_name: String(vod.name || vod.vod_name || ""),
-        vod_pic: pic,
-        vod_remarks: String(vod.remark || vod.vod_remarks || "")
+function quoteComponent(s) {
+    return encodeURIComponent(String(s === undefined || s === null ? "" : s)).replace(/[!'()*]/g, function (c) {
+        return "%" + c.charCodeAt(0).toString(16).toUpperCase();
     });
 }
 
-function homeVod() {
-    const videos = [];
-    try {
-        const obj = getJson("/api/ex/v3/security/tag/list");
-        let arr = null;
-        const rawData = obj.data;
-        if (Array.isArray(rawData)) arr = rawData;
-        else if (rawData && typeof rawData === "object") arr = [rawData];
-        else if (rawData && _decrypt !== "0") {
-            const dataStr = String(rawData);
-            try { arr = JSON.parse(utf8dec(aesEcbDec(DATAKEY, b64dec(dataStr)))); } catch (e) {}
-            if (!Array.isArray(arr)) {
-                try {
-                    const dec1 = utf8dec(aesEcbDec(DATAKEY, b64dec(dataStr)));
-                    arr = JSON.parse(utf8dec(aesEcbDec(DATAIV, b64dec(dec1))));
-                } catch (e2) {}
-            }
+function cleanPic(url) {
+    let u = String(url || "").trim();
+    if (u.indexOf("//") === 0) u = "https:" + u;
+    return u;
+}
+
+function isOfficialLine(source, pathU) {
+    const s = String(source || "").trim().toLowerCase();
+    if (OFFICIAL_SOURCES[s]) return true;
+    const p = String(pathU || "").split("?")[0].trim().toLowerCase();
+    return p.endsWith(".html") || p.endsWith(".shtml");
+}
+
+function isVideoFormat(url) {
+    const u = String(url || "").split("?")[0].toLowerCase();
+    return [".m3u8", ".mp4", ".flv", ".mkv", ".ts"].some(function (ext) {
+        return u.indexOf(ext) >= 0;
+    });
+}
+
+// ==================== HTTP / discovery / signing ====================
+function parseExtend(ext) {
+    _forcedHost = "";
+    _pageSize = PAGE_SIZE;
+    let cfg = null;
+    if (ext && typeof ext === "object") cfg = ext;
+    else if (typeof ext === "string") {
+        const s = ext.trim();
+        if (s.charAt(0) === "{") {
+            try { cfg = JSON.parse(s); } catch (e) { cfg = null; }
+        } else if (s.indexOf("http") === 0) _forcedHost = s.replace(/\/+$/, "");
+    }
+    if (cfg) {
+        const h = String(cfg.host || cfg.base || cfg.url || "").trim().replace(/\/+$/, "");
+        if (h.indexOf("http") === 0) _forcedHost = h;
+        const ps = toInt(cfg.page_size, 0);
+        if (ps >= 5 && ps <= 60) _pageSize = ps;
+    }
+}
+
+function init(ext) {
+    const raw = [];
+    for (let i = 0; i < 16; i++) raw.push(Math.floor(Math.random() * 256));
+    const hex = hexenc(raw);
+    _udid = hex.substring(0, 15);
+    _uuid = hex.toUpperCase();
+    _hosts = []; _hostsTs = 0; _pub2 = ""; _zoneTs = 0;
+    _tagsCache = null; _tagsTs = 0; _filtersCache = {};
+    parseExtend(ext);
+}
+
+function extractHosts(cfg) {
+    if (Array.isArray(cfg)) {
+        let out = [];
+        for (const item of cfg) out = out.concat(extractHosts(item));
+        return out;
+    }
+    if (!cfg || typeof cfg !== "object" || cfg.enabled === false) return [];
+    const ordered = [];
+    function add(v) {
+        const u = String(v || "").trim().replace(/\/+$/, "");
+        if (u.indexOf("http") === 0 && ordered.indexOf(u) < 0) ordered.push(u);
+    }
+    add(cfg.domain); add(cfg.domain2);
+    const extra = [];
+    for (const k in cfg) {
+        if (k.indexOf("domain") === 0 && k.length > 6 && /^\d+$/.test(k.substring(6))) {
+            extra.push([toInt(k.substring(6)), cfg[k]]);
         }
-        for (const block of arr || []) {
-            if (!block || typeof block !== "object") continue;
-            if (block.vodList) {
-                for (const vod of block.vodList || []) _appendVod(videos, vod);
+    }
+    extra.sort(function (a, b) { return a[0] - b[0]; });
+    for (const item of extra) add(item[1]);
+    return ordered;
+}
+
+function httpReq(url, opts) {
+    if (typeof req !== "function") throw new Error("req is unavailable");
+    return req(url, opts || {});
+}
+
+function discoverHosts(force) {
+    if (_forcedHost) return [_forcedHost];
+    const now = nowSec();
+    if (!force && _hosts.length && now - _hostsTs < CACHE_TTL) return _hosts.slice();
+    let found = [];
+    for (const u of COS_URLS) {
+        try {
+            const r = httpReq(u, { headers: { "User-Agent": UA }, timeout: 7000 });
+            if (!r || r.code !== 200 || !r.content) continue;
+            let cfg = r.content;
+            if (typeof cfg === "string") cfg = JSON.parse(cfg);
+            found = extractHosts(cfg);
+            if (found.length) break;
+        } catch (e) {}
+    }
+    for (const h of DEFAULT_HOSTS) if (found.indexOf(h) < 0) found.push(h);
+    _hosts = found;
+    _hostsTs = now;
+    return found.slice();
+}
+
+function makePublicParams(pub2) {
+    const m = {
+        plat: "android", vOs: "15", _vOsCode: "35", vApp: APP_VER_CODE,
+        vName: APP_VER_NAME, subPkg: PKG_NAME, pkg: PKG_NAME, appName: APP_NAME_ENC,
+        udid: _udid, uuid: _uuid, chid: "10000", tenantId: TENANT_ID,
+        v: 1, young: 0
+    };
+    if (pub2) {
+        const ts = Date.now();
+        const rstr = randStr(16);
+        const aesSig = b64enc(aesEcbEnc(SAFE_SECRET, utf8enc(String(ts) + rstr)));
+        m.timestamp = ts;
+        m.random_str = rstr;
+        m.sig = rsaEncrypt(pub2, String(ts) + rstr + APP_VER_CODE);
+        m.sig2 = aesSig.substring(0, 8);
+        m.sig3 = aesSig.substring(8);
+    }
+    const pd = hexenc(aesCbcEnc(METHOD01_KEY, METHOD01_KEY, utf8enc(JSON.stringify(m))));
+    return JSON.stringify({ paramsData: pd });
+}
+
+function responseBytes(r) {
+    const c = r && r.content;
+    if (!c) return [];
+    if (typeof c !== "string") return c;
+    const compact = c.replace(/\s+/g, "");
+    if (/^[A-Za-z0-9+/]+={0,2}$/.test(compact) && compact.length >= 8 && compact.length % 4 === 0) {
+        try { return b64dec(compact); } catch (e) {}
+    }
+    const out = [];
+    for (let i = 0; i < c.length; i++) out.push(c.charCodeAt(i) & 255);
+    return out;
+}
+
+function binaryPost(base, path, body, pub2) {
+    let bodyStr = "";
+    for (const b of body) bodyStr += String.fromCharCode(b);
+    const headers = {
+        "User-Agent": UA,
+        "Accept": "application/x-protobuf",
+        "Content-Type": "application/x-protobuf; charset=ISO-8859-1",
+        "publicParams": makePublicParams(pub2)
+    };
+    return httpReq(base + path, {
+        method: "POST", headers: headers, body: bodyStr,
+        buffer: 2, timeout: 15000
+    });
+}
+
+function fetchZone(force) {
+    const now = nowSec();
+    if (!force && _pub2 && now - _zoneTs < CACHE_TTL) return [_hosts.slice(), _pub2];
+    const hosts = discoverHosts(force);
+    const ts = Date.now(), rstr = randStr(16);
+    const sign = rsaEncrypt(PUB1_B64, String(ts) + rstr);
+    const body = pbInt(1, ts)
+        .concat(pbStr(2, sign))
+        .concat(pbStr(3, randStr(16)))
+        .concat(pbStr(4, rstr))
+        .concat(pbStr(5, randStr(16)));
+    let lastErr = "find/app/zone failed";
+    for (let i = 0; i < hosts.length; i++) {
+        const base = hosts[i];
+        try {
+            const r = binaryPost(base, "/api/v5/find/app/zone", body, "");
+            if (!r || r.code !== 200 || !r.content) { lastErr = "zone HTTP " + (r ? r.code : "null"); continue; }
+            const api = pbParse(responseBytes(r));
+            if (pbIntVal(api, 1) !== 200 || !api[3]) {
+                lastErr = "zone code=" + pbIntVal(api, 1) + " msg=" + pbStrVal(api, 2);
                 continue;
             }
-            for (const section of block.sections || []) {
-                if (!section || typeof section !== "object") continue;
-                for (const vod of section.vodList || []) _appendVod(videos, vod);
+            const rp = pbParse(api[3][0]);
+            const parts = [rp[1], rp[3], rp[4], rp[5]];
+            if (parts.some(function (x) { return !x || !x.length; })) throw new Error("zone key segments");
+            const pub2 = utf8dec(parts[0][0].concat(parts[1][0], parts[2][0], parts[3][0]));
+            if (i > 0) {
+                _hosts = [base].concat(hosts.filter(function (h) { return h !== base; }));
+            }
+            _pub2 = pub2;
+            _zoneTs = now;
+            return [hosts, pub2];
+        } catch (e) { lastErr = String(e && e.message || e); }
+    }
+    throw new Error(lastErr);
+}
+
+function encodeSecureQuery(params) {
+    const parts = [];
+    for (const k in params) {
+        const v = params[k];
+        if (v === undefined || v === null || v === "") continue;
+        parts.push(k + "=" + v);
+    }
+    const q = parts.join("&");
+    const ts = Date.now(), r8 = randStr(8);
+    const encrypted = b64enc(aesEcbEnc(SAFE_CODE, utf8enc(q + ts)));
+    const s2 = r8 + encrypted;
+    return pbStr(1, s2.substring(0, 20))
+        .concat(pbStr(2, s2.substring(20)))
+        .concat(pbStr(3, randStr(20)))
+        .concat(pbInt(4, ts))
+        .concat(pbStr(5, r8));
+}
+
+function postProto(path, params) {
+    let lastErr = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+        let hosts, pub2;
+        try {
+            const z = fetchZone(attempt > 0);
+            hosts = z[0]; pub2 = z[1];
+        } catch (e) { lastErr = e; continue; }
+        const body = encodeSecureQuery(params);
+        for (const base of hosts) {
+            try {
+                const r = binaryPost(base, path, body, pub2);
+                if (!r || r.code !== 200 || !r.content) {
+                    lastErr = new Error(path + " HTTP " + (r ? r.code : "null"));
+                    continue;
+                }
+                const api = pbParse(responseBytes(r));
+                const code = pbIntVal(api, 1);
+                if (code === 200) return api;
+                lastErr = new Error(path + " code=" + code + " msg=" + pbStrVal(api, 2));
+                if ([401, 403, 1001, 1002, 1008].indexOf(code) >= 0) break;
+                return api;
+            } catch (e) { lastErr = e; }
+        }
+    }
+    if (lastErr) throw lastErr;
+    return {};
+}
+
+function getJson(path, encrypted) {
+    let lastErr = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+        let hosts, pub2;
+        try {
+            const z = fetchZone(attempt > 0);
+            hosts = z[0]; pub2 = z[1];
+        } catch (e) { lastErr = e; continue; }
+        for (const base of hosts) {
+            try {
+                const r = httpReq(base + path, {
+                    headers: {
+                        "User-Agent": UA,
+                        "Accept": "application/json",
+                        "publicParams": makePublicParams(pub2)
+                    },
+                    timeout: 15000
+                });
+                if (!r || r.code !== 200 || !r.content) {
+                    lastErr = new Error(path + " HTTP " + (r ? r.code : "null"));
+                    continue;
+                }
+                let j = r.content;
+                if (typeof j === "string") j = JSON.parse(j);
+                if (j.code !== 200) {
+                    lastErr = new Error(path + " code=" + j.code + " msg=" + j.msg);
+                    if ([401, 403, 1001, 1002, 1008].indexOf(j.code) >= 0) break;
+                    return null;
+                }
+                let data = j.data;
+                if (encrypted && typeof data === "string") {
+                    const p1 = aesEcbDec(SAFE_CODE, b64dec(data));
+                    const p2 = aesEcbDec(SAFE_SECRET, b64dec(utf8dec(p1)));
+                    data = JSON.parse(utf8dec(p2));
+                }
+                return data;
+            } catch (e) { lastErr = e; }
+        }
+    }
+    return null;
+}
+
+// ==================== Models / filters ====================
+function tags(force) {
+    const now = nowSec();
+    if (!force && _tagsCache !== null && now - _tagsTs < CACHE_TTL) return _tagsCache;
+    const data = getJson("/api/ex/v3/security/tag/list", true);
+    if (Array.isArray(data) && data.length) {
+        _tagsCache = data;
+        _tagsTs = now;
+        return data;
+    }
+    return _tagsCache || [];
+}
+
+function vodFromJson(item) {
+    const vid = item && item.id;
+    if (!vid) return null;
+    const cov = item.coverImage || {};
+    let remark = String(item.remark || "").trim();
+    if (!remark && item.stars) remark = item.stars + "分";
+    return {
+        vod_id: String(vid),
+        vod_name: String(item.name || "").trim(),
+        vod_pic: cleanPic(cov.path || cov.thumbnailPath),
+        vod_remarks: remark
+    };
+}
+
+function vodFromPb(raw) {
+    const d = pbParse(raw);
+    const vid = pbIntVal(d, 3);
+    if (!vid) return null;
+    let pic = "";
+    if (d[2]) {
+        const cov = pbParse(d[2][0]);
+        pic = cleanPic(pbStrVal(cov, 1) || pbStrVal(cov, 2));
+    }
+    let remark = pbStrVal(d, 13).trim();
+    if (!remark) {
+        const stars = pbFloatVal(d, 6);
+        if (stars > 0) remark = stars.toFixed(1) + "分";
+    }
+    return {
+        vod_id: String(vid),
+        vod_name: pbStrVal(d, 5).trim(),
+        vod_pic: pic,
+        vod_remarks: remark
+    };
+}
+
+function collectSectionVods(tagObj) {
+    const seen = {}, out = [];
+    for (const sec of tagObj.sections || []) {
+        for (const item of sec.vodList || []) {
+            const v = vodFromJson(item);
+            if (v && !seen[v.vod_id]) { seen[v.vod_id] = 1; out.push(v); }
+        }
+    }
+    return out;
+}
+
+function buildFilterForTag(tg) {
+    const tid = toInt(tg.typeId);
+    if (tid <= 0) return [tid, []];
+    if (_filtersCache[tid]) return [tid, _filtersCache[tid]];
+    const raw = getJson("/api/ex/v3/drama/typeExtend?cate=" + tid, false) || {};
+    const items = [];
+    for (const spec of FILTER_SPEC) {
+        const showKey = spec[0], extKey = spec[1], paramKey = spec[2], label = spec[3], addAll = spec[4];
+        if (toInt(tg[showKey]) !== 1) continue;
+        const values = String(raw[extKey] || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+        if (!values.length) continue;
+        const opts = addAll ? [{ n: "全部", v: "" }] : [];
+        for (const v of values) opts.push({ n: v, v: v });
+        items.push({ key: paramKey, name: label, value: opts });
+    }
+    if (items.length) _filtersCache[tid] = items;
+    return [tid, items];
+}
+
+// ==================== TVBox methods ====================
+function home(filter) {
+    let classes = [];
+    const filters = {};
+    const mode1Tags = [];
+    let videos = [], recTag = null;
+    try {
+        const list = tags(false).filter(function (tg) { return toInt(tg.state, 1) === 1; });
+        for (const tg of list) {
+            const mode = toInt(tg.mode, 1);
+            const name = String(tg.name || "").trim();
+            if (mode === 2) {
+                if (!recTag && (name === "推荐" || tg.sections)) recTag = tg;
+                if (name !== "推荐" && tg.sections) classes.push({ type_id: "tag:" + tg.id, type_name: name });
+            } else if (toInt(tg.typeId) > 0) {
+                classes.push({ type_id: String(tg.typeId), type_name: name });
+                mode1Tags.push(tg);
             }
         }
-        if (videos.length) return JSON.stringify({ list: videos });
-    } catch (e) {}
-    // 降级: 第一个分类第1页
-    try {
-        const h = JSON.parse(home(false));
-        const cls = h["class"] || [];
-        if (cls.length) {
-            const cat = JSON.parse(category(cls[0].type_id, "1", false, null));
-            if (cat.list && cat.list.length) return JSON.stringify({ list: cat.list });
+        if (recTag) videos = collectSectionVods(recTag);
+        if (filter && mode1Tags.length) {
+            for (const tg of mode1Tags) {
+                const tid = toInt(tg.typeId);
+                if (!_filtersCache[tid]) buildFilterForTag(tg);
+                if (_filtersCache[tid]) filters[String(tid)] = _filtersCache[tid];
+            }
         }
     } catch (e) {}
-    return JSON.stringify({ list: videos });
+    if (!classes.length) {
+        classes = [
+            { type_id: "2", type_name: "剧集" }, { type_id: "1", type_name: "电影" },
+            { type_id: "4", type_name: "动漫" }, { type_id: "3", type_name: "综艺" },
+            { type_id: "5", type_name: "短剧" }, { type_id: "20", type_name: "直播" }
+        ];
+    }
+    return JSON.stringify({ "class": classes, filters: filters, list: videos });
+}
+
+function homeVod() {
+    try {
+        const h = JSON.parse(home(false));
+        return JSON.stringify({ list: h.list || [] });
+    } catch (e) { return JSON.stringify({ list: [] }); }
+}
+
+function queryDramaPage(path, params, pg) {
+    const res = postProto(path, params);
+    let vods = [], total = 0;
+    if (res[3]) {
+        const pagePb = pbParse(res[3][0]);
+        total = pbIntVal(pagePb, 16);
+        for (const raw of pagePb[1] || []) {
+            const v = vodFromPb(raw);
+            if (v) vods.push(v);
+        }
+    }
+    let pagecount = total ? Math.ceil(total / _pageSize) : (vods.length >= _pageSize ? pg + 1 : pg);
+    pagecount = Math.max(1, pagecount, pg);
+    return {
+        list: vods, page: pg, pagecount: pagecount,
+        limit: vods.length, total: total || vods.length
+    };
 }
 
 function category(tid, pg, filter, extend) {
-    const page = parseInt(pg, 10) || 1;
+    pg = Math.max(1, toInt(pg, 1));
+    const tidS = String(tid || "2").trim();
     let ex = {};
     try {
         if (extend && typeof extend === "object") ex = extend;
         else if (typeof extend === "string" && extend) ex = JSON.parse(extend);
     } catch (e) { ex = {}; }
-    const params = {
-        pagesize: "21", typeId1: String(tid), page: String(page),
-        vodOrderBy: ex.extend_sort || "最新",
-        vodArea: ex.area || "", vodLang: ex.lang || "",
-        vodClass: ex["class"] || "", vodYear: ex.year || ""
-    };
-    const videos = v5listOf(postProto("/api/proto/v5/drama/list", params));
-    return JSON.stringify({
-        list: videos, page: page,
-        pagecount: page + (videos.length >= 21 ? 1 : 0),
-        limit: 21, total: 999999
-    });
+    try {
+        if (tidS.indexOf("tag:") === 0) {
+            const wantId = toInt(tidS.substring(4));
+            for (const tg of tags(false)) {
+                if (toInt(tg.id) === wantId) {
+                    const vods = pg === 1 ? collectSectionVods(tg) : [];
+                    return { list: vods, page: pg, pagecount: 1, limit: vods.length, total: vods.length };
+                }
+            }
+            return { list: [], page: pg, pagecount: 1, limit: 0, total: 0 };
+        }
+        const params = { typeId1: tidS, page: String(pg), pagesize: String(_pageSize) };
+        const keys = ["vodOrderBy", "vodClass", "vodArea", "vodLang", "vodYear", "vodState", "vodVersion", "vodActor", "vodDirector"];
+        for (const k of keys) {
+            const v = String(ex[k] || "").trim();
+            if (v) params[k] = v;
+        }
+        return queryDramaPage("/api/proto/v5/drama/category", params, pg);
+    } catch (e) {
+        return { list: [], page: pg, pagecount: 0, limit: 0, total: 0 };
+    }
+}
+
+function categoryJson(tid, pg, filter, extend) {
+    return JSON.stringify(category(tid, pg, filter, extend));
 }
 
 function detail(ids) {
     try {
-        const vid = String(Array.isArray(ids) ? ids[0] : ids);
-        const d = dataOf(postProto("/api/proto/v5/drama/getDetail", { id: vid }));
-        if (!d.length) return JSON.stringify({ list: [] });
-        const head = {};
-        const eps = [];
+        const vid = String(Array.isArray(ids) ? ids[0] : ids).trim();
+        const res = postProto("/api/proto/v5/drama/getDetail", { id: vid });
+        if (!res[3]) return JSON.stringify({ list: [] });
+        const dd = pbParse(res[3][0]);
         let pic = "";
-        for (const t of pbParse(d)) {
-            const fn = t[0], wt = t[1], v = t[2];
-            if (fn === 29 && wt === 2) eps.push(flatOf(v));
-            else if (fn === 2 && wt === 2) { const p = picsOf(utf8dec(v)); pic = p[0] || ""; }
-            else if (wt === 2 && [1, 5, 6, 9, 12, 25, 26].indexOf(fn) >= 0) head[fn] = utf8dec(v);
-            else if (wt === 0 && fn === 18) head[18] = String(v);
+        if (dd[2]) {
+            const cov = pbParse(dd[2][0]);
+            pic = cleanPic(pbStrVal(cov, 1) || pbStrVal(cov, 2));
         }
-        // 线路: 按 source_cn 分组; 非直链打包 base64 token
-        const line = {}, order = [];
-        for (const e of eps) {
-            const path = e[4] || "";
-            if (!path) continue;
-            const srcCn = e[10] || "小苹果";
-            const title = e[2] || e[3] || "播放";
-            let token;
-            if (isVideoFormat(path)) token = path;
-            else token = b64enc(utf8enc(JSON.stringify({ vodPlayFrom: e[9] || "", playUrl: path })));
-            if (!(srcCn in line)) { line[srcCn] = []; order.push(srcCn); }
-            line[srcCn].push(title + "$" + token);
+        const directGroups = [], officialGroups = [];
+        function getGroup(bucket, srcCn, src) {
+            for (const g of bucket) if (g.srcCn === srcCn && g.src === src) return g;
+            const g = { srcCn: srcCn, src: src, eps: [] };
+            bucket.push(g);
+            return g;
         }
-        if (!order.length) return JSON.stringify({ list: [] });
-        const urlParts = [];
-        for (const k of order) urlParts.push(line[k].join("#"));
-        let content = head[6] || "";
-        if (content.indexOf(INTRO_PREFIX) !== 0) content = INTRO_PREFIX + content;
-        return JSON.stringify({ list: [{
-            vod_id: vid, vod_name: head[9] || "", vod_pic: pic,
-            vod_actor: head[25] || "", vod_director: head[12] || "",
-            vod_area: head[1] || "", vod_year: head[18] || "",
-            vod_remarks: head[26] || "", vod_content: content,
-            vod_play_from: order.join("$$$"), vod_play_url: urlParts.join("$$$")
-        }] });
+        for (const vb of dd[29] || []) {
+            const v = pbParse(vb);
+            const src = pbStrVal(v, 9).trim();
+            const srcCn = (pbStrVal(v, 10).trim() || src || "线路").replace(/\$\$\$/g, "");
+            const pathU = pbStrVal(v, 4).trim();
+            if (!src || !pathU) continue;
+            const epNo = pbIntVal(v, 13);
+            const tShort = pbStrVal(v, 2).trim();
+            const tOld = pbStrVal(v, 3).trim();
+            const rawTitle = (!tShort || (/^\d+$/.test(tShort) && tOld)) ? tOld : tShort;
+            let title = rawTitle || (epNo ? "第" + epNo + "集" : "正片");
+            title = title.replace(/\$/g, "").replace(/#/g, "");
+            const bucket = isOfficialLine(src, pathU) ? officialGroups : directGroups;
+            getGroup(bucket, srcCn, src).eps.push(title + "$" + src + SEP_PLAY_ID + pathU);
+        }
+        const froms = [], plays = [], usedNames = {};
+        for (const bucket of [directGroups, officialGroups]) {
+            for (const g of bucket) {
+                let showName = g.srcCn;
+                if (usedNames[showName]) showName = g.srcCn + "(" + g.src + ")";
+                usedNames[showName] = 1;
+                froms.push(showName);
+                plays.push(g.eps.join("#"));
+            }
+        }
+        if (!froms.length) return JSON.stringify({ list: [] });
+        const year = pbIntVal(dd, 18);
+        const stars = pbFloatVal(dd, 10);
+        let remark = pbStrVal(dd, 26).trim();
+        if (!remark && pbIntVal(dd, 27) === 1) remark = "已完结";
+        let content = (pbStrVal(dd, 6) || pbStrVal(dd, 7)).trim();
+        if (content.indexOf(INTRO_PREFIX) !== 0) content = INTRO_PREFIX + "\n" + content;
+        else if (content.substring(INTRO_PREFIX.length).charAt(0) !== "\n") content = INTRO_PREFIX + "\n" + content.substring(INTRO_PREFIX.length).replace(/^\r?\n?/, "");
+        const vod = {
+            vod_id: String(pbIntVal(dd, 4) || vid),
+            vod_name: pbStrVal(dd, 9).trim(),
+            vod_pic: pic,
+            vod_year: year ? String(year) : "",
+            vod_area: pbStrVal(dd, 1).trim(),
+            vod_remarks: remark,
+            vod_score: stars > 0 ? stars.toFixed(1) : "",
+            vod_actor: pbStrVal(dd, 25).trim().slice(0, 300),
+            vod_director: pbStrVal(dd, 12).trim().slice(0, 200),
+            vod_tag: pbStrVal(dd, 13).trim().slice(0, 200),
+            vod_content: content,
+            vod_play_from: froms.join("$$$"),
+            vod_play_url: plays.join("$$$")
+        };
+        return JSON.stringify({ list: [vod] });
     } catch (e) { return JSON.stringify({ list: [] }); }
 }
 
-// videoUsableUrl: 返回 {url, headers}
-function vuuGet(params) {
-    const raw = postProto("/api/proto/v5/videoUsableUrl", params);
-    const d = dataOf(raw);
-    if (!d.length) return null;
-    let url = "";
-    const headers = {};
-    for (const t of pbParse(d)) {
-        if (t[0] === 1 && t[1] === 2) url = utf8dec(t[2]);
-        else if (t[0] === 6 && t[1] === 2) {
-            const ef = flatOf(t[2]);
-            if (ef[1]) headers[ef[1]] = ef[2] || "";
-        }
+function search(key, quick, pg) {
+    const page = Math.max(1, toInt(pg, 1));
+    try {
+        const kw = String(key || "").replace(/[&=]+/g, " ").trim();
+        if (!kw) return JSON.stringify({ list: [], page: page, pagecount: 0, limit: 0, total: 0 });
+        return JSON.stringify(queryDramaPage("/api/proto/v5/drama/search", {
+            searchKeys: kw, page: String(page), pagesize: String(_pageSize)
+        }, page));
+    } catch (e) {
+        return JSON.stringify({ list: [], page: page, pagecount: 0, limit: 0, total: 0 });
     }
-    if (!url) {
-        // 兜底: 原始字节里正则提取
-        let s = "";
-        for (const b of d) s += String.fromCharCode(b);
-        const m = s.match(/https?:\/\/[^\x00-\x20"']+/);
-        if (m) url = m[0];
-    }
-    return url ? { url: url, headers: headers } : null;
+}
+
+function joinUrl(base, loc) {
+    if (!loc) return base;
+    if (loc.indexOf("http://") === 0 || loc.indexOf("https://") === 0) return loc;
+    if (loc.indexOf("//") === 0) return base.substring(0, base.indexOf("://") + 1) + loc;
+    const m = String(base).match(/^(https?:\/\/[^/]+)(\/.*)?$/);
+    if (!m) return loc;
+    const origin = m[1], path = m[2] || "/";
+    if (loc.charAt(0) === "/") return origin + loc;
+    const dir = path.substring(0, path.lastIndexOf("/") + 1);
+    return origin + dir + loc;
+}
+
+function resolveRedirect(url, headers) {
+    try {
+        const r = httpReq(url, { method: "GET", headers: headers, redirect: 0, timeout: 7000 });
+        const loc = r && r.headers && (r.headers.Location || r.headers.location);
+        if (r && [301, 302, 303, 307, 308].indexOf(r.code) >= 0 && loc) return joinUrl(url, loc);
+    } catch (e) {}
+    return url;
 }
 
 function play(flag, id, vipFlags) {
-    const hdr = { "User-Agent": UA };
-    const sid = String(id);
+    const header = { "User-Agent": UA };
+    const sid = String(id === undefined || id === null ? "" : id).trim();
+    if (!sid) return JSON.stringify({ parse: 0, url: "", header: header });
+    let src, pathU;
+    const sep = sid.indexOf(SEP_PLAY_ID);
+    if (sep >= 0) {
+        src = sid.substring(0, sep);
+        pathU = sid.substring(sep + SEP_PLAY_ID.length);
+    } else if (sid.indexOf("http") === 0) {
+        return JSON.stringify({ parse: isOfficialLine(flag, sid) ? 1 : 0, url: sid, header: header });
+    } else {
+        src = String(flag || "").trim();
+        pathU = sid;
+    }
     try {
-        // 直链直接返回
-        if (isVideoFormat(sid)) return JSON.stringify({ parse: 0, url: sid, header: hdr });
-        // base64 token -> videoUsableUrl
-        let b64 = sid;
-        while (b64.length % 4) b64 += "=";
-        const params = JSON.parse(utf8dec(b64dec(b64)));
-        const pu = params.playUrl || "";
-        const r = vuuGet({
-            vodPlayFrom: encodeURIComponent(params.vodPlayFrom || ""),
-            playUrl: encodeURIComponent(pu)
+        const res = postProto("/api/proto/v5/videoUsableUrl", {
+            vodPlayFrom: src,
+            playUrl: quoteComponent(pathU)
         });
-        let url = r ? r.url : "";
-        const head = Object.assign({}, hdr, r ? r.headers : {});
-        if (!url) url = pu; // 解析失败回退原始地址
-        if (url.indexOf("http") !== 0) return JSON.stringify({ parse: 1, url: pu || sid, header: hdr });
-        if (/\.(m3u8|mp4|mkv|flv|ts|m4s)(\?|$)|\.mp4|response-content-disposition/.test(url)) {
-            return JSON.stringify({ parse: 0, url: url, header: head });
+        if (!res[3]) return JSON.stringify({ parse: 0, url: "", header: header });
+        const pp = pbParse(res[3][0]);
+        let url = pbStrVal(pp, 1).trim();
+        if (!url && pp[10]) url = pbStrVal(pp, 10).trim();
+        for (const rawHeader of pp[6] || []) {
+            const hm = pbParse(rawHeader);
+            const hk = pbStrVal(hm, 1).trim();
+            if (hk) header[hk] = pbStrVal(hm, 2).trim();
         }
-        if (/\/m3u8\/|\/hls\/|m3u8\?|\/api\/(banyun|gongyou)/.test(url)) {
-            const sep = url.indexOf("?") >= 0 ? "&" : "?";
-            return JSON.stringify({ parse: 0, url: url + sep + "ext=.m3u8", header: head });
+        const direct = pbIntVal(pp, 5);
+        const pathLower = url.split("?")[0].toLowerCase();
+        if (url.indexOf("http") === 0 && (direct === 1 || pathLower.endsWith(".php"))) {
+            url = resolveRedirect(url, header);
         }
-        return JSON.stringify({ parse: 1, url: url, header: head });
+        if (!url) return JSON.stringify({ parse: 0, url: "", header: header });
+        return JSON.stringify({ parse: isOfficialLine(src, url) ? 1 : 0, url: url, header: header });
     } catch (e) {
-        return JSON.stringify({ parse: 1, url: sid, header: hdr });
+        return JSON.stringify({ parse: 0, url: "", header: header });
     }
 }
 
-function search(key, quick, pg) {
-    const page = parseInt(pg, 10) || 1;
-    const vids = v5listOf(postProto("/api/proto/v5/drama/search", { searchKeys: String(key), page: String(page), pagesize: "21" }));
-    return JSON.stringify({ list: vids, page: page, pagecount: page + (vids.length >= 21 ? 1 : 0), limit: 21, total: 999999 });
-}
+function getName() { return "小苹果APP"; }
+function manualVideoCheck() { return false; }
+function destroy() {}
+function localProxy() { return null; }
 
-export default { init, home, homeVod, category, detail, play, search };
+const homeContent = home;
+const homeVideoContent = homeVod;
+const categoryContent = categoryJson;
+const detailContent = detail;
+const searchContent = search;
+const playerContent = play;
+
+export default {
+    init, home, homeVod, category: categoryJson, detail, search, play,
+    getName, isVideoFormat, manualVideoCheck, destroy, localProxy,
+    homeContent, homeVideoContent, categoryContent, detailContent, searchContent, playerContent
+};

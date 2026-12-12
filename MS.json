@@ -408,7 +408,7 @@
 },
 {
     "key": "配置中心",
-    "name": "📥网盘丨配置中心",
+    "name": "📥┃网盘┃配置",
     "type": 3,
     "api": "csp_Config",
     "indexs": 0,
@@ -416,14 +416,14 @@
 },
 {
     "key": "网盘分享",
-    "name": "🌐网盘丨资源库",
+    "name": "📥┃网盘┃资源",
     "type": 3,
     "api": "csp_PanShare",
-    "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/Tomorrow/refs/heads/master/json/share.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/wp.json"
 },
 {
     "key": "玩耦",
-    "name": "💯玩耦｜4K臻享",
+    "name": "💯┃玩耦┃4K臻享",
     "type": 3,
     "api": "csp_Wogg",
     "ext": {
@@ -436,7 +436,7 @@
 },
 {
     "key": "木偶",
-    "name": "💯木偶｜4K臻享",
+    "name": "💯┃木偶┃4K臻享",
     "type": 3,
     "api": "csp_PanWebShare",
     "ext": {
@@ -448,7 +448,7 @@
 },
 {
     "key": "花卷真彩",
-    "name": "💯花卷丨4K臻彩",
+    "name": "💯┃花卷┃4K臻彩",
     "api": "csp_HJZhenCai",
     "type": 3,
     "ext": {
@@ -458,7 +458,7 @@
 },
 {
     "key": "快映",
-    "name": "💯快映｜4K臻享",
+    "name": "💯┃快映┃4K臻享",
     "type": 3,
     "api": "csp_PanWebShare",
     "ext": {
@@ -468,7 +468,7 @@
 },
 {
     "key": "蜡笔",
-    "name": "💯蜡笔｜4K臻享",
+    "name": "💯┃蜡笔┃4K臻享",
     "type": 3,
     "api": "csp_PanWebShare",
     "ext": {
@@ -480,7 +480,7 @@
 },
 {
     "key": "多多",
-    "name": "💯多多｜4K臻享",
+    "name": "💯┃多多┃4K臻享",
     "type": 3,
     "api": "csp_PanWebShare",
     "ext": {
@@ -491,7 +491,7 @@
 },
 {
     "key": "欧哥",
-    "name": "💯欧哥｜4K臻享",
+    "name": "💯┃欧哥┃4K臻享",
     "type": 3,
     "api": "csp_PanWebShare",
     "ext": {
@@ -503,7 +503,7 @@
 },
 {
     "key": "虎斑",
-    "name": "💯虎斑｜4K臻享",
+    "name": "💯┃虎斑┃4K臻享",
     "type": 3,
     "api": "csp_PanWebShare",
     "ext": {

@@ -724,42 +724,28 @@
 },
 {
     "key":"爬虫影视",
-    "name":"爬虫影视",
+    "name":"🆑┃爬虫┃影院",
     "type":3,
     "api": "csp_CAiys",
     "ext": "https://dy.7772888.xyz/api.php/tvbox"
 },
 {
     "key":"木吉资源",
-    "name":"木吉资源",
+    "name":"🆑┃木吉┃影院",
     "type":3,
     "api": "csp_CAiys",
     "ext": "https://mujiziyuan00.com/api.php/provide/vod"
 },
 {
     "key":"芒果资源",
-    "name":"芒果资源",
+    "name":"🆑┃芒果┃影院",
     "type":3,
     "api": "csp_CAiys",
     "ext": "https://caiji.mgzyapi.com/api.php/provide/vod"
 },
 {
-    "key":"母鸡资源",
-    "name":"母鸡资源",
-    "type":3,
-    "api": "csp_CAiys",
-    "ext": "https://mujiziyuan00.com/api.php/provide/vod"
-},
-{
-    "key":"三哥资源",
-    "name":"三哥资源",
-    "type":3,
-    "api": "csp_CAiys",
-    "ext": "https://hhzyapi.com/api.php/provide/vod"
-},
-{
     "key":"大众资源",
-    "name":"大众资源",
+    "name":"🆑┃大众┃影院",
     "type":3,
     "api": "csp_CAiys",
     "ext": "https://dzzy.com/api.php/provide/vod/"

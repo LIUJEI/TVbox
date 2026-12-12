@@ -723,6 +723,49 @@
     "ext": "http://box.iqinu.com/json/rule/kpkuang.json"
 },
 {
+    "key":"家和影视",
+    "name":"家和影视",
+    "type":1,
+    "api":"http://jhysj.jiaheyy.top/api.php/provide/vod"  
+},
+{
+    "key":"爬虫影视",
+    "name":"爬虫影视",
+    "type":1,
+    "api":"https://dy.7772888.xyz/api.php/tvbox"
+},
+{
+    "key":"木吉资源",
+    "name":"木吉资源",
+    "type":1,
+    "api":"https://mujiziyuan00.com/api.php/provide/vod"
+},
+{
+    "key":"芒果资源",
+    "name":"芒果资源",
+    "type":0,
+    "api":"https://caiji.mgzyapi.com/api.php/provide/vod/at/xml/"
+},
+{
+    "key":"母鸡资源",
+    "name":"母鸡资源",
+    "type":1,
+    "api":"https://mujiziyuan00.com/api.php/provide/vod/?ac=list"
+},
+{
+    "key":"三哥资源",
+    "name":"三哥资源",
+    "type":1,
+    "api":"https://hhzyapi.com/api.php/provide/vod/?ac=list"
+},
+{
+    "key": "csp_龙马影院",
+    "name": "🆑┃龙马┃影院",
+    "type": 3,
+    "api": "csp_CAiys",
+    "ext": "http://jhysj.jiaheyy.top/api.php/provide/vod"
+},
+{
     "key": "csp_巨量资源",
     "name": "🆑┃巨量┃影院",
     "type": 3,
@@ -757,13 +800,6 @@
     "api": "csp_CAiys",
     "ext": "https://360zy.com/api.php/provide/vod"
 }, 
-{
-    "key": "csp_龙马影院",
-    "name": "🆑┃龙马┃影院",
-    "type": 3,
-    "api": "csp_CAiys",
-    "ext": "http://jhysj.jiaheyy.top/api.php/provide/vod"
-},
 {
     "key": "csp_无尽资源",
     "name": "🆑┃无尽┃影院",

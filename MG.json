@@ -107,10 +107,10 @@
    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/C影院.js"
 },
 {
-   "key": "dr_华视",
-   "name": "🆚┃华视┃秒播",
+   "key": "dr_秒看",
+   "name": "🆚┃秒看┃秒播",
    "type": 3,
-   "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/华视.js"
+   "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/秒看.js"
 },
 {
    "key": "dr_咖咖",
@@ -123,12 +123,6 @@
     "name": "🆚┃半日┃秒播",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/半日.js"
-},
-{
-    "key": "dr_瓜子",
-    "name": "🆚┃瓜子┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/瓜子.js"
 },
 {
     "key": "dr_追剧影视",
@@ -160,12 +154,6 @@
    "type": 3,
    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/多多.js"
 },  
-{
-    "key": "dr_壹起看",
-    "name": "🆚┃壹起┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/壹起.js"
-},
 {
     "key": "dr_厂长",
     "name": "🆚┃厂长┃影視",

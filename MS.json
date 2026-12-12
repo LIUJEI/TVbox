@@ -127,23 +127,6 @@
     "indexs": 0
 },
 {
-    "key": "csp_瓜子",
-    "name": "🥑┃影視┃瓜子",
-    "type": 3,
-    "api": "csp_Gz360",
-    "ext": {
-    "site": [
-    "https://sdapi.wjwyms.com",
-    "https://apinew.uozvr.com",
-    "https://api.w32z7vtd.com",
-    "https://apinew.qksov.com",
-    "https://apinew.qwepe.com",
-    "https://gzapi.45366fut.com",
-    "https://gzapi.n55zw7th.com",
-    "https://gzapi.tt9butrf.com",
-    "https://gzapi.unggfd5u.com"]}
-},
-{
     "key": "csp_八戒",
     "name": "🐖┃影視┃八戒",
     "type": 3,
@@ -235,7 +218,6 @@
     "version": "1.0.0.3",
     "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB"}
 },
-
 {
     "key": "csp_华谊",
     "name": "🇨🇳┃华谊┃APP",

@@ -2,7 +2,7 @@
 // AES-128-CBC 加密请求 + Base64URL + RSA 播放响应解密
 
 const DEFAULT_CFG = {
-    host: 'http://app2.dsx.ac/ndsx.php',
+    host: 'http://app.arkplansuk.com/ndsx.php',
     version: '4.0.6',
     version_number: '4006',
     pk_id: 'com.qdsj.zxt.hzjc',

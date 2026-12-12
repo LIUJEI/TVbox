@@ -512,48 +512,6 @@
     "http://38.76.197.172:16969"]}
 },
 {
-    "key": "夸克网盘",
-    "name": "🗂️我的丨夸克网盘",
-    "type": 3,
-    "api": "csp_PanQuark",
-    "indexs" : 0
-},
-{
-    "key": "UC网盘",
-    "name": "🗂️我的丨UC网盘",
-    "type": 3,
-    "api": "csp_PanUC",
-    "indexs" : 0
-},
-{
-    "key": "百度网盘",
-    "name": "🗂️我的丨百度网盘",
-    "type": 3,
-    "api": "csp_PanBaidu",
-    "indexs" : 0
-},
-{
-    "key": "迅雷云盘",
-    "name": "🗂️我的丨迅雷云盘",
-    "type": 3,
-    "api": "csp_PanXunlei",
-    "indexs" : 0
-},
-{
-    "key": "天翼云盘",
-    "name": "🗂️我的丨天翼云盘",
-    "type": 3,
-    "api": "csp_PanTianyi",
-    "indexs" : 0
-},
-{
-    "key": "阿里云盘",
-    "name": "🗂️我的丨阿里网盘",
-    "type": 3,
-    "api": "csp_PanAli",
-    "indexs" : 0
-},
-{
     "key": "liuliys",
     "name": "🇨🇳┣☪琉✿璃┫专用",
     "type": 3,

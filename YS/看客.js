@@ -1,97 +1,76 @@
 // 看客 (神马壳 com.shenma.tvlauncher 接口转换) - Quick琉芸JS 独立版
-// 协议: 启动走自举链 (azapp2.json -> set.php) 现拉 pgdz/miyao/rck;
-//       影视接口响应多为 hex 串, 明文 = RC4(HexDecode(正文), key=miyao);
-//       播放: POST <root>/Client<client>/?url=<原始hex串>, 表单 key=hex(RC4(签名串, rck))
-//
-// 字段与算法全部来自 App 逆向 (viewmodel/a$b), 与 PY 版保持一致:
-//   1. GET azapp2.json 拿纯文本 host -> root
-//   2. GET <root>/extend/api/set.php?type=set 拿 pgdz / miyao / rck
-//   3. <pgdz>/api.php/localhost/* 苹果CMS 风格, 响应 hex+RC4(miyao)
-//   4. 详情 vod_url_with_player/videolist 每集 url 为原始 hex 串, 打包进 base64url JSON 作 play id
-//   5. 播放: 签名串 = "&account=520720&password=password&series=" + javaUrlEncode(片名-集名) + "&edition=2.9"
-//            key = hex(RC4(签名串, rck)), POST /Client/?url=... -> 解出真实 m3u8 + 指定 UA
+// // 数据源：/sk-api/*；响应前缀 FROMSKZZJM，AES-128/256-CBC + PKCS7
+// 播放：/sk-api/vod/skjson?url=<剧集地址>&skjsonindex=0
+// 兼容 __jsEvalReturn()，无外部模块、无 Node 依赖。
+// ext 可直接使用：{"host":"https://kankelm.cn:2024/appdomain.txt","key":"ygcnbcvybqqckwqy","iv":"1583560747143708"}
 
 // ==================== 固化配置 (看客) ====================
 const CFG = {
-    name: "看客",
-    bootstrapUrl: "https://app-1361125462.cos.ap-guangzhou.myqcloud.com/azapp2.json",
-    fallback: {
-        root_url: "http://43.248.117.45:9001",
-        pgdz: "http://43.248.117.148:1234",
-        miyao: "520720ygq",
-        rck: "GN8ZGa4DmaHQrHhSTyQ3FwnhCQt68EXQ"
-    },
-    endpoints: {
-        set: "/extend/api/set.php?type=set",
-        category: "/api.php/localhost/Category",
-        list: "/api.php/localhost/vod/?ac=list",
-        detail: "/api.php/localhost/vod/?ac=detail",
-        search: "/api.php/localhost/So/?ac=list",
-        flitter: "/api.php/localhost/vod/?&ac=flitter"
-    },
-    clientApi: {
-        app: "10000",
-        account: "520720",
-        password: "password",
-        edition: "2.9",
-        client_number: ""
-    },
-    ua: "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36",
-    pageSize: 20,
-    filterFields: ["type", "year", "area"]
+    host: 'https://kankelm.cn:2024/appdomain.txt',
+    key: 'ygcnbcvybqqckwqy',
+    iv: '1583560747143708',
+    ckkey: 'ygcnbcrvaervztmw',
+    ckiv: '1212164105143708',
+    ua: 'Dart/2.10 (dart:io)',
+    mediaUa: 'Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1',
+    pageSize: 18
 };
-const FALLBACK_CLASSES = [
-    { type_id: "tvplay", type_name: "电视剧" },
-    { type_id: "movie", type_name: "电影" },
-    { type_id: "tvshow", type_name: "综艺" },
-    { type_id: "comic", type_name: "动漫" },
-    { type_id: "oumeiju", type_name: "海外剧" },
-    { type_id: "hanguoju", type_name: "4K" },
-    { type_id: "movie_4k", type_name: "少儿" },
-    { type_id: "movie_ZB", type_name: "短剧" }
-];
 
-// ==================== 基础编码 ====================
-const B64C = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-function b64enc(bytes) {
-    let out = "", i = 0;
-    for (; i + 3 <= bytes.length; i += 3) {
-        const n = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
-        out += B64C[(n >> 18) & 63] + B64C[(n >> 12) & 63] + B64C[(n >> 6) & 63] + B64C[n & 63];
+let host = '';
+let token = '';
+let initPromise = null;
+let configData = {};
+let classesCache = null;
+let filtersCache = {};
+let homeCache = { time: 0, list: [] };
+
+// ==================== 基础工具 ====================
+function S(v) { return v === undefined || v === null ? '' : String(v); }
+function trim(v) { return S(v).replace(/^\s+|\s+$/g, ''); }
+function toInt(v, def) {
+    const n = parseInt(S(v), 10);
+    return isNaN(n) ? (def === undefined ? 0 : def) : n;
+}
+function safeJSON(text, def) {
+    if (text && typeof text === 'object') return text;
+    try { return JSON.parse(S(text)); } catch (e) { return def; }
+}
+function encodeQuery(v) { return encodeURIComponent(S(v)); }
+function withQuery(url, params) {
+    const parts = [];
+    for (const k in params) {
+        const v = params[k];
+        if (v === undefined || v === null) continue;
+        parts.push(encodeQuery(k) + '=' + encodeQuery(v));
     }
-    if (i < bytes.length) {
-        const n = (bytes[i] << 16) | (i + 1 < bytes.length ? bytes[i + 1] << 8 : 0);
-        out += B64C[(n >> 18) & 63] + B64C[(n >> 12) & 63];
-        out += i + 1 < bytes.length ? B64C[(n >> 6) & 63] : "=";
-        out += "=";
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + parts.join('&');
+}
+function parseExtend(ext) {
+    if (ext && typeof ext === 'object') return ext;
+    const text = trim(ext);
+    if (!text) return {};
+    try {
+        const j = JSON.parse(text);
+        return j && typeof j === 'object' ? j : {};
+    } catch (e) {
+        // 也允许直接传域名。
+        return /^https?:\/\//i.test(text) ? { host: text } : {};
     }
-    return out;
 }
-function b64dec(s) {
-    const rev = {};
-    for (let i = 0; i < 64; i++) rev[B64C[i]] = i;
-    s = String(s).replace(/[^A-Za-z0-9+/]/g, "");
-    const out = [];
-    let acc = 0, bits = 0;
-    for (let i = 0; i < s.length; i++) {
-        acc = (acc << 6) | rev[s[i]];
-        bits += 6;
-        if (bits >= 8) { bits -= 8; out.push((acc >> bits) & 255); }
-    }
-    return out;
+function picture(v) {
+    let p = trim(v);
+    if (p.indexOf('//') === 0) p = 'https:' + p;
+    return p;
 }
-function b64urlEnc(bytes) {
-    return b64enc(bytes).split("+").join("-").split("/").join("_");
-}
-function b64urlDec(s) {
-    return b64dec(String(s).split("-").join("+").split("_").join("/"));
-}
+
+// ==================== UTF-8 / Base64 / HEX ====================
+const B64C = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 function utf8enc(str) {
     const out = [];
     for (let i = 0; i < str.length; i++) {
         let c = str.charCodeAt(i);
         if (c < 0x80) out.push(c);
-        else if (c < 0x800) { out.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+        else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
         else if (c >= 0xD800 && c < 0xDC00 && i + 1 < str.length) {
             c = 0x10000 + ((c & 0x3FF) << 10) + (str.charCodeAt(++i) & 0x3FF);
             out.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
@@ -100,500 +79,520 @@ function utf8enc(str) {
     return out;
 }
 function utf8dec(bytes) {
-    let out = "", i = 0;
+    let out = '', i = 0;
     while (i < bytes.length) {
         const c = bytes[i++];
         if (c < 0x80) out += String.fromCharCode(c);
         else if (c < 0xE0) out += String.fromCharCode(((c & 31) << 6) | (bytes[i++] & 63));
         else if (c < 0xF0) out += String.fromCharCode(((c & 15) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63));
-        else { i += 3; out += " "; }
+        else {
+            const cp = ((c & 7) << 18) | ((bytes[i++] & 63) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63);
+            const v = cp - 0x10000;
+            out += String.fromCharCode(0xD800 + (v >> 10), 0xDC00 + (v & 1023));
+        }
     }
     return out;
 }
-function hexenc(bytes) { let s = ""; for (const b of bytes) s += (b < 16 ? "0" : "") + b.toString(16); return s; }
-function hexdec(s) {
-    s = String(s).replace(/[^0-9a-fA-F]/g, "");
-    const out = [];
-    for (let i = 0; i + 1 < s.length; i += 2) out.push(parseInt(s.substring(i, i + 2), 16));
-    return out;
-}
-function randBytes(n) { const a = new Array(n); for (let i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256); return a; }
-
-// ==================== RC4 (标准 KSA/PRGA, 密钥流每次从 0 对齐) ====================
-function rc4(data, key) {
-    const kb = (typeof key === "string") ? utf8enc(key) : key;
-    const db = (typeof data === "string") ? utf8enc(data) : data;
-    const s = [];
-    for (let i = 0; i < 256; i++) s.push(i);
-    let j = 0;
-    for (let i = 0; i < 256; i++) {
-        j = (j + s[i] + kb[i % kb.length]) & 0xFF;
-        const t = s[i]; s[i] = s[j]; s[j] = t;
+function b64enc(bytes) {
+    let out = '', i = 0;
+    for (; i + 3 <= bytes.length; i += 3) {
+        const n = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
+        out += B64C[(n >> 18) & 63] + B64C[(n >> 12) & 63] + B64C[(n >> 6) & 63] + B64C[n & 63];
     }
-    let ii = 0, jj = 0;
-    const out = [];
-    for (let k = 0; k < db.length; k++) {
-        ii = (ii + 1) & 0xFF;
-        jj = (jj + s[ii]) & 0xFF;
-        const t = s[ii]; s[ii] = s[jj]; s[jj] = t;
-        out.push(db[k] ^ s[(s[ii] + s[jj]) & 0xFF]);
+    if (i < bytes.length) {
+        const n = (bytes[i] << 16) | (i + 1 < bytes.length ? bytes[i + 1] << 8 : 0);
+        out += B64C[(n >> 18) & 63] + B64C[(n >> 12) & 63];
+        out += i + 1 < bytes.length ? B64C[(n >> 6) & 63] : '=';
+        out += '=';
     }
     return out;
 }
-
-// ==================== Java URLEncoder.encode(text, "UTF-8") ====================
-// 安全集 [A-Za-z0-9.-*_], 空格 -> +, 其余 -> %XX 大写
-const JAVA_SAFE = new Set();
-(function () {
-    const safe = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-*_";
-    for (let i = 0; i < safe.length; i++) JAVA_SAFE.add(safe.charCodeAt(i));
-})();
-function javaUrlEncode(text) {
-    const bytes = utf8enc(String(text));
+function b64dec(str) {
+    const rev = {};
+    for (let i = 0; i < 64; i++) rev[B64C[i]] = i;
+    const clean = S(str).replace(/[^A-Za-z0-9+/]/g, '');
     const out = [];
-    for (let i = 0; i < bytes.length; i++) {
-        const b = bytes[i];
-        const ch = String.fromCharCode(b);
-        if (JAVA_SAFE.has(b)) out.push(ch);
-        else if (b === 0x20) out.push("+");
-        else out.push("%" + (b < 16 ? "0" : "") + b.toString(16).toUpperCase());
+    let acc = 0, bits = 0;
+    for (let i = 0; i < clean.length; i++) {
+        acc = (acc << 6) | rev[clean[i]];
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            out.push((acc >> bits) & 255);
+        }
     }
-    return out.join("");
+    return out;
+}
+function hexdec(str) {
+    const clean = S(str).replace(/[^0-9a-fA-F]/g, '');
+    const out = [];
+    for (let i = 0; i + 1 < clean.length; i += 2) out.push(parseInt(clean.substring(i, i + 2), 16));
+    return out;
+}
+function hexenc(bytes) {
+    let out = '';
+    for (const b of bytes) out += (b < 16 ? '0' : '') + b.toString(16);
+    return out;
 }
 
-// ==================== 全局状态 ====================
-let rootUrl = CFG.fallback.root_url.replace(/\/+$/, "");
-let pgdz = CFG.fallback.pgdz.replace(/\/+$/, "");
-let miyao = CFG.fallback.miyao;
-let rck = CFG.fallback.rck;
-let bootOk = false;
-let bootTried = false;
-let classesCache = null;
-let filtersCache = null;
-const playerMap = {}; // 线路代码 -> 显示名 (来自详情 player 表)
+// ==================== MD5（用于 /get_config sign，优先使用宿主 md5X） ====================
+const MD5K2 = [0xd76aa478,0xe8c7b756,0x242070db,0xc1bdceee,0xf57c0faf,0x4787c62a,0xa8304613,0xfd469501,0x698098d8,0x8b44f7af,0xffff5bb1,0x895cd7be,0x6b901122,0xfd987193,0xa679438e,0x49b40821,0xf61e2562,0xc040b340,0x265e5a51,0xe9b6c7aa,0xd62f105d,0x02441453,0xd8a1e681,0xe7d3fbc8,0x21e1cde6,0xc33707d6,0xf4d50d87,0x455a14ed,0xa9e3e905,0xfcefa3f8,0x676f02d9,0x8d2a4c8a,0xfffa3942,0x8771f681,0x6d9d6122,0xfde5380c,0xa4beea44,0x4bdecfa9,0xf6bb4b60,0xbebfbc70,0x289b7ec6,0xeaa127fa,0xd4ef3085,0x04881d05,0xd9d4d039,0xe6db99e5,0x1fa27cf8,0xc4ac5665,0xf4292244,0x432aff97,0xab9423a7,0xfc93a039,0x655b59c3,0x8f0ccc92,0xffeff47d,0x85845dd1,0x6fa87e4f,0xfe2ce6e0,0xa3014314,0x4e0811a1,0xf7537e82,0xbd3af235,0x2ad7d2bb,0xeb86d391];
+const MD5S2 = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+function md5Text(text) {
+    if (typeof md5X === 'function') { try { return S(md5X(text)); } catch (e) {} }
+    const msg = utf8enc(text);
+    const bitLenLo = (msg.length * 8) >>> 0;
+    const bitLenHi = Math.floor(msg.length / 0x20000000) >>> 0;
+    msg.push(0x80);
+    while (msg.length % 64 !== 56) msg.push(0);
+    for (let i = 0; i < 4; i++) msg.push((bitLenLo >>> (8 * i)) & 255);
+    for (let i = 0; i < 4; i++) msg.push((bitLenHi >>> (8 * i)) & 255);
+    let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+    for (let off = 0; off < msg.length; off += 64) {
+        const M = [];
+        for (let i = 0; i < 16; i++) M.push(msg[off + 4*i] | (msg[off + 4*i+1] << 8) | (msg[off + 4*i+2] << 16) | (msg[off + 4*i+3] << 24));
+        let A = a0, B = b0, C = c0, D = d0;
+        for (let i = 0; i < 64; i++) {
+            let F, g;
+            if (i < 16) { F = (B & C) | (~B & D); g = i; }
+            else if (i < 32) { F = (D & B) | (~D & C); g = (5*i + 1) % 16; }
+            else if (i < 48) { F = B ^ C ^ D; g = (3*i + 5) % 16; }
+            else { F = C ^ (B | ~D); g = (7*i) % 16; }
+            const tmp = D;
+            D = C; C = B;
+            const sum = (A + F + MD5K2[i] + M[g]) | 0;
+            const rot = MD5S2[i];
+            B = (B + ((sum << rot) | (sum >>> (32 - rot)))) | 0;
+            A = tmp;
+        }
+        a0 = (a0 + A) | 0; b0 = (b0 + B) | 0; c0 = (c0 + C) | 0; d0 = (d0 + D) | 0;
+    }
+    const out = [];
+    for (const v of [a0, b0, c0, d0]) for (let i = 0; i < 4; i++) out.push((v >>> (8*i)) & 255);
+    return hexenc(out);
+}
 
-// ==================== 公共工具 ====================
-function S(x) { return x === null || x === undefined ? "" : String(x); }
-function toInt(value, def) { const n = parseInt(value, 10); return isNaN(n) ? (def === undefined ? 0 : def) : n; }
-function picture(value) {
-    value = S(value).trim();
-    return value.indexOf("//") === 0 ? "https:" + value : value;
+// ==================== AES（纯 JS，CBC） ====================
+const SBOX = [99,124,119,123,242,107,111,197,48,1,103,43,254,215,171,118,202,130,201,125,250,89,71,240,173,212,162,175,156,164,114,192,183,253,147,38,54,63,247,204,52,165,229,241,113,216,49,21,4,199,35,195,24,150,5,154,7,18,128,226,235,39,178,117,9,131,44,26,27,110,90,160,82,59,214,179,41,227,47,132,83,209,0,237,32,252,177,91,106,203,190,57,74,76,88,207,208,239,170,251,67,77,51,133,69,249,2,127,80,60,159,168,81,163,64,143,146,157,56,245,188,182,218,33,16,255,243,210,205,12,19,236,95,151,68,23,196,167,126,61,100,93,25,115,96,129,79,220,34,42,144,136,70,238,184,20,222,94,11,219,224,50,58,10,73,6,36,92,194,211,172,98,145,149,228,121,231,200,55,109,141,213,78,169,108,86,244,234,101,122,174,8,186,120,37,46,28,166,180,198,232,221,116,31,75,189,139,138,112,62,181,102,72,3,246,14,97,53,87,185,134,193,29,158,225,248,152,17,105,217,142,148,155,30,135,233,206,85,40,223,140,161,137,13,191,230,66,104,65,153,45,15,176,84,187,22];
+const INV_SBOX = [82,9,106,213,48,54,165,56,191,64,163,158,129,243,215,251,124,227,57,130,155,47,255,135,52,142,67,68,196,222,233,203,84,123,148,50,166,194,35,61,238,76,149,11,66,250,195,78,8,46,161,102,40,217,36,178,118,91,162,73,109,139,209,37,114,248,246,100,134,104,152,22,212,164,92,204,93,101,182,146,108,112,72,80,253,237,185,218,94,21,70,87,167,141,157,132,144,216,171,0,140,188,211,10,247,228,88,5,184,179,69,6,208,44,30,143,202,63,15,2,193,175,189,3,1,19,138,107,58,145,17,65,79,103,220,234,151,242,207,206,240,180,230,115,150,172,116,34,231,173,53,133,226,249,55,232,28,117,223,110,71,241,26,113,29,41,197,137,111,183,98,14,170,24,190,27,252,86,62,75,198,210,121,32,154,219,192,254,120,205,90,244,31,221,168,51,136,7,199,49,177,18,16,89,39,128,236,95,96,81,127,169,25,181,74,13,45,229,122,159,147,201,156,239,160,224,59,77,174,42,245,176,200,235,187,60,131,83,153,97,23,43,4,126,186,119,214,38,225,105,20,99,85,33,12,125];
+const RCON = [0,1,2,4,8,16,32,64,128,27,54,108,216,171,77,154];
+function xtime(x) { x <<= 1; return x & 256 ? (x ^ 0x11B) & 255 : x; }
+function aesKeyExp(key) {
+    const Nk = key.length / 4, Nr = Nk + 6, w = [];
+    for (let i = 0; i < Nk; i++) w.push([key[4 * i], key[4 * i + 1], key[4 * i + 2], key[4 * i + 3]]);
+    for (let i = Nk; i < 4 * (Nr + 1); i++) {
+        let t = w[i - 1].slice();
+        if (i % Nk === 0) {
+            t = [SBOX[t[1]], SBOX[t[2]], SBOX[t[3]], SBOX[t[0]]];
+            t[0] ^= RCON[i / Nk];
+        } else if (Nk > 6 && i % Nk === 4) t = [SBOX[t[0]], SBOX[t[1]], SBOX[t[2]], SBOX[t[3]]];
+        w.push([w[i - Nk][0] ^ t[0], w[i - Nk][1] ^ t[1], w[i - Nk][2] ^ t[2], w[i - Nk][3] ^ t[3]]);
+    }
+    return { w, Nr };
 }
-function jsQuote(s) {
-    // 对应 Python urllib.parse.quote(s, safe=""): 编码全部 (含 / :), 保留 ! ' ( ) *
-    return encodeURIComponent(s);
+function aesAddRK(s, w, r) { for (let c = 0; c < 4; c++) for (let i = 0; i < 4; i++) s[i + 4 * c] ^= w[4 * r + c][i]; }
+function aesSub(s) { for (let i = 0; i < 16; i++) s[i] = SBOX[s[i]]; }
+function aesInvSub(s) { for (let i = 0; i < 16; i++) s[i] = INV_SBOX[s[i]]; }
+function aesShift(s) {
+    for (let r = 1; r < 4; r++) {
+        const t = [];
+        for (let c = 0; c < 4; c++) t.push(s[r + 4 * ((c + r) % 4)]);
+        for (let c = 0; c < 4; c++) s[r + 4 * c] = t[c];
+    }
 }
-function sleep(ms) { return new Promise((resolve) => { try { setTimeout(resolve, ms); } catch (e) { resolve(); } }); }
-function parseExtend(extend) {
-    if (extend && typeof extend === "object" && !Array.isArray(extend)) return extend;
-    const text = S(extend).trim();
-    if (!text) return {};
-    try { const v = JSON.parse(text); if (v && typeof v === "object" && !Array.isArray(v)) return v; } catch (e) {}
-    return {};
+function aesInvShift(s) {
+    for (let r = 1; r < 4; r++) {
+        const t = [];
+        for (let c = 0; c < 4; c++) t.push(s[r + 4 * ((c - r + 4) % 4)]);
+        for (let c = 0; c < 4; c++) s[r + 4 * c] = t[c];
+    }
 }
-const IDS_RE = /[?&]ids=(\d+)/;
-const HEX_RE = /^[0-9a-fA-F]+$/;
+function aesMix(s) {
+    for (let c = 0; c < 4; c++) {
+        const a = [s[4 * c], s[1 + 4 * c], s[2 + 4 * c], s[3 + 4 * c]];
+        s[4 * c] = xtime(a[0]) ^ (xtime(a[1]) ^ a[1]) ^ a[2] ^ a[3];
+        s[1 + 4 * c] = a[0] ^ xtime(a[1]) ^ (xtime(a[2]) ^ a[2]) ^ a[3];
+        s[2 + 4 * c] = a[0] ^ a[1] ^ xtime(a[2]) ^ (xtime(a[3]) ^ a[3]);
+        s[3 + 4 * c] = (xtime(a[0]) ^ a[0]) ^ a[1] ^ a[2] ^ xtime(a[3]);
+    }
+}
+function aesInvMix(s) {
+    for (let c = 0; c < 4; c++) {
+        const a = [s[4 * c], s[1 + 4 * c], s[2 + 4 * c], s[3 + 4 * c]];
+        const m9 = x => xtime(xtime(xtime(x))) ^ x;
+        const m11 = x => xtime(xtime(xtime(x))) ^ xtime(x) ^ x;
+        const m13 = x => xtime(xtime(xtime(x))) ^ xtime(xtime(x)) ^ x;
+        const m14 = x => xtime(xtime(xtime(x))) ^ xtime(xtime(x)) ^ xtime(x);
+        s[4 * c] = m14(a[0]) ^ m11(a[1]) ^ m13(a[2]) ^ m9(a[3]);
+        s[1 + 4 * c] = m9(a[0]) ^ m14(a[1]) ^ m11(a[2]) ^ m13(a[3]);
+        s[2 + 4 * c] = m13(a[0]) ^ m9(a[1]) ^ m14(a[2]) ^ m11(a[3]);
+        s[3 + 4 * c] = m11(a[0]) ^ m13(a[1]) ^ m9(a[2]) ^ m14(a[3]);
+    }
+}
+function pkcs7pad(a) { const n = 16 - a.length % 16, out = a.slice(); for (let i = 0; i < n; i++) out.push(n); return out; }
+function pkcs7unpad(a) {
+    if (!a.length) return a;
+    const n = a[a.length - 1];
+    if (n < 1 || n > 16 || n > a.length) return a;
+    for (let i = a.length - n; i < a.length; i++) if (a[i] !== n) return a;
+    return a.slice(0, a.length - n);
+}
+function aesEncBlock(ek, block) {
+    const s = block.slice();
+    aesAddRK(s, ek.w, 0);
+    for (let r = 1; r < ek.Nr; r++) { aesSub(s); aesShift(s); aesMix(s); aesAddRK(s, ek.w, r); }
+    aesSub(s); aesShift(s); aesAddRK(s, ek.w, ek.Nr);
+    return s;
+}
+function aesDecBlock(ek, block) {
+    const s = block.slice();
+    aesAddRK(s, ek.w, ek.Nr);
+    for (let r = ek.Nr - 1; r >= 1; r--) { aesInvShift(s); aesInvSub(s); aesAddRK(s, ek.w, r); aesInvMix(s); }
+    aesInvShift(s); aesInvSub(s); aesAddRK(s, ek.w, 0);
+    return s;
+}
+function aesCbcEnc(key, iv, bytes) {
+    const ek = aesKeyExp(utf8enc(key)), prev0 = utf8enc(iv), data = pkcs7pad(bytes), out = [];
+    let prev = prev0;
+    for (let i = 0; i < data.length; i += 16) {
+        const block = data.slice(i, i + 16);
+        for (let j = 0; j < 16; j++) block[j] ^= prev[j];
+        prev = aesEncBlock(ek, block);
+        for (const b of prev) out.push(b);
+    }
+    return out;
+}
+function aesCbcDec(key, iv, bytes) {
+    const ek = aesKeyExp(utf8enc(key)), prev0 = utf8enc(iv), out = [];
+    let prev = prev0;
+    for (let i = 0; i + 16 <= bytes.length; i += 16) {
+        const block = bytes.slice(i, i + 16);
+        const dec = aesDecBlock(ek, block);
+        for (let j = 0; j < 16; j++) out.push(dec[j] ^ prev[j]);
+        prev = block;
+    }
+    return pkcs7unpad(out);
+}
 
-// ==================== HTTP (返回 {code, content}) ====================
-async function httpReq(url, method, body, headers, timeout) {
-    const h = { "User-Agent": CFG.ua, "Accept": "*/*" };
-    if (headers) for (const k in headers) h[k] = headers[k];
-    const opt = { headers: h, timeout: timeout || 15000 };
-    if (method) opt.method = method;
+// ==================== HTTP / 初始化 ====================
+function requestHeaders(extra) {
+    const h = { 'User-Agent': CFG.ua, 'Accept-Encoding': 'identity' };
+    if (token) h.authorization = 'Bearer ' + token;
+    if (extra) for (const k in extra) h[k] = extra[k];
+    return h;
+}
+async function httpRaw(url, method, body, headers, timeout) {
+    const opt = {
+        method: method || 'GET',
+        headers: headers || requestHeaders(),
+        timeout: timeout || 20000,
+        verify: false,
+        insecure: true,
+        buffer: 0
+    };
     if (body !== undefined && body !== null) opt.body = body;
     try {
         const r = await req(url, opt);
-        return { code: (r && r.code !== undefined) ? r.code : 200, content: (r && r.content) || "" };
-    } catch (e) { return { code: 0, content: "" }; }
-}
-async function httpGet(url, timeout) {
-    return httpReq(url, "GET", null, null, timeout);
-}
-async function httpForm(url, form, timeout) {
-    const parts = [];
-    for (const k in form) parts.push(jsQuote(k) + "=" + jsQuote(S(form[k])));
-    const body = parts.join("&");
-    return httpReq(url, "POST", body, { "Content-Type": "application/x-www-form-urlencoded" }, timeout);
-}
-
-// ==================== 响应解码 (明文 JSON / hex+RC4 双兼容) ====================
-function decodePayload(text, what) {
-    if (text === null || text === undefined) return null;
-    const body = String(text).trim();
-    if (!body) return null;
-    const first = body.charAt(0);
-    if (first === "{" || first === "[") {
-        try { return JSON.parse(body); } catch (e) { return null; }
+        let content = r && r.content !== undefined ? r.content : '';
+        if (content && typeof content === 'object') {
+            if (Array.isArray(content)) content = utf8dec(content);
+            else if (r.data) content = S(r.data);
+            else content = JSON.stringify(content);
+        }
+        return { code: r && r.code !== undefined ? r.code : 200, content: S(content), headers: r && r.headers || {} };
+    } catch (e) {
+        return { code: 0, content: '', error: S(e) };
     }
-    if (body.length % 2 === 0 && HEX_RE.test(body)) {
-        let plain;
-        try { plain = rc4(hexdec(body), miyao); } catch (e) { return null; }
-        let plainText;
-        try { plainText = utf8dec(plain); } catch (e) { return null; }
-        try { return JSON.parse(plainText); } catch (e) { return null; }
+}
+async function discoverHost() {
+    let value = trim(CFG.host);
+    if (/\/appdomain\.txt(?:\?|$)/i.test(value) || !/^https?:\/\/[^/]+\/?$/i.test(value)) {
+        const r = await httpRaw(value, 'GET', null, { 'User-Agent': CFG.ua, 'Accept-Encoding': 'identity' }, 15000);
+        if (r.code === 200 && trim(r.content)) value = trim(r.content);
     }
-    return null;
+    if (!/^https?:\/\//i.test(value)) value = 'http://' + value;
+    host = value.replace(/\/+$/, '');
 }
-
-// ==================== 自举 (azapp2 -> set.php 现拉 pgdz/miyao/rck) ====================
-async function doBootstrap() {
-    if (bootTried) return;
-    bootTried = true;
-    const br = await httpGet(CFG.bootstrapUrl, 10000);
-    if (br.code === 200 && br.content && br.content.trim()) {
-        const host = br.content.trim();
-        rootUrl = (host.indexOf("http") === 0 ? host : "http://" + host).replace(/\/+$/, "");
-    }
-    const sr = await httpGet(rootUrl + CFG.endpoints.set, 10000);
-    if (sr.code !== 200 || !sr.content) return;
-    let resp;
-    try { resp = JSON.parse(sr.content); } catch (e) { return; }
-    let data = (resp && typeof resp === "object" && resp.data) ? resp.data : null;
-    if (!data || typeof data !== "object") data = (resp && typeof resp === "object") ? resp : {};
-    if (data.pgdz) pgdz = String(data.pgdz).replace(/\/+$/, "");
-    if (data.miyao) miyao = String(data.miyao);
-    if (data.rck) rck = String(data.rck);
-    bootOk = !!(data.pgdz && data.miyao);
+function ckEncrypt(text) {
+    // 与 Python 完全一致：原文 -> Base64 -> 再 Base64 -> AES-CBC -> hex 文本 -> Base64。
+    const b64Once = b64enc(utf8enc(text));
+    const b64Twice = b64enc(utf8enc(b64Once));
+    const encrypted = aesCbcEnc(CFG.ckkey, CFG.ckiv, utf8enc(b64Twice));
+    return b64enc(utf8enc(hexenc(encrypted)));
 }
-async function ensureBoot() {
-    if (!bootTried) await doBootstrap();
-}
-
-// ==================== 数据接口 GET ====================
-async function apiGet(path, what) {
-    await ensureBoot();
-    const r = await httpGet(pgdz + path, 15000);
-    if (r.code !== 200) return null;
-    return decodePayload(r.content, what);
-}
-
-// ==================== 分类与筛选 ====================
-async function fetchClasses() {
-    if (classesCache !== null) return classesCache;
-    const data = await apiGet(CFG.endpoints.category, "Category");
-    const classes = [];
-    if (Array.isArray(data)) {
-        for (const item of data) {
-            if (!item || typeof item !== "object") continue;
-            const tid = S(item.type_en).trim();
-            const tname = S(item.type_name).trim();
-            if (!tid) continue;
-            const st = S(item.type_status !== undefined ? item.type_status : "1");
-            if (st !== "1" && st !== "True" && st !== "true") continue;
-            classes.push({ type_id: tid, type_name: tname || tid });
+function skDecrypt(text) {
+    let data = trim(text);
+    if (data.indexOf('FROMSKZZJM') === 0) {
+        try {
+            const encrypted = hexdec(data.substring(10));
+            const plain = aesCbcDec(CFG.key, CFG.iv, encrypted);
+            data = utf8dec(plain);
+        } catch (e) {
+            return null;
         }
     }
-    if (!classes.length) {
-        for (const c of FALLBACK_CLASSES) classes.push({ type_id: c.type_id, type_name: c.type_name });
-    }
-    classesCache = classes;
-    return classes;
+    return data;
 }
-async function fetchFilters() {
-    if (filtersCache !== null) return filtersCache;
-    const data = await apiGet(CFG.endpoints.flitter, "flitter");
-    const filters = {};
-    if (data && typeof data === "object" && !Array.isArray(data)) {
-        for (const tid in data) {
-            const dims = data[tid];
-            if (!Array.isArray(dims)) continue;
-            const groups = [];
-            for (const dim of dims) {
-                if (!dim || typeof dim !== "object") continue;
-                const field = S(dim.field).trim();
-                const name = S(dim.name || field).trim();
-                const values = dim.values || [];
-                if (CFG.filterFields.indexOf(field) < 0 || !Array.isArray(values)) continue;
-                const seen = {};
-                const opts = [{ n: "全部", v: "" }];
-                for (const val of values) {
-                    const v = S(val).trim();
-                    if (!v || seen[v]) continue;
-                    seen[v] = 1;
-                    opts.push({ n: v, v: v });
-                }
-                if (opts.length > 1) groups.push({ key: field, name: name, init: "", value: opts });
+async function api(path, params, retry) {
+    await ensureInit();
+    const url = withQuery(host + path, params || {});
+    const r = await httpRaw(url, 'GET', null, requestHeaders(), 20000);
+    if (r.code !== 200 || !r.content) {
+        if (!retry) {
+            initPromise = null;
+            await ensureInit(true);
+            return api(path, params, true);
+        }
+        return null;
+    }
+    const plain = skDecrypt(r.content);
+    const j = safeJSON(plain, null);
+    if (!j) return null;
+    if ((j.code === 401 || j.code === 403) && !retry) {
+        token = '';
+        initPromise = null;
+        await ensureInit(true);
+        return api(path, params, true);
+    }
+    return j;
+}
+async function ensureInit(force) {
+    if (initPromise && !force) return initPromise;
+    initPromise = (async function () {
+        if (!host || force) await discoverHost();
+        if (!host) return;
+        const payload = {
+            sign: md5Text(CFG.key + CFG.iv),
+            ck: ckEncrypt(host + '##5483##' + Date.now() + '##ckzmbc')
+        };
+        const r = await httpRaw(host + '/get_config', 'POST', JSON.stringify(payload), requestHeaders({
+            'Content-Type': 'application/json',
+            'content-type': 'application/json; charset=utf-8'
+        }), 15000);
+        if (r.code === 200 && r.content) {
+            const plain = skDecrypt(r.content);
+            if (plain) {
+                const j = safeJSON(plain, null);
+                const t = typeof plain === 'string' && plain.charAt(0) !== '{' ? trim(plain, '') : (j && (j.token || j.data && j.data.token));
+                if (t) token = S(t).replace(/^"|"$/g, '');
             }
-            if (groups.length) filters[tid] = groups;
         }
-    }
-    filtersCache = filters;
-    return filters;
-}
-
-// ==================== 列表 / 条目映射 ====================
-function itemToVod(item) {
-    if (!item || typeof item !== "object") return null;
-    const nextlink = S(item.nextlink);
-    const m = IDS_RE.exec(nextlink);
-    const vod_id = m ? m[1] : "";
-    const title = S(item.title).trim();
-    if (!vod_id || !title) return null;
-    let remarks = S(item.state).trim();
-    if (!remarks && item.score) remarks = "评分 " + S(item.score);
-    return {
-        vod_id: vod_id,
-        vod_name: title,
-        vod_pic: S(item.pic),
-        vod_remarks: remarks
-    };
-}
-async function listVideos(tid, pg, extend) {
-    let page = toInt(pg, 1);
-    if (page < 1) page = 1;
-    const params = [];
-    params.push(["class", S(tid)]);
-    if (extend && typeof extend === "object") {
-        for (const field of CFG.filterFields) {
-            const value = extend[field];
-            if (value) params.push([field, S(value)]);
+        const cr = await httpRaw(host + '/app/config', 'GET', null, requestHeaders(), 15000);
+        if (cr.code === 200 && cr.content) {
+            const cfg = safeJSON(skDecrypt(cr.content), null);
+            if (cfg && typeof cfg === 'object') configData = cfg;
         }
-    }
-    params.push(["page", String(page)]);
-    const qs = params.map((p) => jsQuote(p[0]) + "=" + jsQuote(p[1])).join("&");
-    const path = CFG.endpoints.list + "&" + qs;
-    const data = await apiGet(path, "list");
-    if (!data || typeof data !== "object") return [[], 0, 0, page];
-    const videos = [];
-    const arr = data.data || [];
-    for (const item of arr) {
-        const vod = itemToVod(item);
-        if (vod) videos.push(vod);
-    }
-    const pagecount = toInt(data.totalpage, 0);
-    const total = toInt(data.videonum, 0);
-    const curPage = toInt(data.pageindex, page);
-    return [videos, pagecount, total, curPage];
+    })().catch(function () {});
+    return initPromise;
 }
 
-function firstText(value) {
-    if (Array.isArray(value)) value = value.length ? value[0] : "";
-    if (value === null || value === undefined) return "";
-    return String(value).strip ? String(value).trim() : String(value);
-}
-function cleanEpName(name, idx) {
-    let text = S(name).trim().split("$").join(" ").split("#").join(" ");
-    return text || "第" + (idx + 1) + "集";
-}
-
-// ==================== TVBox 接口 ====================
 function init(ext) {
-    try {
-        const options = parseExtend(ext);
-        for (const key of ["root_url", "pgdz", "miyao", "rck"]) {
-            const v = options[key];
-            if (v) {
-                const sv = S(v);
-                if (key === "miyao" || key === "rck") { if (key === "miyao") miyao = sv; else rck = sv; }
-                else {
-                    const cleaned = sv.replace(/\/+$/, "");
-                    if (key === "root_url") rootUrl = cleaned; else pgdz = cleaned;
-                }
-            }
-        }
-        if (options.bootstrap_url) CFG.bootstrapUrl = S(options.bootstrap_url);
-        if (options.client_number !== undefined && options.client_number !== null)
-            CFG.clientApi.client_number = S(options.client_number);
-    } catch (e) {}
-    // 自举在首次请求时惰性执行
+    const opt = parseExtend(ext);
+    if (opt.host) CFG.host = trim(opt.host);
+    if (opt.key) CFG.key = S(opt.key);
+    if (opt.iv) CFG.iv = S(opt.iv);
+    if (opt.ckkey) CFG.ckkey = S(opt.ckkey);
+    if (opt.ckiv) CFG.ckiv = S(opt.ckiv);
+    host = '';
+    token = '';
+    initPromise = null;
+    configData = {};
+    classesCache = null;
+    filtersCache = {};
+    homeCache = { time: 0, list: [] };
 }
 
+// ==================== 分类 / 列表 ====================
+async function fetchClasses() {
+    if (classesCache) return classesCache;
+    const j = await api('/sk-api/type/list');
+    const rows = j && Array.isArray(j.data) ? j.data : [];
+    const list = [];
+    for (const it of rows) {
+        const tid = S(it.type_id);
+        if (!tid) continue;
+        list.push({ type_id: tid, type_name: S(it.type_name) || tid });
+    }
+    classesCache = list;
+    return list;
+}
+async function fetchFilter(tid) {
+    if (filtersCache[tid]) return filtersCache[tid];
+    const j = await api('/sk-api/type/alltypeextend', { typeId: tid });
+    const data = j && j.code === 200 ? j.data : null;
+    const groups = [];
+    if (data && typeof data === 'object') {
+        const maps = [
+            ['class', 'extendtype', '类型'],
+            ['area', 'area', '地区'],
+            ['lang', 'lang', '语言'],
+            ['year', 'year', '年份']
+        ];
+        for (const m of maps) {
+            const raw = trim(data[m[0]]);
+            if (!raw) continue;
+            const opts = [{ n: '全部', v: '' }];
+            const seen = {};
+            for (let value of raw.split(',')) {
+                value = trim(value);
+                if (!value || seen[value]) continue;
+                seen[value] = 1;
+                opts.push({ n: value, v: value });
+            }
+            if (opts.length > 1) groups.push({ key: m[1], name: m[2], init: '', value: opts });
+        }
+    }
+    groups.push({
+        key: 'sort', name: '排序', init: 'updateTime',
+        value: [
+            { n: '最新', v: 'updateTime' },
+            { n: '人气', v: 'hot' },
+            { n: '评分', v: 'score' }
+        ]
+    });
+    filtersCache[tid] = groups;
+    return groups;
+}
+function normalizeVod(it) {
+    if (!it || typeof it !== 'object') return null;
+    const id = S(it.vod_id || it.id);
+    const name = S(it.vod_name || it.name);
+    if (!id || !name) return null;
+    const v = Object.assign({}, it);
+    v.vod_id = id;
+    v.vod_name = name;
+    v.vod_pic = picture(it.vod_pic || it.pic);
+    v.vod_remarks = S(it.vod_remarks || it.remarks);
+    return v;
+}
+function listPage(j, page, limit) {
+    let rows = [];
+    let raw = j && j.data;
+    let total = 0, pagecount = 0;
+    if (Array.isArray(raw)) rows = raw;
+    else if (raw && typeof raw === 'object') {
+        rows = raw.list || raw.data || raw.records || [];
+        total = toInt(raw.total || raw.count, 0);
+        pagecount = toInt(raw.totalpage || raw.pagecount || raw.pages, 0);
+    }
+    const list = [];
+    for (const it of rows) {
+        const v = normalizeVod(it);
+        if (v) list.push(v);
+    }
+    if (!pagecount && list.length >= limit) pagecount = page + 1;
+    return { list, page: toInt(page, 1), pagecount, limit, total };
+}
 async function home(filter) {
-    await ensureBoot();
     const classes = await fetchClasses();
     const result = { class: classes };
     if (filter) {
-        const filters = await fetchFilters();
-        if (filters && Object.keys(filters).length) result.filters = filters;
+        const filters = {};
+        // 串行获取，避免首次启动同时触发多次鉴权；单个失败不影响其他分类。
+        for (const c of classes) {
+            try { filters[c.type_id] = await fetchFilter(c.type_id); } catch (e) {}
+        }
+        result.filters = filters;
     }
-    let videos = [];
     try {
-        const lv = await listVideos("movie", 1, {});
-        videos = lv[0];
-    } catch (e) { videos = []; }
-    result.list = videos.slice(0, 20);
+        if (Date.now() - homeCache.time < 1800000 && homeCache.list.length) result.list = homeCache.list;
+        else {
+            const j = await api('/sk-api/vod/list', {
+                page: 1, limit: 18, type: 'randomlikeindex', typeId: '',
+                area: '', lang: '', year: '', mtype: ''
+            });
+            result.list = listPage(j, 1, 18).list;
+            homeCache = { time: Date.now(), list: result.list };
+        }
+    } catch (e) { result.list = []; }
     return JSON.stringify(result);
 }
-
 async function homeVod() {
-    await ensureBoot();
-    let videos = [];
-    try { const lv = await listVideos("movie", 1, {}); videos = lv[0]; } catch (e) { videos = []; }
-    return JSON.stringify({ list: videos });
-}
-
-async function category(tid, pg, filter, extend) {
-    await ensureBoot();
-    const effectiveExtend = filter ? (extend || {}) : {};
-    let page = toInt(pg, 1);
-    if (page < 1) page = 1;
     try {
-        const lv = await listVideos(S(tid), pg, effectiveExtend);
-        return JSON.stringify({
-            list: lv[0], page: lv[3], pagecount: lv[1],
-            limit: CFG.pageSize, total: lv[2]
+        const j = await api('/sk-api/vod/list', {
+            page: 1, limit: 18, type: 'randomlikeindex',
+            area: '', lang: '', year: '', mtype: ''
         });
-    } catch (e) {
-        return JSON.stringify({ list: [], page: page, pagecount: page, limit: CFG.pageSize, total: 0 });
-    }
+        return JSON.stringify({ list: listPage(j, 1, 18).list });
+    } catch (e) { return JSON.stringify({ list: [] }); }
+}
+async function category(tid, pg, filter, extend) {
+    const page = Math.max(1, toInt(pg, 1));
+    const ex = extend && typeof extend === 'object' ? extend : {};
+    const j = await api('/sk-api/vod/list', {
+        typeId: tid, page, limit: CFG.pageSize,
+        type: ex.sort || 'updateTime', area: ex.area || '', lang: ex.lang || '',
+        year: ex.year || '', mtype: ex.mtype || '', extendtype: ex.extendtype || ex.class || ''
+    });
+    return JSON.stringify(listPage(j, page, CFG.pageSize));
 }
 
+// ==================== 搜索 / 详情 ====================
 async function search(key, quick, pg) {
-    await ensureBoot();
-    const keyword = S(key).trim();
-    if (!keyword) return JSON.stringify({ list: [], page: 1, pagecount: 0, limit: CFG.pageSize, total: 0 });
-    let page = toInt(pg, 1);
-    if (page < 1) page = 1;
-    try {
-        const path = CFG.endpoints.search + "&zm=" + jsQuote(keyword);
-        const data = await apiGet(path, "search");
-        const videos = [];
-        let pagecount = 1, total = 0;
-        if (data && typeof data === "object") {
-            const arr = data.data || [];
-            for (const item of arr) { const vod = itemToVod(item); if (vod) videos.push(vod); }
-            pagecount = toInt(data.totalpage, 1);
-            total = toInt(data.videonum, videos.length);
-        }
-        return JSON.stringify({ list: videos, page: page, pagecount: pagecount, limit: CFG.pageSize, total: total });
-    } catch (e) {
-        return JSON.stringify({ list: [], page: page, pagecount: 1, limit: CFG.pageSize, total: 0 });
-    }
+    const page = Math.max(1, toInt(pg, 1));
+    const keyword = trim(key);
+    if (!keyword) return JSON.stringify({ list: [], page: 1, pagecount: 0, limit: 10, total: 0 });
+    const j = await api('/sk-api/search/pages', {
+        keyword, page, limit: 20, typeId: -1
+    });
+    return JSON.stringify(listPage(j, page, 20));
 }
-
+function normalizeDetail(data, vid) {
+    const v = normalizeVod(data) || { vod_id: vid, vod_name: '' };
+    v.vod_pic = picture(v.vod_pic);
+    if (!v.vod_content) v.vod_content = S(v.vod_blurb);
+    if (!v.vod_remarks) v.vod_remarks = S(v.vod_state);
+    v.vod_play_from = S(v.vod_play_from);
+    v.vod_play_url = S(v.vod_play_url);
+    return v;
+}
 async function detail(ids) {
-    await ensureBoot();
-    const vid = S(Array.isArray(ids) ? ids[0] : ids).trim();
+    const vid = S(Array.isArray(ids) ? ids[0] : ids);
     if (!vid) return JSON.stringify({ list: [] });
-    try {
-        const path = CFG.endpoints.detail + "&ids=" + jsQuote(vid);
-        const data = await apiGet(path, "detail");
-        if (!data || typeof data !== "object") return JSON.stringify({ list: [] });
-        const title = S(data.title).trim();
-        if (!title) return JSON.stringify({ list: [] });
-        // player 表: hex+RC4 全局线路表
-        const playerTable = {};
-        const pf = data.player;
-        if (typeof pf === "string" && pf.trim()) {
-            const rows = decodePayload(pf, "player表");
-            if (Array.isArray(rows)) {
-                for (const row of rows) {
-                    if (row && typeof row === "object" && row.from) {
-                        const f = S(row.from);
-                        playerTable[f] = S(row.show || row.from);
-                        playerMap[f] = playerTable[f];
-                    }
-                }
-            }
-        }
-        let videolist = data.videolist;
-        if (!videolist || typeof videolist !== "object") videolist = {};
-        // 线路顺序: player 表下发顺序优先, 其余按 videolist 原序
-        const orderedFroms = [];
-        for (const f in playerTable) if (videolist[f] !== undefined) orderedFroms.push(f);
-        for (const f in videolist) if (orderedFroms.indexOf(f) < 0) orderedFroms.push(f);
-        const playFromParts = [];
-        const playUrlParts = [];
-        for (const fromCode of orderedFroms) {
-            const episodes = videolist[fromCode];
-            if (!Array.isArray(episodes)) continue;
-            const epParts = [];
-            for (let idx = 0; idx < episodes.length; idx++) {
-                const ep = episodes[idx];
-                if (!ep || typeof ep !== "object") continue;
-                const rawUrl = S(ep.url).trim();
-                if (!rawUrl) continue;
-                const epName = cleanEpName(ep.title, idx);
-                const payload = { u: rawUrl, n: title, t: epName, f: fromCode };
-                const playId = b64urlEnc(utf8enc(JSON.stringify(payload)));
-                epParts.push(epName + "$" + playId);
-            }
-            if (!epParts.length) continue;
-            const show = playerTable[fromCode] || playerMap[fromCode] || fromCode;
-            playFromParts.push(S(show).split("$").join(" ").split("#").join(" "));
-            playUrlParts.push(epParts.join("#"));
-        }
-        let remarks = "";
-        if (data.cur_episode) remarks = "共" + S(data.cur_episode) + "集";
-        const vod = {
-            vod_id: vid,
-            vod_name: title,
-            vod_pic: S(data.img_url),
-            vod_year: S(data.pubtime),
-            vod_area: firstText(data.area),
-            vod_actor: firstText(data.actor),
-            vod_director: firstText(data.director),
-            vod_type: firstText(data.type),
-            vod_content:'【琉🔹芸❤广告勿信👉剧情】📢'+ S(data.intro || data.trunk),
-            vod_remarks: remarks,
-            vod_play_from: playFromParts.join("$$$"),
-            vod_play_url: playUrlParts.join("$$$")
-        };
-        return JSON.stringify({ list: [vod] });
-    } catch (e) {
-        return JSON.stringify({ list: [] });
-    }
+    const j = await api('/sk-api/vod/one', { vodId: vid });
+    if (!j || !j.data) return JSON.stringify({ list: [] });
+    return JSON.stringify({ list: [normalizeDetail(j.data, vid)] });
 }
 
 // ==================== 播放 ====================
-async function resolvePlayUrl(rawToken, videoName, epTitle, timeout) {
-    const api = CFG.clientApi;
-    const series = javaUrlEncode(videoName + "-" + epTitle);
-    const signPlain = "&account=" + api.account + "&password=" + api.password
-        + "&series=" + series + "&edition=" + api.edition;
-    if (!rck) return ["", "", "缺 rck (自举失败且无兜底), 无法签名"];
-    const key = hexenc(rc4(utf8enc(signPlain), rck));
-    const path = "/Client" + api.client_number + "/?url=" + jsQuote(rawToken);
-    const url = rootUrl + path;
-    const r = await httpForm(url, { app: api.app, key: key }, timeout);
-    if (r.code !== 200) return ["", "", "Client 解析 HTTP " + r.code];
-    const resp = decodePayload(r.content, "Client响应");
-    if (!resp || typeof resp !== "object") return ["", "", "Client 响应解码失败"];
-    if (S(resp.code) !== "200") return ["", "", "Client 业务码 " + S(resp.code) + ": " + S(resp.msg || "")];
-    const playUrl = S(resp.url).trim();
-    if (playUrl.indexOf("http") !== 0) return ["", "", "Client 未返回 http 播放地址"];
-    const userAgent = S(resp.UserAgent).trim();
-    return [playUrl, userAgent, ""];
+function isOfficialPage(id) {
+    return /(?:www\.iqiyi|v\.qq|v\.youku|www\.mgtv|www\.bilibili)\.com/i.test(id);
 }
-
 async function play(flag, id, vipFlags) {
-    let isVip = false;
-    if (Array.isArray(vipFlags)) {
-        for (const x of vipFlags) { if (x) { isVip = true; break; } }
+    let playId = trim(id);
+    if (!playId) return JSON.stringify({ parse: 0, jx: 0, url: '', header: {} });
+    let url = '';
+    let jx = 0;
+    // 严格按 skapp.py：direct_link 中只有以 http 开头的规则才视为免解析直链；
+    // .m3u8/.mp4 等后缀规则本身不是 http，因此仍走 skjson。
+    const directLinks = Array.isArray(configData.direct_link) ? configData.direct_link : [];
+    const directJsonLinks = Array.isArray(configData.direct_json_link) ? configData.direct_json_link : [];
+    let directLink = 0, directJson = 0;
+    for (const marker of directJsonLinks) if (marker && playId.indexOf(S(marker)) >= 0) directJson = 1;
+    for (const marker of directLinks) {
+        const value = S(marker);
+        if (value.indexOf('http') === 0 && playId.indexOf(value) >= 0) directLink = 1;
     }
-    const timeout = isVip ? 30000 : 20000;
-    let rawToken = "", videoName = "", epTitle = "";
-    const playId = S(id).trim();
-    if (playId) {
+    if (directJson || !directLink || !/^https?:\/\//i.test(playId)) {
         try {
-            const payload = JSON.parse(utf8dec(b64urlDec(playId)));
-            if (payload && typeof payload === "object") {
-                rawToken = S(payload.u);
-                videoName = S(payload.n);
-                epTitle = S(payload.t);
-            }
-        } catch (e) {
-            rawToken = playId;
-        }
+            const j = await api('/sk-api/vod/skjson', { url: playId, skjsonindex: 0 });
+            const data = j && j.data;
+            const candidate = data && (data.url || data.playUrl || data.play_url);
+            if (candidate && /^https?:\/\//i.test(trim(candidate))) url = trim(candidate);
+        } catch (e) {}
     }
-    const empty = { parse: 0, jx: 0, playUrl: "", url: "", header: {} };
-    if (!rawToken) return JSON.stringify(empty);
-    if (rawToken.indexOf("http") === 0) {
-        return JSON.stringify({ parse: 0, jx: 0, playUrl: "", url: rawToken, header: {} });
+    if (!url) {
+        url = playId;
+        if (isOfficialPage(url)) jx = 1;
     }
-    await ensureBoot();
-    const resolved = await resolvePlayUrl(rawToken, videoName, epTitle, timeout);
-    const playUrl = resolved[0], userAgent = resolved[1];
-    if (!playUrl) return JSON.stringify(empty);
-    const result = {
-        parse: 0, jx: 0, playUrl: "",
-        url: playUrl,
-        header: { "User-Agent": userAgent || CFG.ua }
-    };
-    if (playUrl.toLowerCase().indexOf(".m3u8") >= 0) result.format = "application/x-mpegURL";
-    return JSON.stringify(result);
+    return JSON.stringify({
+        jx, parse: 0, playUrl: '', url,
+        header: { 'User-Agent': CFG.mediaUa }
+    });
 }
 
-const __api = { init: init, home: home, homeVod: homeVod, category: category, detail: detail, play: play, search: search };
-export function __jsEvalReturn() { return __api; }
-export default __api;
+const spider = {
+    init, home, homeVod, category, detail, search, play
+};
+export function __jsEvalReturn() { return spider; }
+export default spider;

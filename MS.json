@@ -401,7 +401,7 @@
 },
 {
     "key": "dr_优酷",
-    "name": "🧲┃优酷┃官源",
+    "name": "💢┃优酷┃官源",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
     "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/优酷.js"

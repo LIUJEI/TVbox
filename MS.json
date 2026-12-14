@@ -14,10 +14,10 @@
     "indexs": 0
 },
 {
-    "key": "csp_",
-    "name": "🎬┣新片┫预告",
+    "key": "csp_Dszb",
+    "name": "🎬┣电视┫直播",
     "type": 3,
-    "api": "",
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/glzb.js",
     "indexs": 0
 },
 {

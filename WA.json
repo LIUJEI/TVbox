@@ -25,14 +25,14 @@
     "key": "WexAiGuLu",
     "name": "🍩┃咕噜┃秒播",
     "type": 3,
-    "api": "csp_Guard",
+    "api": "csp_GuLu",
     "indexs": 0
 },
 {
     "key": "WexAiPingGuo",
     "name": "💥┃苹果┃秒播",
     "type": 3,
-    "api": "csp_WexAiPingGuoGuard",
+    "api": "csp_PingGuo",
     "indexs": 0
 },
 {

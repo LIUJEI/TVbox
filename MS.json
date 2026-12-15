@@ -1,6 +1,6 @@
 {
   /*-----------------------JAR包接口&壁纸接口(可替换)-----------------------*/
-    "spider": "https://gitee.com/lyun_1_0/TS/raw/main/MS.jar;md5;170A406C6D3099E337E4529BCA7E3E0B",
+    "spider": "https://gitee.com/lyun_1_0/TS/raw/main/JAR/MS.jar;md5;B48AB3A839E147E5468B3794AA23E28F",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
   "logo": "https://pic7.fukit.cn/autoupload/gE6Y0Af2tjXBCNig6CtNDI12_FRYNb81z6UPhMWD8iI/20251224/dJkT/1080X1080/logo.jpg/webp",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
@@ -164,106 +164,6 @@
     "api": "csp_BiliYS",
     "ext": {"cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"}
 },
-{
-      "name": "📦┃师兄┃APP",
-      "key": "AppV7Dsx",
-      "type": 3,
-      "api": "csp_AppV7",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "AppV7Dsx"
-    },
-    {
-      "name": "📦┃浮舟┃APP",
-      "key": "AppV7Fz",
-      "type": 3,
-      "api": "csp_AppV7Amns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "AppV7Fz"
-    },
-    {
-      "name": "📦┃星野┃APP",
-      "key": "AppV7Xy",
-      "type": 3,
-      "api": "csp_AppV7",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "AppV7Xy"
-    },
-    {
-      "name": "📦┃织锦┃APP",
-      "key": "AppV7Zjdr",
-      "type": 3,
-      "api": "csp_AppV7",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "AppV7Zjdr"
-    },
-    {
-      "name": "📦┃玄珠┃APP",
-      "key": "AppV7Xyz",
-      "type": 3,
-      "api": "csp_AppV7",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "AppV7Xyz"
-    },
-    {
-      "name": "📦┃衔梦┃APP",
-      "key": "AppV7Xnm",
-      "type": 3,
-      "api": "csp_AppV7",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "AppV7Xnm"
-    },
-    {
-      "name": "📦┃鸣泉┃APP",
-      "key": "AppV7Mtq",
-      "type": 3,
-      "api": "csp_AppV7",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "AppV7Mtq"
-    },
-    {
-      "name": "📦┃琳琅┃APP",
-      "key": "AppV7Llq",
-      "type": 3,
-      "api": "csp_AppV7",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "AppV7Llq"
-    },
-    {
-      "name": "📦┃衔石┃APP",
-      "key": "AppV7Xsz",
-      "type": 3,
-      "api": "csp_AppV7",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "AppV7Xsz"
-    },
-    {
-      "name": "📦┃星海┃APP",
-      "key": "AppV7Xhr",
-      "type": 3,
-      "api": "csp_AppV7",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "AppV7Xhr"
-    },
 {
     "key": "csp_南瓜视频",
     "name": "🎃┃南瓜┃APP",

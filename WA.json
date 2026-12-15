@@ -134,6 +134,13 @@
     "ext": "AppV7Xhr"
 },
 {
+    "name": "🔆┃热播┃秒播",
+    "key": "Rbys",
+    "type": 3,
+    "api": "csp_RbysAmns",
+    "ext": "Rbys"
+},
+{
     "name": "🔆┃韩剧┃秒播",
     "key": "Hxq",
     "type": 3,
@@ -162,6 +169,27 @@
     "ext": "NewGrV2"
 },
 {
+    "name": "🔆┃雪梨┃秒播",
+    "key": "AppPtbXpguo",
+    "type": 3,
+    "api": "csp_AppPtbAmns",
+    "ext": "Xpguo"
+},
+{
+    "name": "🔆┃杜北┃秒播",
+    "key": "Dubk",
+    "type": 3,
+    "api": "csp_DubkAmns",
+    "ext": "Dubk"
+},
+{
+    "name": "🔆┃荐片┃秒播",
+    "key": "JPian",
+    "type": 3,
+    "api": "csp_JPianAmns",
+    "ext": "JPian"
+},
+{
     "name": "🔆┃厂长┃蓝光",
     "key": "Czzy",
     "type": 3,
@@ -176,27 +204,6 @@
     "ext": "Libvio"
 },
 {
-    "name": "🔆┃雪梨┃快速",
-    "key": "AppPtbXpguo",
-    "type": 3,
-    "api": "csp_AppPtbAmns",
-    "ext": "Xpguo"
-},
-{
-    "name": "🔆┃杜北┃快速",
-    "key": "Dubk",
-    "type": 3,
-    "api": "csp_DubkAmns",
-    "ext": "Dubk"
-},
-{
-    "name": "🔆┃荐片┃快速",
-    "key": "JPian",
-    "type": 3,
-    "api": "csp_JPianAmns",
-    "ext": "JPian"
-},
-{
     "name": "🔆┃爱看┃采集",
     "key": "AiBot",
     "type": 3,
@@ -209,13 +216,6 @@
     "type": 3,
     "api": "csp_AiGuaAmns",
     "indexs": 0
-},
-{
-    "name": "🔆┃热播┃快速",
-    "key": "Rbys",
-    "type": 3,
-    "api": "csp_RbysAmns",
-    "ext": "Rbys"
 },
 {
     "name": "♨️┃嗷嗚┃短剧",

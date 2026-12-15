@@ -22,13 +22,6 @@
     "ext": "Y360"
 },
 {
-    "key": "WexAiGuLu",
-    "name": "🍩┃咕噜┃秒播",
-    "type": 3,
-    "api": "csp_GuLu",
-    "indexs": 0
-},
-{
     "key": "WexAiPingGuo",
     "name": "🍏┃苹果┃秒播",
     "type": 3,
@@ -36,28 +29,35 @@
     "indexs": 0
 },
 {
-    "key": "下饭",
-    "name": "🍘┃下饭┃秒播",
-    "type": 3,
-    "api": "csp_XiaFan",
-    "indexs": 0
-},
-{
-    "name": "🔥┃经典┃推荐",
+    "name": "🔥┃欣欣┃秒播",
     "key": "Xxxg",
     "type": 3,
     "api": "csp_XxxgAmns",
     "ext": "Xxxg"
 },
 {
-    "name": "🍿┃橘汁┃4 K",
+    "key": "WexAiGuLu",
+    "name": "🍩┃咕噜┃4K",
+    "type": 3,
+    "api": "csp_GuLu",
+    "indexs": 0
+},
+{
+    "key": "下饭",
+    "name": "🍘┃下饭┃4K",
+    "type": 3,
+    "api": "csp_XiaFan",
+    "indexs": 0
+},
+{
+    "name": "🍿┃橘汁┃4K",
     "key": "AppPtbJuzhi",
     "type": 3,
     "api": "csp_AppPtbAmns",
     "ext": "Juzhi"
 },
 {
-    "name": "🍿┃梦栖┃4 K",
+    "name": "🍿┃梦栖┃4K",
     "key": "AppMq",
     "type": 3,
     "api": "csp_AppMqAmns",

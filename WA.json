@@ -22,6 +22,20 @@
     "ext": "Y360"
 },
 {
+    "key": "WexAiGuLu",
+    "name": "🍩┃咕噜┃秒播",
+    "type": 3,
+    "api": "csp_Guard",
+    "indexs": 0
+},
+{
+    "key": "WexAiPingGuo",
+    "name": "💥┃苹果┃秒播",
+    "type": 3,
+    "api": "csp_WexAiPingGuoGuard",
+    "indexs": 0
+},
+{
     "name": "🔥┃经典┃推荐",
     "key": "Xxxg",
     "type": 3,

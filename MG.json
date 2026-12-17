@@ -507,140 +507,140 @@
     "name": "🆑┃低端┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/低端影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/低端.php"
 },
 {
     "key": "BPQ_爱意影视",
     "name": "🆑┃爱意┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/爱意影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/爱意.php"
 },
 {
     "key": "BPQ_兄师影视",
     "name": "🆑┃兄师┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/兄师影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/兄师.php"
 },
 {
     "key": "BPQ_壹帆影视",
     "name": "🆑┃壹帆┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/壹帆影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/壹帆.php"
 },
 {
     "key": "BPQ_皮皮影视",
     "name": "🆑┃皮皮┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/皮皮影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/皮皮.php"
 },
 {
-    "key": "BPQ_观威影视",
-    "name": "🆑┃观威┃影院",
+    "key": "BPQ_观影影视",
+    "name": "🆑┃观影┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/观威影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/观影.php"
 },
 {
     "key": "BPQ_飞鱼影视",
     "name": "🆑┃飞鱼┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/飞鱼影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/飞鱼.php"
 },
 {
     "key": "BPQ_琪琪影视",
     "name": "🆑┃琪琪┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/琪琪影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/琪琪.php"
 },
 {
     "key": "BPQ_蜂鸟影视",
     "name": "🆑┃蜂鸟┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/蜂鸟影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/蜂鸟.php"
 },
 {
     "key": "BPQ_清高影视",
     "name": "🆑┃清高┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/清高影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/清高.php"
 },
 {
     "key": "BPQ_奇游影视",
     "name": "🆑┃奇游┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/奇游影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/奇游.php"
 },
 {
     "key": "BPQ_蘑菇影视",
     "name": "🆑┃蘑菇┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/蘑菇影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/蘑菇.php"
 },
 {
     "key": "BPQ_篮筐影视",
     "name": "🆑┃篮筐┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/篮筐影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/篮筐.php"
 },
 {
-    "key": "BPQ_集子的得到",
+    "key": "BPQ_飞马",
     "name": "🆑┃飞马┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/飞马影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/飞马.php"
 },
 {
-    "key": "BPQ_00光风",
+    "key": "BPQ_光棍",
     "name": "🆑┃光棍┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/光棍影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/光棍.php"
 },
 {
     "key": "BPQ_全视影视",
     "name": "🆑┃全视┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/全视影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/全视.php"
 },
 {
     "key": "BPQ_水牛影视",
     "name": "🆑┃水牛┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/水牛影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/水牛.php"
 },
 {
     "key": "BPQ_线卡影视",
     "name": "🆑┃线卡┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/线卡影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/线卡.php"
 },
 {
     "key": "BPQ_番茄",
     "name": "🆑┃番茄┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/番茄影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/番茄.php"
 },
 {
     "key": "BPQ_快剧屋",
     "name": "🆑┃快剧┃影院",
     "type": 3,
     "api": "csp_XBPQ",
-    "ext": "http://xn--oev29b.top/files/json/快剧影视.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/快剧.php"
 },
 {
     "key": "csp_kxyy",

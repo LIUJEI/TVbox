@@ -647,56 +647,56 @@
     "name": "🆑┃开心┃影院",
     "type": 3,
     "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/kxyy.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/开心.php"
 },
 {
     "key": "csp_yxxq35",
     "name": "🆑┃映像┃星球",
     "type": 3,
     "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/yxxq35.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/映像.php"
 },
 {
     "key": "csp_dmyy13",
     "name": "🆑┃大米┃星球",
     "type": 3,
     "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/dmyy13.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/大米.php"
 },
 {
     "key": "csp_sdzemu",
     "name": "🆑┃努努┃影院",
     "type": 3,
     "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/sdzemu.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/努努.php"
 },
 {
     "key": "csp_555k64",
     "name": "🆑┃三五┃电影",
     "type": 3,
     "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/555k64.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/三五.php"
 },
 {
     "key": "csp_77dpw",
     "name": "🆑┃66大┃片网",
     "type": 3,
     "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/77dpw.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/66大片.php"
 },
 {
     "key": "csp_bttwo",
     "name": "🆑┃两个┃影院",
     "type": 3,
     "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/bttwo.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/两个.php"
 },
 {
     "key": "csp_kpkuang",
     "name": "🆑┃看片┃狂人",
     "type": 3,
     "api": "csp_Webys",
-    "ext": "http://box.iqinu.com/json/rule/kpkuang.json"
+    "ext": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XYQ/看片.php"
 },
 {
     "key":"爬虫影视",

@@ -496,11 +496,6 @@
     "url": "https://jx.yparse.com/index.php?url="
 },
 {
-    "name": "观潮",
-    "type": 1,
-    "url": "http://zxy-th1.jsszks.dpdns.org:8090/?url="
-},
-{
     "name": "云解",
     "type": 0,
     "url": "https://yparse.ik9.cc/index.php?url="
@@ -541,15 +536,20 @@
     "url": "https://www.playm3u8.cn/jiexi.php?url="
 },
 {
-    "name": "腾讯",
-    "type": 1,
-    "url": "http://zq0143yimmi.xian.zxtongshuo.cn/qq.php?url="
-}, 
-{
     "name": "虾米",
     "type": 1,
     "url": "http://8.134.205.252:39466/ceshi/qianyi.php?key=rkd&url="
 },
+{
+    "name": "观潮",
+    "type": 1,
+    "url": "http://zxy-th1.jsszks.dpdns.org:8090/?url="
+},
+{
+    "name": "腾讯",
+    "type": 1,
+    "url": "http://zq0143yimmi.xian.zxtongshuo.cn/qq.php?url="
+}, 
 {
     "name":"云播",
     "type":0,

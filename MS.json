@@ -491,14 +491,19 @@
 ],
 "parses": [	
 {
-    "name": "虾米",
-    "type": 1,
-    "url": "http://8.134.205.252:39466/ceshi/qianyi.php?key=rkd&url="
+    "name": "淘片",
+    "type": 0,
+    "url": "https://jx.yparse.com/index.php?url="
 },
 {
     "name": "观潮",
     "type": 1,
     "url": "http://zxy-th1.jsszks.dpdns.org:8090/?url="
+},
+{
+    "name": "云解",
+    "type": 0,
+    "url": "https://yparse.ik9.cc/index.php?url="
 },
 {
     "name": "闪电",
@@ -510,16 +515,6 @@
     "type":0,
     "url":"https://www.8090g.cn/jiexi/?url="
 },   
-{
-    "name": "云解",
-    "type": 0,
-    "url": "https://yparse.ik9.cc/index.php?url="
-},
-{
-    "name": "淘片",
-    "type": 0,
-    "url": "https://jx.yparse.com/index.php?url="
-},
 {
     "name": "七七",
     "type": 0,
@@ -550,6 +545,11 @@
     "type": 1,
     "url": "http://zq0143yimmi.xian.zxtongshuo.cn/qq.php?url="
 }, 
+{
+    "name": "虾米",
+    "type": 1,
+    "url": "http://8.134.205.252:39466/ceshi/qianyi.php?key=rkd&url="
+},
 {
     "name":"云播",
     "type":0,

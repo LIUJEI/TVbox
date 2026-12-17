@@ -35,6 +35,18 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/魔盒.js"
 },
 {
+    "key": "dr_小鹿快看",
+    "name": "🈚┃小鹿┃影視",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/小鹿.js"
+},
+{
+    "key": "dr_半日",
+    "name": "🆚┃半日┃秒播",
+    "type": 3,
+    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/半日.js"
+},
+{
     "key": "dr_热播",
     "name": "🆚┃热播┃影視",
     "type": 3,
@@ -63,12 +75,6 @@
     "name": "🆚┃八戒┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/八戒.js"
-},
-{
-    "key": "dr_小鹿快看",
-    "name": "🈚┃小鹿┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/小鹿.js"
 },
 {
     "key": "dr_河豚",
@@ -117,12 +123,6 @@
    "name": "🆚┃咖啡┃秒播",
    "type": 3,
    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/咖咖.js"
-},
-{
-    "key": "dr_半日",
-    "name": "🆚┃半日┃秒播",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/半日.js"
 },
 {
     "key": "dr_追剧影视",

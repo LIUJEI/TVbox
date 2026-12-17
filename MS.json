@@ -491,6 +491,12 @@
 ],
 "parses": [	
 {
+    "name":"云播",
+    "type":0,
+    "url":"https://jx.aidouer.net/?url=",
+    "ext":{"referer":"https://jiejie.uk/"}
+},
+{
     "name": "淘片",
     "type": 0,
     "url": "https://jx.yparse.com/index.php?url="
@@ -546,10 +552,9 @@
     "url": "http://zxy-th1.jsszks.dpdns.org:8090/?url="
 },
 {
-    "name":"云播",
-    "type":0,
-    "url":"https://jx.aidouer.net/?url=",
-    "ext":{"referer":"https://jiejie.uk/"}
+    "name": "腾讯",
+    "type": 1,
+    "url": "http://zq0143yimmi.xian.zxtongshuo.cn/qq.php?url="
 }],
 	
 "flags":["youku","qq","QQ","iqiyi","qiyi","letv","sohu","pptv","PPTV","mgtv","wasu","bilibili","m1905","seven","m78","mtv","sjs","dbs","yds","HNB","JL4K"],

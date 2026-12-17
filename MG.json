@@ -59,12 +59,6 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/搜剧AI.js"
 },
 {
-    "key": "dr_师兄",
-    "name": "🆚┃师兄┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/师兄.js"
-},
-{
     "key": "dr_星辰AI",
     "name": "🆚┃星辰┃影視",
     "type": 3,
@@ -197,12 +191,6 @@
     "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/蚂蚁.js"
 },
 {
-    "key": "可视影视",
-    "name": "🆚┃可视┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/可视.js"
-},
-{
     "key": "dr_农民影视",
     "name": "🆚┃农民┃影視",
     "type": 3,
@@ -210,7 +198,7 @@
 },
 {
     "key": "dr_极速",
-    "name": "🆚┃极速┃影視 ",
+    "name": "🆚┃蜜蜂┃影視 ",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/极速.js"
 },
@@ -287,22 +275,10 @@
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/米诺.js"
 },
 {
-    "key": "dr_dongpian",
-    "name": "🆚┃懂片┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/懂片.js"
-},
-{
     "key": "dr_鬼片",
     "name": "🆚┃外剧┃影視",
     "type": 3,
     "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/鬼片.js"
-},
-{
-    "key": "dr_苹果",
-    "name": "🆚┃苹果┃影視",
-    "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YS/苹果.js"
 },
 {
     "key": "dr_华谊",

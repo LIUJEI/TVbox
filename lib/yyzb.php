@@ -1,6 +1,6 @@
-2026/12/20 00:16更新,#genre#
-更新时间,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
+
 🇨🇳魔盒公告🇨🇳,#genre#
+更新时间2026/12/20 00:16,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
 更新公告：看心情,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 凤凰香港,http://bobohome.ignorelist.com:20247/fengshows?id=3.m3u8
 寰宇新闻,http://128.14.206.166/pull-f5.flive.douyincdn.com/live/hyxw.flv

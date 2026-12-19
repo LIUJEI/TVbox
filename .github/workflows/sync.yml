@@ -52,11 +52,8 @@ jobs:
       need: ${{ steps.compare.outputs.need }}
     steps:
       - id: compare
-        env:
-          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
         run: |
-          AUTH=$(printf 'cnb:%s' "$CNB_TOKEN" | base64 -w0)
-          CNB=$(git -c http.extraHeader="Authorization: Basic $AUTH" ls-remote "$CNB_REPO" refs/heads/main | cut -f1)
+          CNB=$(git ls-remote "$CNB_REPO" refs/heads/main | cut -f1)
           GH=$(git ls-remote "https://github.com/${{ github.repository }}.git" refs/heads/main | cut -f1)
           echo "cnb.cool : $CNB"
           echo "github   : $GH"

@@ -862,9 +862,7 @@
     "name": "📺魔盒💓直播",
     "type":0,
     "url":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/yyzb.php",
-    "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
-    "logo":"https://gongdian.top/tv/taibiao/{name}.png",
-    "playerType":2,
-    "timeout":10
+    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+    "logo": "https://www.cttv.vip/ys/images/{name}.png"
 }],
 "ads": ["wan.51img1.com","iqiyi.hbuioo.com","vip.ffzyad.com"]}

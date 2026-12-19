@@ -1,0 +1,5 @@
+branch:
+  - buttons:
+      - name: 立即刷新咪咕token
+        description: 立即重新获取 lib/yyzb.txt 中「📡咪咕頻道」的咪咕播放地址并提交
+        event: web_trigger_refresh_migu

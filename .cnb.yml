@@ -1,5 +1,5 @@
 main:
-  # 每小时 10 分自动刷新 lib/yyzb.php：「📡IPV6频道」线路 +「📡咪咕頻道」token
+  # 每小时 10 分刷新频道数据：「📡IPV6频道」线路 +「📡咪咕頻道」token
   "crontab: 10 * * * *": &refresh_channels
     - name: refresh-channels
       docker:
@@ -25,5 +25,36 @@ main:
             git -c http.extraHeader="Authorization: Basic $AUTH" fetch "$CNB_REPO_URL_HTTPS" main
             git merge --no-edit -X ours FETCH_HEAD || true
             git -c http.extraHeader="Authorization: Basic $AUTH" push "$CNB_REPO_URL_HTTPS" "HEAD:main" -o ci.skip
+
+  # 每 10 分钟把 cnb 的提交镜像到 GitHub（需要仓库环境变量 GITHUB_TOKEN）
+  "crontab: */10 * * * *": &mirror_to_github
+    - name: mirror-to-github
+      docker:
+        image: python:3.12
+      stages:
+        - name: 同步到 GitHub
+          script: |
+            set -e
+            if [ -z "$GITHUB_TOKEN" ]; then
+              echo "未配置环境变量 GITHUB_TOKEN，跳过 GitHub 同步"
+              exit 0
+            fi
+            GH=https://github.com/LIUJEI/TVbox.git
+            AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 | tr -d '\n')
+            if ! git -c http.extraHeader="Authorization: Basic $AUTH" fetch --no-tags "$GH" main:refs/remotes/gh/main 2>/dev/null; then
+              echo "GitHub 仓库为空或不可访问，直接推送当前分支"
+            fi
+            if git rev-parse -q --verify refs/remotes/gh/main >/dev/null && git diff --quiet HEAD refs/remotes/gh/main; then
+              echo "两边内容一致，无需同步"
+              exit 0
+            fi
+            git config user.name "TVBox-Auto-Update"
+            git config user.email "auto-update@cnb.cool"
+            if git rev-parse -q --verify refs/remotes/gh/main >/dev/null; then
+              git merge-base --is-ancestor refs/remotes/gh/main HEAD || git merge --no-edit -X ours refs/remotes/gh/main
+            fi
+            git -c http.extraHeader="Authorization: Basic $AUTH" push "$GH" "HEAD:main"
+            echo "✅ 已同步到 GitHub"
+
   # 分支详情页「立即刷新频道数据」按钮手动触发
   web_trigger_refresh_channels: *refresh_channels

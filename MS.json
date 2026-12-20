@@ -1,6 +1,6 @@
 {
   /*-----------------------JAR包接口&壁纸接口(可替换)-----------------------*/
-    "spider": "https://gitee.com/lyun_1_0/TS/raw/main/JAR/MS.jar;md5;B48AB3A839E147E5468B3794AA23E28F",
+    "spider": "./JAR/MS.jar;md5;B48AB3A839E147E5468B3794AA23E28F",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
   "logo": "https://pic7.fukit.cn/autoupload/gE6Y0Af2tjXBCNig6CtNDI12_FRYNb81z6UPhMWD8iI/20251224/dJkT/1080X1080/logo.jpg/webp",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
@@ -17,7 +17,7 @@
     "key": "csp_Dszb",
     "name": "🎬┣电视┫直播",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/glzb.js",
+    "api": "./lib/glzb.js",
     "indexs": 0
 },
 {
@@ -368,7 +368,7 @@
     "key": "小酷短剧",
     "name": "♨️┃短劇┃小酷",
     "type": 3,
-    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/小酷.js",
+    "api": "./du/小酷.js",
     "genre": "shortdrama"
 },
 {
@@ -377,14 +377,14 @@
     "type": 3,
     "api": "csp_Bili",
     "ext": {
-    "json": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/音乐.json",
+    "json": "./lib/音乐.json",
     "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"}
 },
 {
     "key": "csp_Kugouyy",
     "name": "🎸┃酷狗┃音乐",
     "type":3,
-    "api":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/酷狗.js",
+    "api":"./YY/酷狗.js",
     "changeable":0
 },
 {
@@ -449,35 +449,35 @@
     "key": "dr_腾云驾雾",
     "name": "🐧┃腾讯┃官源",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/腾云.js"
+    "api": "./lib/drpy2.min.js",
+    "ext": "./YY/腾云.js"
 },
 {
     "key": "dr_奇珍异兽",
     "name": "🧃┃奇艺┃官源",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/奇珍.js"
+    "api": "./lib/drpy2.min.js",
+    "ext": "./YY/奇珍.js"
 },
 {
     "key": "dr_百忙无果",
     "name": "🥭┃芒果┃官源",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/百忙.js"
+    "api": "./lib/drpy2.min.js",
+    "ext": "./YY/百忙.js"
 },
 {
     "key": "dr_优酷",
     "name": "💢┃优酷┃官源",
     "type": 3,
-    "api": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/drpy2.min.js",
-    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/YY/优酷.js"
+    "api": "./lib/drpy2.min.js",
+    "ext": "./YY/优酷.js"
 },
 {
     "key": "liuliys",
     "name": "🇨🇳┣☪琉✿璃┫专用",
     "type": 3,
-    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/TS/琉璃.js",
+    "api": "./YS/魔盒.js",
     "indexs": 0
 },
 {
@@ -485,8 +485,8 @@
     "name": "🇨🇳┣☪公✿告┫信息",
     "type": 3,
     "api": "csp_Notice",
-    "jar": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/liuli.php",
-    "ext": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/公告.php"
+    "jar": "./lib/liuli.php",
+    "ext": "./lib/公告.php"
 }
 ],
 "parses": [	

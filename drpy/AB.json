@@ -1,8 +1,8 @@
 {
 "urls": [
-{"name": "🚸《自用》","url": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/MS.json"},
-{"name": "🚸《魔盒》","url": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/MG.json"},
-{"name": "🚸《嗷呜》","url": "https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/WA.json"},
-{"name": "🚸《饭佬》","url": "http://www.饭太硬.cc/tv"}
+{"name": "🚸《魔盒》","url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TVbox/main/MG.json"},
+{"name": "🚸《自用》","url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TVbox/main/MS.json"},
+{"name": "🚸《嗷呜》","url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TVbox/main/WA.json"},
+{"name": "🚸《休闲》","url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TVbox/main/MX.json"}
 ]
 }

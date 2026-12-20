@@ -21,6 +21,9 @@ main:
             git add lib/yyzb.php
             git commit -m "自动刷新频道数据 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
             AUTH=$(printf "cnb:%s" "$CNB_TOKEN" | base64 | tr -d '\n')
+            # 推送前先合入远端新提交，避免被 GitHub 侧的提交挡住
+            git -c http.extraHeader="Authorization: Basic $AUTH" fetch "$CNB_REPO_URL_HTTPS" main
+            git merge --no-edit -X ours FETCH_HEAD || true
             git -c http.extraHeader="Authorization: Basic $AUTH" push "$CNB_REPO_URL_HTTPS" "HEAD:main" -o ci.skip
   # 分支详情页「立即刷新频道数据」按钮手动触发
   web_trigger_refresh_channels: *refresh_channels

@@ -37,11 +37,28 @@ jobs:
         env:
           CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
         run: |
+          set -e
           AUTH=$(printf 'cnb:%s' "$CNB_TOKEN" | base64 -w0)
-          if git -c http.extraHeader="Authorization: Basic $AUTH" push "$CNB_REPO" HEAD:main -o ci.skip; then
+          push_cnb() { git -c http.extraHeader="Authorization: Basic $AUTH" push "$CNB_REPO" HEAD:main -o ci.skip; }
+
+          if push_cnb; then
             echo "✅ 已推送到 cnb.cool"
+            exit 0
+          fi
+
+          echo "cnb.cool 上有更新的提交（例如自动刷新任务），先合并再重试"
+          git config user.name "cnb-sync-bot"
+          git config user.email "cnb-sync-bot@users.noreply.github.com"
+          git -c http.extraHeader="Authorization: Basic $AUTH" fetch --no-tags "$CNB_REPO" main:refs/remotes/cnb/main
+          if git merge --no-edit -X theirs -m "自动合并 cnb.cool 更新 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')" refs/remotes/cnb/main; then
+            git push origin HEAD:main
+          fi
+
+          if push_cnb; then
+            echo "✅ 合并后已同步到 cnb.cool"
           else
-            echo "::warning::cnb.cool 上有更新的提交，本次未推送，等待定时任务合并后再同步"
+            echo "::error::cnb.cool 同步失败，需要人工检查"
+            exit 1
           fi
 
   # ---------------- 定时检查：两边是否一致 ----------------

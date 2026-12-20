@@ -26,8 +26,8 @@ main:
             git merge --no-edit -X ours FETCH_HEAD || true
             git -c http.extraHeader="Authorization: Basic $AUTH" push "$CNB_REPO_URL_HTTPS" "HEAD:main" -o ci.skip
 
-  # 每 10 分钟把 cnb 的提交镜像到 GitHub（需要仓库环境变量 GITHUB_TOKEN）
-  "crontab: */10 * * * *": &mirror_to_github
+  # 每 10 分钟把 cnb 的提交镜像到 GitHub（错开 :10 的刷新任务；需要仓库环境变量 GITHUB_TOKEN）
+  "crontab: 2,12,22,32,42,52 * * * *": &mirror_to_github
     - name: mirror-to-github
       docker:
         image: python:3.12

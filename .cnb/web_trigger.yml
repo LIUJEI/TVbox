@@ -1,5 +1,0 @@
-branch:
-  - buttons:
-      - name: 立即刷新频道数据
-        description: 重新获取「📡IPV6频道」线路（kakaxi 源）和「📡咪咕頻道」token，然后提交
-        event: web_trigger_refresh_channels

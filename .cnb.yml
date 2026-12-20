@@ -1,31 +1,4 @@
 main:
-  # 每小时 10 分刷新频道数据：「📡IPV6频道」线路 +「📡咪咕頻道」token
-  "crontab: 10 * * * *": &refresh_channels
-    - name: refresh-channels
-      docker:
-        image: python:3.12
-      stages:
-        - name: 刷新IPV6频道线路
-          script: python3 scripts/refresh_ipv6.py || echo "IPV6 源异常，本次跳过，不影响后续步骤"
-        - name: 刷新咪咕频道token
-          script: python3 scripts/refresh_migu.py || echo "咪咕刷新失败，本次跳过，不影响后续步骤"
-        - name: 提交并推送
-          script: |
-            set -e
-            if git diff --quiet -- lib/yyzb.php; then
-              echo "lib/yyzb.php 无变化，跳过提交"
-              exit 0
-            fi
-            git config user.name "TVBox-Auto-Update"
-            git config user.email "auto-update@cnb.cool"
-            git add lib/yyzb.php
-            git commit -m "自动刷新频道数据 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
-            AUTH=$(printf "cnb:%s" "$CNB_TOKEN" | base64 | tr -d '\n')
-            # 推送前先合入远端新提交，避免被 GitHub 侧的提交挡住
-            git -c http.extraHeader="Authorization: Basic $AUTH" fetch "$CNB_REPO_URL_HTTPS" main
-            git merge --no-edit -X ours FETCH_HEAD || true
-            git -c http.extraHeader="Authorization: Basic $AUTH" push "$CNB_REPO_URL_HTTPS" "HEAD:main" -o ci.skip
-
   # 每 10 分钟把 cnb 的提交镜像到 GitHub（错开 :10 的刷新任务；需要仓库环境变量 GITHUB_TOKEN）
   "crontab: 2,12,22,32,42,52 * * * *": &mirror_to_github
     - name: mirror-to-github
@@ -57,5 +30,3 @@ main:
             git -c http.extraHeader="Authorization: Basic $AUTH" push "$GH" "HEAD:main"
             echo "✅ 已同步到 GitHub"
 
-  # 分支详情页「立即刷新频道数据」按钮手动触发
-  web_trigger_refresh_channels: *refresh_channels

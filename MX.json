@@ -22,7 +22,7 @@
   "key": "传媒聚合",
   "name": "传媒🥥直播",
   "type": 3,
-  "api": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/cmzb.js",
+  "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TB@master/drpy/cmzb.js",
   "order_num": 5
 },
 {

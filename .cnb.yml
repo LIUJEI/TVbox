@@ -1,5 +1,5 @@
 main:
-  # 每小时 10 分自动刷新 lib/yyzb.txt 中「📡咪咕頻道」的咪咕播放 token
+  # 每小时 10 分自动刷新 lib/yyzb.php 中「📡咪咕頻道」的咪咕播放 token
   "crontab: 10 * * * *": &refresh_migu
     - name: refresh-migu-token
       docker:
@@ -10,13 +10,13 @@ main:
         - name: 提交并推送
           script: |
             set -e
-            if git diff --quiet -- lib/yyzb.txt; then
-              echo "lib/yyzb.txt 无变化，跳过提交"
+            if git diff --quiet -- lib/yyzb.php; then
+              echo "lib/yyzb.php 无变化，跳过提交"
               exit 0
             fi
             git config user.name "TVBox-Auto-Update"
             git config user.email "auto-update@cnb.cool"
-            git add lib/yyzb.txt
+            git add lib/yyzb.php
             git commit -m "自动刷新咪咕频道token $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
             AUTH=$(printf "cnb:%s" "$CNB_TOKEN" | base64 | tr -d '\n')
             git -c http.extraHeader="Authorization: Basic $AUTH" push "$CNB_REPO_URL_HTTPS" "HEAD:main" -o ci.skip

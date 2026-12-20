@@ -19,7 +19,9 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-YYZB_PATH = os.path.join(REPO_ROOT, "lib", "yyzb.txt")
+YYZB_PATH = os.path.join(REPO_ROOT, "lib", "yyzb.php")
+if not os.path.exists(YYZB_PATH):
+    YYZB_PATH = os.path.join(REPO_ROOT, "lib", "yyzb.txt")
 SECTION_HEADER = "📡咪咕頻道,#genre#"
 
 API_URL = "https://play.miguvideo.com/playurl/v1/play/playurl"

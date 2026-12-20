@@ -1,6 +1,6 @@
 {
   "warningText":"💕永久完全免费，切勿付费购买💕",  
-  "spider": "./JAR/MX.jar;md5;80AA7E5FBD8EF6AAC4227D942069DEFA",
+  "spider": "./JAR/MS.jar;md5;80AA7E5FBD8EF6AAC4227D942069DEFA",
   "danmaku": "http://127.0.0.1:2525/danmu?name={name}&epid={episode}",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=AowuWapper&mode=2",
   "sites": [

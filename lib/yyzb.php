@@ -1,9 +1,8 @@
 
-# ZBTV 主直播源（由 scripts/build.py 自动生成，勿手改）
 
 🇨🇳魔盒首页🇨🇳,#genre#
-咪咕更新：2026/12/22 05:34,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
-神马时间：2026/12/22 05:56,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+咪咕更新时间,2026/12/22 05:34,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
+神马更新时间,2026/12/22 05:56,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 
 📡神马頻道,#genre#
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=56aade8d328a990c9d14deff7f9df8&i=0

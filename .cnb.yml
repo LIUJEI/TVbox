@@ -1,7 +1,8 @@
 main:
-  # 每 10 分钟触发（分钟位 2/12/22/32/42/52），单条流水线内部分发：
-  #   - 每次都做 cnb ⇄ GitHub 双向同步（TVbox 配置仓库）
-  #   - 到点的轮次再刷新 ZBTV 直播源：咪咕 / 神马 / IPV4
+  # 每 10 分钟触发（分钟位 2/12/22/32/42/52）
+  #   阶段1：cnb ⇄ GitHub 双向同步（TVbox 配置仓库）
+  #   阶段2：到点刷新 lib/yyzb.php 的 📡咪咕頻道（订阅地址：
+  #          https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/yyzb.php ）
   "crontab: 2,12,22,32,42,52 * * * *":
     - name: sync-and-update
       docker:
@@ -10,30 +11,29 @@ main:
       stages:
         - name: 同步 cnb 与 GitHub
           script: |
-            set -e
+            set +e
             GH=https://github.com/LIUJEI/TVbox.git
             git config user.name "cnb-sync-bot"
             git config user.email "cnb-sync-bot@users.noreply.github.com"
 
-            HAVE_GH=0
-            if git fetch --no-tags "$GH" main:refs/remotes/gh/main; then
-              HAVE_GH=1
+            git fetch --no-tags "$GH" main:refs/remotes/gh/main
+            if [ $? -ne 0 ]; then
+              echo "拉取 GitHub 失败，跳过同步"
+              exit 0
             fi
 
-            if [ "$HAVE_GH" = "1" ] \
-               && git merge-base --is-ancestor HEAD refs/remotes/gh/main \
+            if git merge-base --is-ancestor HEAD refs/remotes/gh/main \
                && ! git diff --quiet HEAD refs/remotes/gh/main; then
               echo "GitHub 有新提交，快进到 GitHub 版本"
               git reset --hard refs/remotes/gh/main
-              git push origin HEAD:main || echo "⚠️ 推回 cnb 失败，请检查流水线仓库写权限"
+              git push origin HEAD:main || echo "⚠️ 推回 cnb 失败"
             fi
 
-            if [ "$HAVE_GH" = "1" ] \
-               && ! git merge-base --is-ancestor refs/remotes/gh/main HEAD \
+            if ! git merge-base --is-ancestor refs/remotes/gh/main HEAD \
                && ! git merge-base --is-ancestor HEAD refs/remotes/gh/main; then
-              echo "两边都有新提交，合并 GitHub 改动（冲突以 cnb 为准）"
+              echo "两边都有新提交，合并（冲突以 cnb 为准）"
               git merge --no-edit -X ours refs/remotes/gh/main
-              git push origin HEAD:main || echo "⚠️ 推回 cnb 失败，请检查流水线仓库写权限"
+              git push origin HEAD:main || echo "⚠️ 推回 cnb 失败"
             fi
 
             if [ -z "$GITHUB_TOKEN" ]; then
@@ -49,48 +49,85 @@ main:
             git -c http.extraHeader="Authorization: Basic $AUTH" push "$GH" "HEAD:main"
             echo "✅ 已同步到 GitHub"
 
-        - name: 刷新 ZBTV 直播源
+        - name: 刷新 yyzb.php 咪咕段
           script: |
             set +e
             WS=$(pwd)
             NOW=$(date -u +%H:%M)
-            echo "当前 UTC 时间：$NOW"
+            echo "当前 UTC：$NOW"
             case "$NOW" in
-              00:22|06:22|12:22|18:22) RUN=migu ;;
-              23:32) RUN=migu ;;   # 临时：立即验证一次，验证后删除
-              01:52|07:52|13:52|19:52) RUN=shenma ;;
-              22:12) RUN=ipv4 ;;
-              *) RUN="" ;;
+              00:22|06:22|12:22|18:22) RUN=1 ;;
+              23:42) RUN=1 ;;   # 临时：立即验证一次，验证后删除
+              *) RUN=0 ;;
             esac
-            if [ -z "$RUN" ]; then
-              echo "本轮只同步，不刷新直播源"
+            if [ "$RUN" = "0" ]; then
+              echo "本轮不刷新咪咕"
               exit 0
             fi
-            echo "本轮刷新：$RUN"
 
-            D=/tmp/zbtv
-            rm -rf "$D"
-            git clone -q "https://x-access-token:${GITHUB_TOKEN}@github.com/LIUJEI/ZBTV.git" "$D" >/tmp/e1 2>&1
+            # 1) 用 ZBTV 的脚本重新抓取咪咕（只读克隆，不推送）
+            rm -rf /tmp/zbtv
+            git clone -q https://github.com/LIUJEI/ZBTV.git /tmp/zbtv >/tmp/e1 2>&1
             C1=$?
-            C2=NA
-            C3=NA
-            if [ "$C1" = "0" ]; then
-              cd "$D" || exit 0
-              python -m pip install -q --disable-pip-version-check requests >/tmp/e2 2>&1
-              C2=$?
-              case "$RUN" in
-                migu)   python scripts/update_migu_live.py --push --no-probe >/tmp/e3 2>&1 ;;
-                shenma) python scripts/update_shenma.py --push >/tmp/e3 2>&1 ;;
-                ipv4)   python scripts/update_ipv4.py --push >/tmp/e3 2>&1 ;;
-              esac
-              C3=$?
+            if [ "$C1" != "0" ]; then
+              echo "克隆 ZBTV 失败：$(tail -c 300 /tmp/e1)"
+              exit 0
+            fi
+            cd /tmp/zbtv || exit 0
+            python -m pip install -q --disable-pip-version-check requests >/tmp/e2 2>&1
+            python scripts/update_migu_live.py --no-probe >/tmp/e3 2>&1
+            C3=$?
+            echo "咪咕抓取退出码：$C3"
+            if [ "$C3" != "0" ]; then
+              echo "脚本失败：$(tail -c 400 /tmp/e3)"
+              exit 0
             fi
 
-            # 云端看不到日志：把各步退出码和错误尾部写成一条空提交，推到本仓库(cnb)便于排查
-            TAIL=$(cat /tmp/e1 /tmp/e2 /tmp/e3 2>/dev/null | tail -c 600 | tr '\n' ' ' | tr -d '\r' | tr '"' "'")
+            # 2) 取出新抓到的 📡咪咕頻道 段
+            python - <<'PY'
+            import io
+            src = io.open('/tmp/zbtv/live/live.txt', encoding='utf-8').read().splitlines()
+            out, cur = [], None
+            for ln in src:
+                if ln.strip().endswith(',#genre#'):
+                    cur = ln.split(',')[0]
+                    continue
+                if cur == '📡咪咕頻道' and ',' in ln:
+                    out.append(ln.strip())
+            io.open('/tmp/migu.txt', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+            print('新咪咕条目：', len(out))
+            PY
+            [ -s /tmp/migu.txt ] || { echo "新咪咕为空，放弃"; exit 0; }
+
+            # 3) 回写到 workspace 的 lib/yyzb.php
             cd "$WS" || exit 0
-            git -c user.name=cnb-diag -c user.email=cnb-diag@local commit -q --allow-empty \
-              -m "DIAG $RUN clone=$C1 pip=$C2 script=$C3" -m "$TAIL" && \
-              git push -q origin HEAD:main
-            echo "诊断完成 clone=$C1 pip=$C2 script=$C3"
+            python - <<'PY'
+            import io, re, datetime
+            p = 'lib/yyzb.php'
+            lines = io.open(p, encoding='utf-8').read().splitlines()
+            new = [l for l in io.open('/tmp/migu.txt', encoding='utf-8').read().splitlines() if l.strip()]
+            start = None
+            for i, l in enumerate(lines):
+                if l.strip().startswith('📡咪咕頻道'):
+                    start = i
+                    break
+            if start is None:
+                raise SystemExit('未找到 📡咪咕頻道 分类')
+            end = len(lines)
+            for j in range(start + 1, len(lines)):
+                if lines[j].strip().endswith('#genre#'):
+                    end = j
+                    break
+            stamp = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime('%Y/%m/%d %H:%M')
+            body = []
+            for l in lines[:start + 1]:
+                body.append(re.sub(r'^更新时间[\d/]+ [\d:]+', '更新时间' + stamp, l))
+            out = body + new + [''] + lines[end:]
+            io.open(p, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+            print('已写入，咪咕段', len(new), '条，更新时间', stamp)
+            PY
+
+            git add -A
+            git -c user.name=cnb-auto -c user.email=cnb-auto@local commit -q -m "自动更新 📡咪咕頻道：$(wc -l < /tmp/migu.txt) 条（cnb 云端刷新）"
+            git push -q origin HEAD:main && echo "✅ 已推送到 cnb" || echo "⚠️ 推送 cnb 失败"
             exit 0

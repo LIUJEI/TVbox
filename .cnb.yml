@@ -1,5 +1,5 @@
 main:
-  # 每 10 分钟触发一次（分钟位 2/12/22/32/42/52），单条流水线内部分发：
+  # 每 10 分钟触发（分钟位 2/12/22/32/42/52），单条流水线内部分发：
   #   - 每次都做 cnb ⇄ GitHub 双向同步（TVbox 配置仓库）
   #   - 到点的轮次再刷新 ZBTV 直播源：咪咕 / 神马 / IPV4
   "crontab: 2,12,22,32,42,52 * * * *":
@@ -51,12 +51,12 @@ main:
 
         - name: 刷新 ZBTV 直播源
           script: |
-            set -e
+            set +e
             NOW=$(date -u +%H:%M)
             echo "当前 UTC 时间：$NOW"
             case "$NOW" in
               00:22|06:22|12:22|18:22) RUN=migu ;;
-              23:02) RUN=migu ;;   # 临时：立即验证一次，验证后删除
+              23:12) RUN=migu ;;   # 临时：立即验证一次，验证后删除
               01:52|07:52|13:52|19:52) RUN=shenma ;;
               22:12) RUN=ipv4 ;;
               *) RUN="" ;;
@@ -66,12 +66,30 @@ main:
               exit 0
             fi
             echo "本轮刷新：$RUN"
-            rm -rf /tmp/zbtv
-            git clone -q "https://x-access-token:${GITHUB_TOKEN}@github.com/LIUJEI/ZBTV.git" /tmp/zbtv
-            cd /tmp/zbtv
-            python -m pip install -q --disable-pip-version-check requests
-            case "$RUN" in
-              migu)   python scripts/update_migu_live.py --push --no-probe ;;
-              shenma) python scripts/update_shenma.py --push ;;
-              ipv4)   python scripts/update_ipv4.py --push ;;
-            esac
+
+            D=/tmp/zbtv
+            rm -rf "$D"
+            git clone -q "https://x-access-token:${GITHUB_TOKEN}@github.com/LIUJEI/ZBTV.git" "$D" >/tmp/e1 2>&1
+            C1=$?
+            C2=NA
+            C3=NA
+            if [ "$C1" = "0" ]; then
+              cd "$D" || exit 0
+              python -m pip install -q --disable-pip-version-check requests >/tmp/e2 2>&1
+              C2=$?
+              case "$RUN" in
+                migu)   python scripts/update_migu_live.py --push --no-probe >/tmp/e3 2>&1 ;;
+                shenma) python scripts/update_shenma.py --push >/tmp/e3 2>&1 ;;
+                ipv4)   python scripts/update_ipv4.py --push >/tmp/e3 2>&1 ;;
+              esac
+              C3=$?
+            fi
+
+            # 云端看不到日志，就把各步退出码和错误尾部写进一条空提交，便于排查
+            TAIL=$(cat /tmp/e1 /tmp/e2 /tmp/e3 2>/dev/null | tail -c 600 | tr '\n' ' ' | tr -d '\r' | tr '"' "'")
+            cd "$D" 2>/dev/null && \
+              git -c user.name=cnb-diag -c user.email=cnb-diag@local commit -q --allow-empty \
+                -m "DIAG $RUN clone=$C1 pip=$C2 script=$C3" -m "$TAIL" && \
+              git push -q origin HEAD:main
+            echo "诊断完成 clone=$C1 pip=$C2 script=$C3"
+            exit 0

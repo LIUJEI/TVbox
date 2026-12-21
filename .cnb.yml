@@ -1,8 +1,5 @@
 main:
-  # 每 10 分钟把 cnb 与 GitHub 双向对齐
-  # - 先拉 GitHub（公开仓库，不需要令牌）：GitHub 有新提交就直接快进，并推回 cnb
-  # - 两边都改过（分叉）时合并，冲突以 cnb 为准
-  # - 最后把 cnb 的提交推回 GitHub（使用 envs.yml 里的 GITHUB_TOKEN）
+  # ============ 1) cnb ⇄ GitHub 双向同步（TVbox 配置仓库） ============
   "crontab: 2,12,22,32,42,52 * * * *": &mirror_to_github
     - name: mirror-to-github
       docker:
@@ -16,13 +13,11 @@ main:
             git config user.name "cnb-sync-bot"
             git config user.email "cnb-sync-bot@users.noreply.github.com"
 
-            # 1) 拉 GitHub（公开仓库，读取不需要令牌）
             HAVE_GH=0
             if git fetch --no-tags "$GH" main:refs/remotes/gh/main; then
               HAVE_GH=1
             fi
 
-            # 2) GitHub 领先：快进到 GitHub 版本，并推回 cnb
             if [ "$HAVE_GH" = "1" ] \
                && git merge-base --is-ancestor HEAD refs/remotes/gh/main \
                && ! git diff --quiet HEAD refs/remotes/gh/main; then
@@ -31,7 +26,6 @@ main:
               git push origin HEAD:main || echo "⚠️ 推回 cnb 失败，请检查流水线仓库写权限"
             fi
 
-            # 3) 两边都改过（分叉）：合并 GitHub 提交，冲突以 cnb 为准
             if [ "$HAVE_GH" = "1" ] \
                && ! git merge-base --is-ancestor refs/remotes/gh/main HEAD \
                && ! git merge-base --is-ancestor HEAD refs/remotes/gh/main; then
@@ -40,7 +34,6 @@ main:
               git push origin HEAD:main || echo "⚠️ 推回 cnb 失败，请检查流水线仓库写权限"
             fi
 
-            # 4) 把 cnb 的提交推回 GitHub（需要 GITHUB_TOKEN）
             if [ -z "$GITHUB_TOKEN" ]; then
               echo "未配置环境变量 GITHUB_TOKEN，跳过推送到 GitHub"
               exit 0
@@ -53,3 +46,52 @@ main:
             fi
             git -c http.extraHeader="Authorization: Basic $AUTH" push "$GH" "HEAD:main"
             echo "✅ 已同步到 GitHub"
+
+  # ============ 2) ZBTV 直播源定时刷新 ============
+  # 咪咕：北京时间 08:15 / 14:15 / 20:15 / 02:15
+  "crontab: 15 */6 * * *":
+    - name: zbtv-migu
+      docker:
+        image: python:3.12
+      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
+      stages:
+        - name: 刷新咪咕分类
+          script: |
+            set -e
+            rm -rf /tmp/zbtv
+            git clone -q "https://x-access-token:${GITHUB_TOKEN}@github.com/LIUJEI/ZBTV.git" /tmp/zbtv
+            cd /tmp/zbtv
+            python -m pip install -q --disable-pip-version-check requests
+            python scripts/update_migu_live.py --push --no-probe
+
+  # 神马：北京时间 09:45 / 15:45 / 21:45 / 03:45
+  "crontab: 45 */6 * * *":
+    - name: zbtv-shenma
+      docker:
+        image: python:3.12
+      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
+      stages:
+        - name: 刷新神马分类
+          script: |
+            set -e
+            rm -rf /tmp/zbtv
+            git clone -q "https://x-access-token:${GITHUB_TOKEN}@github.com/LIUJEI/ZBTV.git" /tmp/zbtv
+            cd /tmp/zbtv
+            python -m pip install -q --disable-pip-version-check requests
+            python scripts/update_shenma.py --push
+
+  # IPV4：北京时间 06:10
+  "crontab: 10 22 * * *":
+    - name: zbtv-ipv4
+      docker:
+        image: python:3.12
+      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
+      stages:
+        - name: 刷新 IPV4 分类
+          script: |
+            set -e
+            rm -rf /tmp/zbtv
+            git clone -q "https://x-access-token:${GITHUB_TOKEN}@github.com/LIUJEI/ZBTV.git" /tmp/zbtv
+            cd /tmp/zbtv
+            python -m pip install -q --disable-pip-version-check requests
+            python scripts/update_ipv4.py --push

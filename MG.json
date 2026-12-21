@@ -866,18 +866,11 @@
     "logo": "https://www.cttv.vip/ys/images/{name}.png"
 },
 {
-    "name":"Ⓜ️咪咕💓直播",
+    "name":"Ⓜ️神马💓直播",
     "type":0,
-    "url":"https://g.blfrp.cn/https://raw.githubusercontent.com/LIUJEI/ZBTV/main/ZB2/migu.txt",
+    "url":"https://gh-proxy.com/raw.githubusercontent.com/LIUJEI/ZBTV/main/ZB1/shenma.txt",
     "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
     "logo":"https://gongdian.top/tv/taibiao/{name}.png"
-},
-{
-	"name": "🌐IPTV💓直播",
-	"type": 0,
-	"url": "https://g.blfrp.cn/https://raw.githubusercontent.com/LIUJEI/ZBTV/main/ZB1/iptv.txt",
-	"epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
-    "logo": "https://www.cttv.vip/ys/images/{name}.png"
 }],
 	
 "ads": ["wan.51img1.com","iqiyi.hbuioo.com","vip.ffzyad.com"]}

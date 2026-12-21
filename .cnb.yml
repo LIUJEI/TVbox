@@ -1,32 +1,14 @@
 main:
-  # ============ 0) 一次性验证：每 5 分钟跑一次咪咕更新，确认云端环境能跑通（验证完删除） ============
-  "crontab: 4,14,24,34,44,54 * * * *":
-    - name: verify-once
+  # 每 10 分钟触发一次（分钟位 2/12/22/32/42/52），单条流水线内部分发：
+  #   - 每次都做 cnb ⇄ GitHub 双向同步（TVbox 配置仓库）
+  #   - 到点的轮次再刷新 ZBTV 直播源：咪咕 / 神马 / IPV4
+  "crontab: 2,12,22,32,42,52 * * * *":
+    - name: sync-and-update
       docker:
         image: python:3.12
       imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
       stages:
-        - name: 验证咪咕更新
-          script: |
-            set -e
-            git --version
-            python --version
-            rm -rf /tmp/zbtv
-            git clone -q "https://x-access-token:${GITHUB_TOKEN}@github.com/LIUJEI/ZBTV.git" /tmp/zbtv
-            cd /tmp/zbtv
-            git -c user.name=cnb-verify -c user.email=cnb-verify@local commit -q --allow-empty -m "验证：云端流水线已启动 $(date -u '+%H:%M UTC')"
-            git push -q origin HEAD:main
-            python -m pip install -q --disable-pip-version-check requests
-            python scripts/update_migu_live.py --push --no-probe
-
-  # ============ 1) cnb ⇄ GitHub 双向同步（TVbox 配置仓库） ============
-  "crontab: 2,12,22,32,42,52 * * * *": &mirror_to_github
-    - name: mirror-to-github
-      docker:
-        image: python:3.12
-      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
-      stages:
-        - name: 双向同步
+        - name: 同步 cnb 与 GitHub
           script: |
             set -e
             GH=https://github.com/LIUJEI/TVbox.git
@@ -55,7 +37,7 @@ main:
             fi
 
             if [ -z "$GITHUB_TOKEN" ]; then
-              echo "未配置环境变量 GITHUB_TOKEN，跳过推送到 GitHub"
+              echo "未配置 GITHUB_TOKEN，跳过推送到 GitHub"
               exit 0
             fi
             AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 | tr -d '\n')
@@ -67,51 +49,28 @@ main:
             git -c http.extraHeader="Authorization: Basic $AUTH" push "$GH" "HEAD:main"
             echo "✅ 已同步到 GitHub"
 
-  # ============ 2) ZBTV 直播源定时刷新 ============
-  # 咪咕：北京时间 08:15 / 14:15 / 20:15 / 02:15
-  "crontab: 15 */6 * * *":
-    - name: zbtv-migu
-      docker:
-        image: python:3.12
-      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
-      stages:
-        - name: 刷新咪咕分类
+        - name: 刷新 ZBTV 直播源
           script: |
             set -e
+            NOW=$(date -u +%H:%M)
+            echo "当前 UTC 时间：$NOW"
+            case "$NOW" in
+              00:22|06:22|12:22|18:22) RUN=migu ;;
+              01:52|07:52|13:52|19:52) RUN=shenma ;;
+              22:12) RUN=ipv4 ;;
+              *) RUN="" ;;
+            esac
+            if [ -z "$RUN" ]; then
+              echo "本轮只同步，不刷新直播源"
+              exit 0
+            fi
+            echo "本轮刷新：$RUN"
             rm -rf /tmp/zbtv
             git clone -q "https://x-access-token:${GITHUB_TOKEN}@github.com/LIUJEI/ZBTV.git" /tmp/zbtv
             cd /tmp/zbtv
             python -m pip install -q --disable-pip-version-check requests
-            python scripts/update_migu_live.py --push --no-probe
-
-  # 神马：北京时间 09:45 / 15:45 / 21:45 / 03:45
-  "crontab: 45 */6 * * *":
-    - name: zbtv-shenma
-      docker:
-        image: python:3.12
-      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
-      stages:
-        - name: 刷新神马分类
-          script: |
-            set -e
-            rm -rf /tmp/zbtv
-            git clone -q "https://x-access-token:${GITHUB_TOKEN}@github.com/LIUJEI/ZBTV.git" /tmp/zbtv
-            cd /tmp/zbtv
-            python -m pip install -q --disable-pip-version-check requests
-            python scripts/update_shenma.py --push
-
-  # IPV4：北京时间 06:10
-  "crontab: 10 22 * * *":
-    - name: zbtv-ipv4
-      docker:
-        image: python:3.12
-      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
-      stages:
-        - name: 刷新 IPV4 分类
-          script: |
-            set -e
-            rm -rf /tmp/zbtv
-            git clone -q "https://x-access-token:${GITHUB_TOKEN}@github.com/LIUJEI/ZBTV.git" /tmp/zbtv
-            cd /tmp/zbtv
-            python -m pip install -q --disable-pip-version-check requests
-            python scripts/update_ipv4.py --push
+            case "$RUN" in
+              migu)   python scripts/update_migu_live.py --push --no-probe ;;
+              shenma) python scripts/update_shenma.py --push ;;
+              ipv4)   python scripts/update_ipv4.py --push ;;
+            esac

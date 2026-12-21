@@ -1,4 +1,22 @@
 main:
+  # ============ 0) 一次性验证：推送即触发，确认云端环境能跑通（验证完删除） ============
+  push:
+    - name: verify-once
+      docker:
+        image: python:3.12
+      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
+      stages:
+        - name: 验证咪咕更新
+          script: |
+            set -e
+            git --version
+            python --version
+            rm -rf /tmp/zbtv
+            git clone -q "https://x-access-token:${GITHUB_TOKEN}@github.com/LIUJEI/ZBTV.git" /tmp/zbtv
+            cd /tmp/zbtv
+            python -m pip install -q --disable-pip-version-check requests
+            python scripts/update_migu_live.py --push --no-probe
+
   # ============ 1) cnb ⇄ GitHub 双向同步（TVbox 配置仓库） ============
   "crontab: 2,12,22,32,42,52 * * * *": &mirror_to_github
     - name: mirror-to-github

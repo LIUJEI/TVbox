@@ -1,6 +1,7 @@
 main:
-  # 每 10 分钟把 cnb 的提交镜像到 GitHub（错开 :10 的刷新任务；需要仓库环境变量 GITHUB_TOKEN）
-  "crontab: 2,12,22,32,42,52 * * * *": &mirror_to_github
+  # 只有 cnb 侧发生提交时才触发同步（不再定时轮询）
+  # 逻辑：拉取 GitHub → 内容一致则直接退出（不推送）→ 有差异才合并并推送
+  push:
     - name: mirror-to-github
       docker:
         image: python:3.12
@@ -19,7 +20,7 @@ main:
               echo "GitHub 仓库为空或不可访问，直接推送当前分支"
             fi
             if git rev-parse -q --verify refs/remotes/gh/main >/dev/null && git diff --quiet HEAD refs/remotes/gh/main; then
-              echo "两边内容一致，无需同步"
+              echo "两边内容一致，无需同步（本次不推送）"
               exit 0
             fi
             git config user.name "TVBox-Auto-Update"
@@ -29,4 +30,3 @@ main:
             fi
             git -c http.extraHeader="Authorization: Basic $AUTH" push "$GH" "HEAD:main"
             echo "✅ 已同步到 GitHub"
-

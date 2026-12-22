@@ -70,51 +70,31 @@
             echo "❌ 推 cnb 连续 3 次失败"; exit 1
 
   # ============ 方向三：按“上次更新时间”判断是否需要刷新 ============
-  # 每小时 :12 检查一次：读 lib/yyzb.php 里的「咪咕更新时间 / 神马更新时间 / IPV4更新时间」
-  #   距上次 ≥ 8 小时 → 刷新咪咕/神马（即每天 3 次）
-  #   距上次 ≥ 24 小时 → 刷新 IPV4（每天 1 次，脚本自带测速，每频道保留最快 3 条）
-  "crontab: 12 * * * *":
+  # 固定时间刷新（北京时间 → UTC 换算）
+  #   咪咕  14:00 / 22:00 / 06:00  -> 06:00 / 14:00 / 22:00 UTC（每天 3 次）
+  #   神马  14:30 / 22:30 / 06:30  -> 06:30 / 14:30 / 22:30 UTC（每天 3 次）
+  #   IPV4  10:10 每天 1 次        -> 02:10 UTC（脚本自带测速，每频道保留最快 4 条）
+  "crontab: 0,10,30 2,6,14,22 * * *":
     - name: refresh-yyzb
       docker:
         image: python:3.12
       imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
       stages:
-        - name: 按更新时间判断并刷新
+        - name: 按固定时间刷新
           script: |
             set +e
             WS=$(pwd)
-            RUNS=$(python - <<'PY'
-            import io, sys, datetime
-            bj = datetime.timezone(datetime.timedelta(hours=8))
-            now = datetime.datetime.now(bj)
-            def last(label):
-                try:
-                    for l in io.open('lib/yyzb.php', encoding='utf-8'):
-                        if l.startswith(label + ','):
-                            parts = l.strip().split(',', 2)
-                            return datetime.datetime.strptime(parts[1], '%Y/%m/%d %H:%M').replace(tzinfo=bj)
-                except Exception:
-                    return None
-                return None
-            out = []
-            for label, key, hours in (('咪咕更新时间', 'migu', 1),
-                                      ('神马更新时间', 'shenma', 8),
-                                      ('IPV4更新时间', 'ipv4', 24)):
-                t = last(label)
-                if t is None:
-                    print('%s 无更新时间记录，安排刷新' % key, file=sys.stderr)
-                    out.append(key)
-                elif now - t >= datetime.timedelta(hours=hours):
-                    print('%s 上次 %s，已超过 %d 小时' % (key, t.strftime('%m-%d %H:%M'), hours), file=sys.stderr)
-                    out.append(key)
-                else:
-                    print('%s 上次 %s，未到 %d 小时，跳过' % (key, t.strftime('%m-%d %H:%M'), hours), file=sys.stderr)
-            print(' '.join(out))
-            PY
-            )
-            echo "本轮需要刷新：[$RUNS]"
+            NOW=$(date -u +%H:%M)
+            echo "当前 UTC：$NOW"
+            case "$NOW" in
+              02:10) RUNS="ipv4" ;;
+              06:00|14:00|22:00) RUNS="migu" ;;
+              06:30|14:30|22:30) RUNS="shenma" ;;
+              *) RUNS="" ;;
+            esac
+            echo "本轮刷新：[$RUNS]"
             if [ -z "$RUNS" ]; then
-              echo "全部未到期，结束"
+              echo "本轮无需刷新"
               exit 0
             fi
 

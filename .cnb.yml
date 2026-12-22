@@ -1,8 +1,7 @@
 main:
-  # 只有 cnb 侧发生提交时才触发同步（不再定时轮询）
-  # 逻辑：拉取 GitHub → 内容一致则直接退出（不推送）→ 有差异才合并并推送
+  # ============ 方向一：cnb 有提交 → 推送 GitHub（失败最多重试 2 次） ============
   push:
-    - name: mirror-to-github
+    - name: push-to-github
       docker:
         image: python:3.12
       imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
@@ -11,22 +10,82 @@ main:
           script: |
             set -e
             if [ -z "$GITHUB_TOKEN" ]; then
-              echo "未配置环境变量 GITHUB_TOKEN，跳过 GitHub 同步"
+              echo "未配置 GITHUB_TOKEN，跳过"
               exit 0
             fi
             GH=https://github.com/LIUJEI/TVbox.git
             AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 | tr -d '\n')
+            git config user.name "TVBox-Auto-Update"
+            git config user.email "auto-update@cnb.cool"
+
             if ! git -c http.extraHeader="Authorization: Basic $AUTH" fetch --no-tags "$GH" main:refs/remotes/gh/main 2>/dev/null; then
               echo "GitHub 仓库为空或不可访问，直接推送当前分支"
             fi
             if git rev-parse -q --verify refs/remotes/gh/main >/dev/null && git diff --quiet HEAD refs/remotes/gh/main; then
-              echo "两边内容一致，无需同步（本次不推送）"
+              echo "两边内容一致，无需同步"
               exit 0
             fi
-            git config user.name "TVBox-Auto-Update"
-            git config user.email "auto-update@cnb.cool"
             if git rev-parse -q --verify refs/remotes/gh/main >/dev/null; then
               git merge-base --is-ancestor refs/remotes/gh/main HEAD || git merge --no-edit -X ours refs/remotes/gh/main
             fi
-            git -c http.extraHeader="Authorization: Basic $AUTH" push "$GH" "HEAD:main"
-            echo "✅ 已同步到 GitHub"
+
+            for i in 1 2 3; do
+              if git -c http.extraHeader="Authorization: Basic $AUTH" push "$GH" "HEAD:main"; then
+                echo "✅ 已同步到 GitHub（第 $i 次尝试成功）"
+                exit 0
+              fi
+              if [ "$i" != "3" ]; then
+                echo "⚠️ 第 $i 次推送失败，15 秒后重试"
+                sleep 15
+              fi
+            done
+            echo "❌ 推送 GitHub 连续 3 次失败，请人工检查"
+            exit 1
+
+  # ============ 方向二：每小时检查 GitHub 是否领先，拉回 cnb ============
+  "crontab: 7 * * * *":
+    - name: pull-from-github
+      docker:
+        image: python:3.12
+      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
+      stages:
+        - name: 拉取 GitHub 更新
+          script: |
+            set +e
+            GH=https://github.com/LIUJEI/TVbox.git
+            git config user.name "TVBox-Auto-Update"
+            git config user.email "auto-update@cnb.cool"
+
+            git fetch --no-tags "$GH" main:refs/remotes/gh/main 2>/dev/null
+            if ! git rev-parse -q --verify refs/remotes/gh/main >/dev/null; then
+              echo "无法读取 GitHub，跳过"
+              exit 0
+            fi
+            if git diff --quiet HEAD refs/remotes/gh/main; then
+              echo "两边内容一致，无需拉取"
+              exit 0
+            fi
+
+            if git merge-base --is-ancestor HEAD refs/remotes/gh/main; then
+              echo "GitHub 领先，快进到 GitHub 版本"
+              git reset --hard refs/remotes/gh/main
+            else
+              echo "两边都有改动，合并 GitHub 内容（冲突以 cnb 为准）"
+              git merge --no-edit -X ours refs/remotes/gh/main || {
+                echo "❌ 合并失败"
+                exit 1
+              }
+            fi
+
+            for i in 1 2 3; do
+              if git push origin HEAD:main -o ci.skip; then
+                echo "✅ 已更新 cnb（第 $i 次尝试成功）"
+                exit 0
+              fi
+              if [ "$i" != "3" ]; then
+                echo "⚠️ 第 $i 次推 cnb 失败，15 秒后重试"
+                sleep 15
+              fi
+            done
+            echo "❌ 推 cnb 连续 3 次失败，请人工检查"
+            exit 1

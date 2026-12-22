@@ -563,7 +563,7 @@
 {
     "name": "📺魔盒💓直播",
     "type":0,
-    "url":"https://gh-proxy.com/raw.githubusercontent.com/LIUJEI/ZBTV/main/live/live.txt",
+    "url":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/yyzb.php",
     "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
     "logo": "https://www.cttv.vip/ys/images/{name}.png"
 }],

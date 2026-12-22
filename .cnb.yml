@@ -89,7 +89,7 @@ main:
 
   # ============ 方向三：定时刷新 lib/yyzb.php 的直播分类 ============
   # 北京时间：咪咕 08:22/16:22/00:22，神马 09:52/17:52/01:52（同一轮跑），IPV4 每天 06:12
-  "crontab: 12,22,32 0,6,8,16,22 * * *":
+  "crontab: 12,22,32,52 0,6,8,16,22 * * *":
     - name: refresh-yyzb
       docker:
         image: python:3.12
@@ -104,7 +104,7 @@ main:
             case "$NOW" in
               00:22|08:22|16:22) RUNS="migu shenma" ;;
               22:12) RUNS="ipv4" ;;
-              00:32) RUNS="migu shenma" ;;   # 临时：立即验证一次，验证后删除
+              00:52) RUNS="migu shenma" ;;   # 临时：验证更新时间行，验证后删除
               *) RUNS="" ;;
             esac
             if [ -z "$RUNS" ]; then
@@ -148,7 +148,13 @@ main:
             p = 'lib/yyzb.php'
             lines = io.open(p, encoding='utf-8').read().splitlines()
             stamp = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime('%Y/%m/%d %H:%M')
-            touch = lambda l: re.sub(r'^更新时间[\d/]+ [\d:]+', '更新时间' + stamp, l)
+            label = {'migu': '咪咕更新时间', 'shenma': '神马更新时间', 'ipv4': 'IPV4更新时间'}[run]
+            def touch(l):
+                if l.startswith(label + ','):
+                    parts = l.split(',', 2)
+                    if len(parts) == 3:
+                        return '%s,%s,%s' % (label, stamp, parts[2])
+                return re.sub(r'^更新时间[\d/]+ [\d:]+', '更新时间' + stamp, l)
             idx = None
             for i, l in enumerate(lines):
                 if l.strip().startswith(hdr):

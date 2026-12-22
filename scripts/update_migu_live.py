@@ -136,7 +136,8 @@ def main():
     chosen = {}
     replaced = kept = rescued = 0
     for name, cands in plan:
-        pick = next((u for u in cands if results.get(u) is not None), None)
+        alive = [(results.get(u) or -1, u) for u in cands if results.get(u) is not None]
+        pick = max(alive)[1] if alive else None
         if pick is None:
             pick = cands[0]
             rescued += 1

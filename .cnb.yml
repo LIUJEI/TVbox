@@ -88,29 +88,39 @@
             done
             echo "❌ 推 cnb 连续 3 次失败"; exit 1
 
-  # ============ 方向三：按“上次更新时间”判断是否需要刷新 ============
-  # 固定时间刷新（北京时间 → UTC 换算）
-  #   咪咕  14:00 / 22:00 / 06:00  -> 06:00 / 14:00 / 22:00 UTC（每天 3 次）
-  #   神马  14:30 / 22:30 / 06:30  -> 06:30 / 14:30 / 22:30 UTC（每天 3 次）
-  #   IPV4  10:10 每天 1 次        -> 02:10 UTC（脚本自带测速，每频道保留最快 4 条）
-  "crontab: 0,10,30 2,6,14,22 * * *":
-    - name: refresh-yyzb
+  # ============ 方向三：定时刷新（时间表按北京时间） ============
+  #   咪咕  05:00 08:00 11:00 14:00 17:00 20:00 23:00（每 3 小时一次）
+  #   神马  04:00 07:00 10:00 13:00 16:00 19:00 22:00（每 3 小时一次）
+  #   IPV4  每天 10:10（脚本自带测速，每频道保留最快 4 条）
+  # crontab 只负责每小时敲一次，具体跑哪一项由 scripts/dispatch.py 按北京时间分派，
+  # 这样不管 cnb 的 cron 按 UTC 还是 UTC+8 解释，结果都一致。
+  "crontab: 0 * * * *":
+    - name: refresh-hourly
       docker:
         image: python:3.12
       imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
       stages:
-        - name: 按固定时间刷新
+        - name: 每小时整点分派
           script: |
-            NOW=$(date -u +%H:%M)
-            echo "当前 UTC：$NOW"
-            case "$NOW" in
-              02:10) RUNS="ipv4" ;;
-              06:00|14:00|22:00) RUNS="migu" ;;
-              06:30|14:30|22:30) RUNS="shenma" ;;
-              *) RUNS="" ;;
-            esac
+            RUNS=$(python scripts/dispatch.py hourly)
             if [ -z "$RUNS" ]; then
               echo "本轮无需刷新"
+              exit 0
+            fi
+            sh scripts/refresh.sh "$RUNS"
+
+  # IPV4 每天 10:10；两个候选时区各敲一次，dispatch.py 只认北京时间 10:10
+  "crontab: 10 2,10 * * *":
+    - name: refresh-ipv4
+      docker:
+        image: python:3.12
+      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
+      stages:
+        - name: 每日 IPV4 刷新
+          script: |
+            RUNS=$(python scripts/dispatch.py ipv4)
+            if [ -z "$RUNS" ]; then
+              echo "非 10:10，跳过"
               exit 0
             fi
             sh scripts/refresh.sh "$RUNS"

@@ -35,6 +35,25 @@
             done
             echo "❌ 推送 GitHub 连续 3 次失败"; exit 1
 
+  # ============ 方向一（附加）：提交信息带 [refresh:...] 时立即强制刷新 ============
+  #   例：git commit -m "强制刷新 [refresh:migu shenma]"  → 推送后立刻跑一轮
+  #   不带该标记的普通推送会直接跳过，不消耗构建
+    - name: force-refresh
+      docker:
+        image: python:3.12
+      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
+      stages:
+        - name: 按提交标记强制刷新
+          script: |
+            MSG=$(git log -1 --pretty=%s)
+            case "$MSG" in
+              *"[refresh:"*) ;;
+              *) echo "非强制刷新提交，跳过"; exit 0 ;;
+            esac
+            RUNS=$(printf '%s' "$MSG" | sed -n 's/.*\[refresh:\([^]]*\)\].*/\1/p')
+            [ -z "$RUNS" ] && RUNS="migu"
+            sh scripts/refresh.sh "$RUNS"
+
   # ============ 方向二：每小时 :07 检查 GitHub 是否领先，拉回 cnb ============
   "crontab: 7 * * * *":
     - name: pull-from-github
@@ -74,7 +93,7 @@
   #   咪咕  14:00 / 22:00 / 06:00  -> 06:00 / 14:00 / 22:00 UTC（每天 3 次）
   #   神马  14:30 / 22:30 / 06:30  -> 06:30 / 14:30 / 22:30 UTC（每天 3 次）
   #   IPV4  10:10 每天 1 次        -> 02:10 UTC（脚本自带测速，每频道保留最快 4 条）
-  "crontab: 0,10,21,30 2,6,12,14,22 * * *":
+  "crontab: 0,10,30 2,6,14,22 * * *":
     - name: refresh-yyzb
       docker:
         image: python:3.12
@@ -82,66 +101,19 @@
       stages:
         - name: 按固定时间刷新
           script: |
-            set +e
-            WS=$(pwd)
             NOW=$(date -u +%H:%M)
             echo "当前 UTC：$NOW"
             case "$NOW" in
               02:10) RUNS="ipv4" ;;
               06:00|14:00|22:00) RUNS="migu" ;;
               06:30|14:30|22:30) RUNS="shenma" ;;
-              12:21) RUNS="migu shenma" ;;
               *) RUNS="" ;;
             esac
-            echo "本轮刷新：[$RUNS]"
             if [ -z "$RUNS" ]; then
               echo "本轮无需刷新"
               exit 0
             fi
-
-            python -m pip install -q --disable-pip-version-check requests >/tmp/pip.log 2>&1
-
-            FAILED=""
-            for RUN in $RUNS; do
-              case "$RUN" in
-                migu)   python scripts/update_migu_live.py >/tmp/run_$RUN.log 2>&1 ;;
-                shenma) python scripts/update_shenma.py >/tmp/run_$RUN.log 2>&1 ;;
-                ipv4)   python scripts/update_ipv4.py --isp-mix --top 4 >/tmp/run_$RUN.log 2>&1 ;;
-              esac
-              RC=$?
-              echo "=== $RUN 抓取退出码：$RC ==="
-              tail -n 20 /tmp/run_$RUN.log
-              [ "$RC" = "0" ] || FAILED="$FAILED $RUN(抓取)"
-              cd "$WS" || exit 1
-            done
-
-            # 回写订阅产物（此前这段是内联 python 读 live/live.txt，文件不存在时崩掉，
-            # 异常被 set +e 吞掉，结果只提交了 sources/yyzb.txt）
-            for RUN in $RUNS; do
-              python scripts/writeback.py "$RUN"
-              RC=$?
-              [ "$RC" = "0" ] || FAILED="$FAILED $RUN(回写)"
-            done
-
-            cd "$WS" || exit 1
-            git add -A
-            if git diff --cached --quiet; then
-              echo "无变更"
-            else
-              git -c user.name=cnb-auto -c user.email=cnb-auto@local commit -q -m "自动更新直播源（$RUNS）：$(date -u '+%H:%M') UTC"
-              for i in 1 2 3; do
-                if git push origin HEAD:main -o ci.skip; then
-                  echo "✅ 已推送到 cnb（第 $i 次成功）"; break
-                fi
-                [ "$i" != "3" ] && { echo "⚠️ 推送失败，15 秒后重试"; sleep 15; }
-              done
-            fi
-
-            if [ -n "$FAILED" ]; then
-              echo "❌ 本轮失败环节：$FAILED"
-              exit 1
-            fi
-            exit 0
+            sh scripts/refresh.sh "$RUNS"
 
 
 

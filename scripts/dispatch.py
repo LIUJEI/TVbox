@@ -12,19 +12,19 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 MIGU = {(h, 0) for h in (5, 8, 11, 14, 17, 20, 23)}
-SHENMA = {(h, 30) for h in (5, 15, 20)}
-IPV4 = (10, 30)  # 与 10:30 的神马合并成同一轮，串行执行，避免两个构建并行写同一文件
+SHENMA = {(h, 30) for h in (5, 10, 15, 20)}
+IPV4 = (3, 0)  # 夜里 03:00 空档，单独跑测速，不与其它任务并行
 
 
 def plan(now):
-    """now 为北京时间。返回要跑的任务名（可多个，空格分隔），空串表示本轮跳过。"""
+    """now 为北京时间。返回要跑的任务名，空串表示本轮跳过。"""
     key = (now.hour, now.minute)
-    if key == IPV4:
-        return "shenma ipv4"
     if key in MIGU:
         return "migu"
     if key in SHENMA:
         return "shenma"
+    if key == IPV4:
+        return "ipv4"
     return ""
 
 

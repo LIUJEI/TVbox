@@ -43,7 +43,10 @@ else
     if git push origin HEAD:main -o ci.skip; then
       echo "✅ 已推送到 cnb（第 $i 次成功）"; break
     fi
-    [ "$i" != "3" ] && { echo "⚠️ 推送失败，15 秒后重试"; sleep 15; }
+    # 推送失败通常是另一轮任务先推了：rebase 到最新再重试，别把本轮改动丢掉
+    echo "⚠️ 第 $i 次推送失败，先 rebase 再重试"
+    git pull --rebase origin main >/tmp/rebase.log 2>&1 || { git rebase --abort 2>/dev/null; tail -n 20 /tmp/rebase.log; }
+    [ "$i" != "3" ] && sleep 10
   done
 fi
 

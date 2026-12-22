@@ -91,7 +91,8 @@
   # ============ 方向三：定时刷新（时间表按北京时间） ============
   #   咪咕  05:00 08:00 11:00 14:00 17:00 20:00 23:00（每 3 小时一次）
   #   神马  05:30 10:30 15:30 20:30（每 5 小时一次）
-  #   IPV4  每天 10:10（脚本自带测速，每频道保留最快 4 条）
+  #   IPV4  每天 10:00（脚本自带测速，每频道保留最快 4 条；线路多耗时长，
+  #         放在 10:00 与 10:30 的神马错开，避免两边同时写 lib/yyzb.php）
   # crontab 只负责每小时 :00 和 :30 各敲一次，具体跑哪一项由 scripts/dispatch.py
   # 按北京时间分派，这样不管 cnb 的 cron 按 UTC 还是 UTC+8 解释，结果都一致。
   "crontab: 0,30 * * * *":
@@ -102,25 +103,9 @@
       stages:
         - name: 整点 / 半点分派
           script: |
-            RUNS=$(python scripts/dispatch.py hourly)
+            RUNS=$(python scripts/dispatch.py)
             if [ -z "$RUNS" ]; then
               echo "本轮无需刷新"
-              exit 0
-            fi
-            sh scripts/refresh.sh "$RUNS"
-
-  # IPV4 每天 10:10；两个候选时区各敲一次，dispatch.py 只认北京时间 10:10
-  "crontab: 10 2,10 * * *":
-    - name: refresh-ipv4
-      docker:
-        image: python:3.12
-      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
-      stages:
-        - name: 每日 IPV4 刷新
-          script: |
-            RUNS=$(python scripts/dispatch.py ipv4)
-            if [ -z "$RUNS" ]; then
-              echo "非 10:10，跳过"
               exit 0
             fi
             sh scripts/refresh.sh "$RUNS"

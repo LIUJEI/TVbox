@@ -118,12 +118,6 @@
               exit 0
             fi
 
-            rm -rf /tmp/zbtv
-            git clone -q https://github.com/LIUJEI/ZBTV.git /tmp/zbtv >/tmp/clone.log 2>&1
-            if [ ! -d /tmp/zbtv/scripts ]; then
-              echo "克隆 ZBTV 失败：$(tail -c 300 /tmp/clone.log)"; exit 1
-            fi
-            cd /tmp/zbtv || exit 1
             python -m pip install -q --disable-pip-version-check requests >/tmp/pip.log 2>&1
 
             for RUN in $RUNS; do
@@ -139,7 +133,7 @@
             run = sys.argv[1]
             hdr = {'migu': '📡咪咕頻道', 'shenma': '📡神马頻道', 'ipv4': '📡IPV4频道'}[run]
             label = {'migu': '咪咕更新时间', 'shenma': '神马更新时间', 'ipv4': 'IPV4更新时间'}[run]
-            src = io.open('/tmp/zbtv/live/live.txt', encoding='utf-8').read().splitlines()
+            src = io.open('live/live.txt', encoding='utf-8').read().splitlines()
             cur, entries = None, []
             for ln in src:
                 if ln.strip().endswith(',#genre#'):
@@ -192,7 +186,6 @@
                 print(hdr, '更新', len(entries), '条')
             io.open(p, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
             PY
-              cd /tmp/zbtv || true
             done
 
             cd "$WS" || exit 1

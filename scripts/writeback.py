@@ -46,19 +46,20 @@ def main():
     lines = old.splitlines()
     stamp = datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d %H:%M")
 
-    # 1) 更新时间行：存在则改时间，不存在则插到其他“更新时间”行之后
+    # 1) 更新时间行：`咪咕更新时间 2026/12/22 05:34,http://…`——时间必须放进名称里，
+    #    否则这一行变成三段（名称,时间,地址），TVBox 内置直播解析不到地址会整行丢弃，
+    #    公告分组空了就整个不显示。
     for i, l in enumerate(lines):
-        if l.startswith(label + ","):
-            parts = l.split(",", 2)
-            if len(parts) == 3:
-                lines[i] = f"{label},{stamp},{parts[2]}"
+        if l.startswith(label + " "):
+            rest = l.split(",", 1)[1] if "," in l else ""
+            lines[i] = f"{label} {stamp},{rest}"
             break
     else:
         pos = 0
         for i, l in enumerate(lines[:15]):
-            if l.strip().endswith("更新时间") or "更新时间," in l:
+            if "更新时间" in l:
                 pos = i + 1
-        lines.insert(pos, f"{label},{stamp},")
+        lines.insert(pos, f"{label} {stamp},")
 
     # 2) 分类段：存在则整段替换，不存在则追加到末尾
     idx = next((i for i, l in enumerate(lines) if l.strip().startswith(hdr)), None)

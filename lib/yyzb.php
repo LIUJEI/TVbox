@@ -683,7 +683,7 @@ iHOT爱浪漫,http://171.213.211.205:8188/udp/239.94.1.128:5140$四川电信31
 iHOT爱奇谈,http://171.213.211.205:8188/udp/239.94.1.130:5140$四川电信31
 iHOT爱动漫,http://171.213.211.205:8188/udp/239.94.1.141:5140$四川电信31
 
-📡备用频道,#genre#
+📡央卫频道,#genre#
 CCTV1综合,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8
 CCTV2财经,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8
 CCTV3综艺,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8

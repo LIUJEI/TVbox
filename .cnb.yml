@@ -42,7 +42,7 @@ main:
             echo "❌ 推送 GitHub 连续 3 次失败，请人工检查"
             exit 1
 
-  # ============ 方向二：每小时检查 GitHub 是否领先，拉回 cnb ============
+  # ============ 方向二：每小时 :07 检查 GitHub 是否领先，拉回 cnb ============
   "crontab: 7 * * * *":
     - name: pull-from-github
       docker:
@@ -71,10 +71,7 @@ main:
               git reset --hard refs/remotes/gh/main
             else
               echo "两边都有改动，合并 GitHub 内容（冲突以 cnb 为准）"
-              git merge --no-edit -X ours refs/remotes/gh/main || {
-                echo "❌ 合并失败"
-                exit 1
-              }
+              git merge --no-edit -X ours refs/remotes/gh/main || { echo "❌ 合并失败"; exit 1; }
             fi
 
             for i in 1 2 3; do
@@ -89,3 +86,101 @@ main:
             done
             echo "❌ 推 cnb 连续 3 次失败，请人工检查"
             exit 1
+
+  # ============ 方向三：定时刷新 lib/yyzb.php 的直播分类 ============
+  # 北京时间：咪咕 08:22/16:22/00:22，神马 09:52/17:52/01:52（同一轮跑），IPV4 每天 06:12
+  "crontab: 12,22,32 0,6,8,16,22 * * *":
+    - name: refresh-yyzb
+      docker:
+        image: python:3.12
+      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
+      stages:
+        - name: 刷新直播分类
+          script: |
+            set +e
+            WS=$(pwd)
+            NOW=$(date -u +%H:%M)
+            echo "当前 UTC：$NOW"
+            case "$NOW" in
+              00:22|08:22|16:22) RUNS="migu shenma" ;;
+              22:12) RUNS="ipv4" ;;
+              00:32) RUNS="migu shenma" ;;   # 临时：立即验证一次，验证后删除
+              *) RUNS="" ;;
+            esac
+            if [ -z "$RUNS" ]; then
+              echo "本轮无需刷新"
+              exit 0
+            fi
+            echo "本轮刷新：$RUNS"
+
+            rm -rf /tmp/zbtv
+            git clone -q https://github.com/LIUJEI/ZBTV.git /tmp/zbtv >/tmp/clone.log 2>&1
+            if [ ! -d /tmp/zbtv/scripts ]; then
+              echo "克隆 ZBTV 失败：$(tail -c 300 /tmp/clone.log)"
+              exit 1
+            fi
+            cd /tmp/zbtv || exit 1
+            python -m pip install -q --disable-pip-version-check requests >/tmp/pip.log 2>&1
+
+            for RUN in $RUNS; do
+              case "$RUN" in
+                migu)   python scripts/update_migu_live.py --no-probe >/tmp/run.log 2>&1 ;;
+                shenma) python scripts/update_shenma.py >/tmp/run.log 2>&1 ;;
+                ipv4)   python scripts/update_ipv4.py >/tmp/run.log 2>&1 ;;
+              esac
+              echo "$RUN 抓取退出码：$?"
+              cd "$WS" || exit 1
+              python - "$RUN" <<'PY'
+            import io, re, sys, datetime
+            run = sys.argv[1]
+            hdr = {'migu': '📡咪咕頻道', 'shenma': '📡神马頻道', 'ipv4': '📡IPV4频道'}[run]
+            src = io.open('/tmp/zbtv/live/live.txt', encoding='utf-8').read().splitlines()
+            cur, entries = None, []
+            for ln in src:
+                if ln.strip().endswith(',#genre#'):
+                    cur = ln.split(',')[0]
+                    continue
+                if cur == hdr and ',' in ln:
+                    entries.append(ln.strip())
+            if not entries:
+                print(hdr, '无可用条目，跳过')
+                sys.exit(0)
+            p = 'lib/yyzb.php'
+            lines = io.open(p, encoding='utf-8').read().splitlines()
+            stamp = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime('%Y/%m/%d %H:%M')
+            touch = lambda l: re.sub(r'^更新时间[\d/]+ [\d:]+', '更新时间' + stamp, l)
+            idx = None
+            for i, l in enumerate(lines):
+                if l.strip().startswith(hdr):
+                    idx = i
+                    break
+            if idx is None:
+                out = [touch(l) for l in lines]
+                if out and out[-1].strip():
+                    out.append('')
+                out += [hdr + ',#genre#'] + entries
+                print(hdr, '新增', len(entries), '条')
+            else:
+                end = len(lines)
+                for j in range(idx + 1, len(lines)):
+                    if lines[j].strip().endswith('#genre#'):
+                        end = j
+                        break
+                out = [touch(l) for l in lines[:idx + 1]] + entries + [''] + lines[end:]
+                print(hdr, '更新', len(entries), '条')
+            io.open(p, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+            PY
+              cd /tmp/zbtv || true
+            done
+
+            cd "$WS" || exit 1
+            git add -A
+            git -c user.name=cnb-auto -c user.email=cnb-auto@local commit -q -m "自动更新直播源（$RUNS）：$(date -u '+%H:%M') UTC" || echo "无变更"
+            for i in 1 2 3; do
+              if git push origin HEAD:main -o ci.skip; then
+                echo "✅ 已推送到 cnb（第 $i 次成功）"
+                break
+              fi
+              [ "$i" != "3" ] && { echo "⚠️ 推送失败，15 秒后重试"; sleep 15; }
+            done
+            exit 0

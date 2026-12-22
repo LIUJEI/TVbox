@@ -90,17 +90,17 @@
 
   # ============ 方向三：定时刷新（时间表按北京时间） ============
   #   咪咕  05:00 08:00 11:00 14:00 17:00 20:00 23:00（每 3 小时一次）
-  #   神马  04:00 07:00 10:00 13:00 16:00 19:00 22:00（每 3 小时一次）
+  #   神马  05:30 10:30 15:30 20:30（每 5 小时一次）
   #   IPV4  每天 10:10（脚本自带测速，每频道保留最快 4 条）
-  # crontab 只负责每小时敲一次，具体跑哪一项由 scripts/dispatch.py 按北京时间分派，
-  # 这样不管 cnb 的 cron 按 UTC 还是 UTC+8 解释，结果都一致。
-  "crontab: 0 * * * *":
+  # crontab 只负责每小时 :00 和 :30 各敲一次，具体跑哪一项由 scripts/dispatch.py
+  # 按北京时间分派，这样不管 cnb 的 cron 按 UTC 还是 UTC+8 解释，结果都一致。
+  "crontab: 0,30 * * * *":
     - name: refresh-hourly
       docker:
         image: python:3.12
       imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
       stages:
-        - name: 每小时整点分派
+        - name: 整点 / 半点分派
           script: |
             RUNS=$(python scripts/dispatch.py hourly)
             if [ -z "$RUNS" ]; then

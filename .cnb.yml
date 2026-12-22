@@ -100,83 +100,46 @@
 
             python -m pip install -q --disable-pip-version-check requests >/tmp/pip.log 2>&1
 
+            FAILED=""
             for RUN in $RUNS; do
               case "$RUN" in
-                migu)   python scripts/update_migu_live.py >/tmp/run.log 2>&1 ;;
-                shenma) python scripts/update_shenma.py >/tmp/run.log 2>&1 ;;
-                ipv4)   python scripts/update_ipv4.py --isp-mix --top 4 >/tmp/run.log 2>&1 ;;
+                migu)   python scripts/update_migu_live.py >/tmp/run_$RUN.log 2>&1 ;;
+                shenma) python scripts/update_shenma.py >/tmp/run_$RUN.log 2>&1 ;;
+                ipv4)   python scripts/update_ipv4.py --isp-mix --top 4 >/tmp/run_$RUN.log 2>&1 ;;
               esac
-              echo "$RUN 抓取退出码：$?"
+              RC=$?
+              echo "=== $RUN 抓取退出码：$RC ==="
+              tail -n 20 /tmp/run_$RUN.log
+              [ "$RC" = "0" ] || FAILED="$FAILED $RUN(抓取)"
               cd "$WS" || exit 1
-              python - "$RUN" <<'PY'
-            import io, re, sys, datetime
-            run = sys.argv[1]
-            hdr = {'migu': '📡咪咕頻道', 'shenma': '📡神马頻道', 'ipv4': '📡IPV4频道'}[run]
-            label = {'migu': '咪咕更新时间', 'shenma': '神马更新时间', 'ipv4': 'IPV4更新时间'}[run]
-            src = io.open('live/live.txt', encoding='utf-8').read().splitlines()
-            cur, entries = None, []
-            for ln in src:
-                if ln.strip().endswith(',#genre#'):
-                    cur = ln.split(',')[0]
-                    continue
-                if cur == hdr and ',' in ln:
-                    entries.append(ln.strip())
-            if not entries:
-                print(hdr, '无可用条目，跳过')
-                sys.exit(0)
+            done
 
-            p = 'lib/yyzb.php'
-            lines = io.open(p, encoding='utf-8').read().splitlines()
-            stamp = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime('%Y/%m/%d %H:%M')
-
-            # 1) 更新时间行：存在则改时间，不存在则插到其他“更新时间”行之后
-            found = False
-            for i, l in enumerate(lines):
-                if l.startswith(label + ','):
-                    parts = l.split(',', 2)
-                    if len(parts) == 3:
-                        lines[i] = '%s,%s,%s' % (label, stamp, parts[2])
-                    found = True
-                    break
-            if not found:
-                pos = 0
-                for i, l in enumerate(lines[:15]):
-                    if l.strip().endswith('更新时间') or '更新时间,' in l:
-                        pos = i + 1
-                lines.insert(pos, '%s,%s,' % (label, stamp))
-
-            # 2) 分类段：存在则整段替换，不存在则追加
-            idx = None
-            for i, l in enumerate(lines):
-                if l.strip().startswith(hdr):
-                    idx = i
-                    break
-            if idx is None:
-                if lines and lines[-1].strip():
-                    lines.append('')
-                lines += [hdr + ',#genre#'] + entries
-                print(hdr, '新增', len(entries), '条')
-            else:
-                end = len(lines)
-                for j in range(idx + 1, len(lines)):
-                    if lines[j].strip().endswith('#genre#'):
-                        end = j
-                        break
-                lines = lines[:idx + 1] + entries + [''] + lines[end:]
-                print(hdr, '更新', len(entries), '条')
-            io.open(p, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
-            PY
+            # 回写订阅产物（此前这段是内联 python 读 live/live.txt，文件不存在时崩掉，
+            # 异常被 set +e 吞掉，结果只提交了 sources/yyzb.txt）
+            for RUN in $RUNS; do
+              python scripts/writeback.py "$RUN"
+              RC=$?
+              [ "$RC" = "0" ] || FAILED="$FAILED $RUN(回写)"
             done
 
             cd "$WS" || exit 1
             git add -A
-            git -c user.name=cnb-auto -c user.email=cnb-auto@local commit -q -m "自动更新直播源（$RUNS）：$(date -u '+%H:%M') UTC" || echo "无变更"
-            for i in 1 2 3; do
-              if git push origin HEAD:main -o ci.skip; then
-                echo "✅ 已推送到 cnb（第 $i 次成功）"; break
-              fi
-              [ "$i" != "3" ] && { echo "⚠️ 推送失败，15 秒后重试"; sleep 15; }
-            done
+            if git diff --cached --quiet; then
+              echo "无变更"
+            else
+              git -c user.name=cnb-auto -c user.email=cnb-auto@local commit -q -m "自动更新直播源（$RUNS）：$(date -u '+%H:%M') UTC"
+              for i in 1 2 3; do
+                if git push origin HEAD:main -o ci.skip; then
+                  echo "✅ 已推送到 cnb（第 $i 次成功）"; break
+                fi
+                [ "$i" != "3" ] && { echo "⚠️ 推送失败，15 秒后重试"; sleep 15; }
+              done
+            fi
+
+            if [ -n "$FAILED" ]; then
+              echo "❌ 本轮失败环节：$FAILED"
+              exit 1
+            fi
             exit 0
 
 

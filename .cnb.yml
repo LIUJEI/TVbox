@@ -130,7 +130,7 @@
               case "$RUN" in
                 migu)   python scripts/update_migu_live.py --no-probe >/tmp/run.log 2>&1 ;;
                 shenma) python scripts/update_shenma.py >/tmp/run.log 2>&1 ;;
-                ipv4)   python scripts/update_ipv4.py --isp-mix >/tmp/run.log 2>&1 ;;
+                ipv4)   python scripts/update_ipv4.py --isp-mix --top 4 >/tmp/run.log 2>&1 ;;
               esac
               echo "$RUN 抓取退出码：$?"
               cd "$WS" || exit 1
@@ -205,5 +205,6 @@
               [ "$i" != "3" ] && { echo "⚠️ 推送失败，15 秒后重试"; sleep 15; }
             done
             exit 0
+
 
 

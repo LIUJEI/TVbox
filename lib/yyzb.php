@@ -2,7 +2,7 @@
 
 🇨🇳魔盒公告,#genre#
 咪咕更新时间 2026/12/25 14:00,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
-神马更新时间 2026/12/25 10:31,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+神马更新时间 2026/12/25 15:30,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 IPV4更新时间 2026/12/25 03:03,http://kakaxi.indevs.in/LOGO/Disclaimer.mp4
 
 📡神马頻道,#genre#

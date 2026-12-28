@@ -11,7 +11,7 @@
 import sys
 from datetime import datetime, timedelta, timezone
 
-IPV4 = (3, 0)  # 夜里 03:00 空档，单独跑测速，不与其它任务并行
+IPV4 = (5, 0)  # 凌晨 05:00，单独跑测速，不与其它任务并行
 
 
 def plan(now):

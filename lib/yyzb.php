@@ -1,4 +1,4 @@
-🇨🇳魔盒IPV4频道,#genre#
+🇹🇼魔盒IPTV4,#genre#
 IPV4 2026/12/29 03:04,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 CCTV-1,http://39.77.160.41:4002/rtp/239.253.254.77:8000$山东联通11
 CCTV-1,http://117.9.45.217:4022/rtp/225.1.1.120:5002$天津联通11
@@ -304,7 +304,7 @@ iHOT爱浪漫,http://171.213.211.205:8188/udp/239.94.1.128:5140$四川电信31
 iHOT爱奇谈,http://171.213.211.205:8188/udp/239.94.1.130:5140$四川电信31
 iHOT爱动漫,http://171.213.211.205:8188/udp/239.94.1.141:5140$四川电信31
 
-👑音樂合集,#genre#
+🇹🇼音樂合集,#genre#
 🎹抖音K歌,
 朴彩英-APT,https://vd3.bdstatic.com/mda-qm6huzfife1qmywr/576p/youjia_clip_normal_sv/1733576017477697961/mda-qm6huzfife1qmywr.mp4
 欧阳耀莹-戒不掉,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0300fg10000cpa5fhvog65hgvocq0vg&ratio=720p&line=0

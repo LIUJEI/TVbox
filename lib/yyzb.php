@@ -3,7 +3,7 @@
 🇨🇳魔盒公告,#genre#
 咪咕更新时间 2026/12/28 23:00,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
 神马更新时间 2026/12/28 20:31,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
-IPV4更新时间 2026/12/25 03:03,http://kakaxi.indevs.in/LOGO/Disclaimer.mp4
+IPV4更新时间 2026/12/29 03:04,http://kakaxi.indevs.in/LOGO/Disclaimer.mp4
 
 📡神马頻道,#genre#
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=938772b436495167405652aada2b99&i=0

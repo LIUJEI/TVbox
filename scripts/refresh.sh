@@ -1,4 +1,4 @@
-#!/bin/sh
+﻿#!/bin/sh
 # 刷新直播源并回写订阅产物。
 # 用法: sh scripts/refresh.sh "ipv4"
 # 由 .cnb.yml 的定时任务和 [refresh:...] 手动触发的提交共同调用。
@@ -13,7 +13,7 @@ python -m pip install -q --disable-pip-version-check requests >/tmp/pip.log 2>&1
 FAILED=""
 for RUN in $RUNS; do
   case "$RUN" in
-    ipv4)   python scripts/update_ipv4.py >/tmp/run_$RUN.log 2>&1 ;;
+    ipv4)   python scripts/update_ipv4.py --isp-mix --top 4 >/tmp/run_$RUN.log 2>&1 ;;
     *)      echo "未知任务：$RUN"; FAILED="$FAILED $RUN(未知)"; continue ;;
   esac
   RC=$?

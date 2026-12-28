@@ -176,17 +176,19 @@ def main():
                 print(f"  进度 {i}/{len(uniq)}，可用 {len(alive)}")
     print(f"测速完成：可用 {len(alive)}，失效 {len(uniq) - len(alive)}")
 
+    # 云端无法访问组播 rtp/udp 线路，测速可能全失败。
+    # 此时不要放弃整轮更新——回退为直接采用源站全部线路，保证订阅始终有最新内容。
     if not alive:
-        print("没有可用线路，放弃本次更新")
-        return 1
-
-    slow = [r for r in alive if r[2] < args.min_speed]
-    alive = [r for r in alive if r[2] >= args.min_speed]
-    if slow:
-        print(f"剔除限速线路 {len(slow)} 条（低于 {args.min_speed} MB/s）")
-    if not alive:
-        print("没有达到速率门槛的线路，放弃本次更新")
-        return 1
+        print("云端探测不到可用线路（组播线路云端本就测不了），回退为直接采用源站全部线路")
+        alive = [(n, u, 0.0) for n, u in uniq]
+    else:
+        slow = [r for r in alive if r[2] < args.min_speed]
+        alive = [r for r in alive if r[2] >= args.min_speed]
+        if slow:
+            print(f"剔除限速线路 {len(slow)} 条（低于 {args.min_speed} MB/s）")
+        if not alive:
+            print("没有达到速率门槛的线路，回退为直接采用源站全部线路")
+            alive = [(n, u, 0.0) for n, u in uniq]
 
     # 保持源文件里频道的先后顺序（央视 1→17、卫视按原序），同频道内速度快的在前，
     # 每个频道最多保留 args.top 条，避免几百条线路把列表撑爆

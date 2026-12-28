@@ -13,7 +13,7 @@ python -m pip install -q --disable-pip-version-check requests >/tmp/pip.log 2>&1
 FAILED=""
 for RUN in $RUNS; do
   case "$RUN" in
-    ipv4)   python scripts/update_ipv4.py --isp-mix --top 4 >/tmp/run_$RUN.log 2>&1 ;;
+    ipv4)   python scripts/update_ipv4.py >/tmp/run_$RUN.log 2>&1 ;;
     *)      echo "未知任务：$RUN"; FAILED="$FAILED $RUN(未知)"; continue ;;
   esac
   RC=$?

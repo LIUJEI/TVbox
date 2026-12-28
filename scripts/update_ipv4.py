@@ -121,22 +121,14 @@ def probe(item, timeout=6.0):
         return None
 
 
-def isp_of(name):
-    for k in ("联通", "电信", "移动", "广电"):
-        if k in name:
-            return k
-    return ""
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=24)
     ap.add_argument("--timeout", type=float, default=6.0)
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--offline", action="store_true", help="不下载源站，直接用 live 源现有内容")
-    ap.add_argument("--top", type=int, default=4, help="每个频道最多保留几条最快线路")
+    ap.add_argument("--top", type=int, default=10, help="每个频道最多保留几条最快线路")
     ap.add_argument("--min-speed", type=float, default=0.3, help="最低速率 MB/s，低于此值视为被限速")
-    ap.add_argument("--isp-mix", action="store_true", help="每频道优先各运营商各留一条，保证换网可用")
     args = ap.parse_args()
 
     items = parse_txt(TXT_SRC.read_text(encoding="utf-8-sig"))
@@ -203,26 +195,11 @@ def main():
         first_seen.setdefault(n, i)
     by_name = {}
     for n, u, s in alive:
-        by_name.setdefault(n, []).append((s, u, isp_of(n)))
+        by_name.setdefault(n, []).append((s, u))
     kept, cut = [], 0
     for n in sorted(by_name, key=lambda x: first_seen.get(x, 10 ** 9)):
         lst = sorted(by_name[n], key=lambda x: -x[0])
-        picked = []
-        if args.isp_mix:
-            used_isp = set()
-            for tag in ("联通", "电信", "移动", "广电"):
-                for s, u, isp in lst:
-                    if isp == tag and tag not in used_isp:
-                        picked.append((s, u))
-                        used_isp.add(tag)
-                        break
-                if len(picked) >= args.top:
-                    break
-        for s, u, _ in lst:
-            if len(picked) >= args.top:
-                break
-            if (s, u) not in picked:
-                picked.append((s, u))
+        picked = lst[:args.top]
         cut += max(len(lst) - len(picked), 0)
         kept.extend((n, u) for _, u in picked)
     print(f"频道 {len(by_name)} 个，每频道最多 {args.top} 条（截断 {cut} 条），最终保留 {len(kept)} 条")

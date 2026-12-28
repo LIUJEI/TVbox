@@ -863,6 +863,14 @@
     "url":"https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/ZBTV/main/live/live.txt",
     "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
     "logo": "https://www.cttv.vip/ys/images/{name}.png"
-}],
+},
+{
+    "name": "📺魔盒💓咪咕",
+    "type":0,
+    "url":"https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/live/mg.txt",
+    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+    "logo": "https://www.cttv.vip/ys/images/{name}.png"
+}
+],
 	
 "ads": ["wan.51img1.com","iqiyi.hbuioo.com","vip.ffzyad.com"]}

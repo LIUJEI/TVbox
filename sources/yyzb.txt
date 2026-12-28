@@ -236,7 +236,7 @@ CETV4,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cetv4/50/20240709/inde
 环球旅游,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/hqly/50/20250915/index.m3u8?msisdn=202612290402537a754b33d5254acc852c904d3e928969&mdspid=&spid=600697&netType=0&sid=5910022200&pid=2028597139&timestamp=20261229040253&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=958475356&ParentNodeID=-99&assertID=5910022200&client_ip=218.28.233.106&SecurityKey=20261229040253&promotionId=&mvid=5900006723&mcid=500020&playurlVersion=ZQ-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=fca1ad42c2e1d0332189ddeb2e01aa4a
 梨园频道,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/ydcmc/50/20251225/index.m3u8?msisdn=202612290402532f93277d5cd34f9c96975a592cec723c&mdspid=&spid=600697&netType=0&sid=5910022344&pid=2028597139&timestamp=20261229040253&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=961930369&ParentNodeID=-99&assertID=5910022344&client_ip=218.28.233.106&SecurityKey=20261229040253&promotionId=&mvid=5900006785&mcid=500020&playurlVersion=ZQ-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=0e3d21537461c89f730deb7893d8f1c2
 
-📡IPV4频道,#genre#
+🇹🇼魔盒IPTV4,#genre#
 CCTV-1,http://39.77.160.41:4002/rtp/239.253.254.77:8000$山东联通11
 CCTV-1,http://117.9.45.217:4022/rtp/225.1.1.120:5002$天津联通11
 CCTV-1,http://42.237.223.183:8899/rtp/225.1.4.73:1102$河南联通11

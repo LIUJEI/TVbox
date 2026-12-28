@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "sources" / "yyzb.txt"
 DST = ROOT / "lib" / "yyzb.php"
 
-HDR = {"ipv4": "📡IPV4频道"}
-LABEL = {"ipv4": "IPV4更新时间"}
+HDR = {"ipv4": "🇹🇼魔盒IPTV4"}
+LABEL = {"ipv4": "IPV4"}
 
 
 def main():

@@ -32,7 +32,7 @@ SRC_URLS = [
     "https://gh-proxy.com/https://kakaxi.indevs.in/iptv.txt",
 ]
 TXT_SRC = ROOT / "sources" / "yyzb.txt"
-GROUP = "📡IPV4频道"
+GROUP = "🇹🇼魔盒IPTV4"
 SKIP_GROUPS = {"更新时间"}
 UA = {"User-Agent": "okhttp/3.12.1"}
 

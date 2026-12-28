@@ -36,7 +36,7 @@
             echo "❌ 推送 GitHub 连续 3 次失败"; exit 1
 
   # ============ 方向一（附加）：提交信息带 [refresh:...] 时立即强制刷新 ============
-  #   例：git commit -m "强制刷新 [refresh:migu shenma]"  → 推送后立刻跑一轮
+  #   例：git commit -m "强制刷新 [refresh:ipv4]"  → 推送后立刻跑一轮
   #   不带该标记的普通推送会直接跳过，不消耗构建
     - name: force-refresh
       docker:
@@ -51,7 +51,7 @@
               *) echo "非强制刷新提交，跳过"; exit 0 ;;
             esac
             RUNS=$(printf '%s' "$MSG" | sed -n 's/.*\[refresh:\([^]]*\)\].*/\1/p')
-            [ -z "$RUNS" ] && RUNS="migu"
+            [ -z "$RUNS" ] && RUNS="ipv4"
             sh scripts/refresh.sh "$RUNS"
 
   # ============ 方向二：每小时 :07 检查 GitHub 是否领先，拉回 cnb ============
@@ -89,8 +89,6 @@
             echo "❌ 推 cnb 连续 3 次失败"; exit 1
 
   # ============ 方向三：定时刷新（时间表按北京时间） ============
-  #   咪咕  05:00 08:00 11:00 14:00 17:00 20:00 23:00（每 3 小时一次）
-  #   神马  05:30 10:30 15:30 20:30（每 5 小时一次）
   #   IPV4  每天 03:00（夜里空档，单独跑；脚本自带测速，每频道保留最快 4 条）
   # crontab 只负责每小时 :00 和 :30 各敲一次，具体跑哪一项由 scripts/dispatch.py
   # 按北京时间分派，这样不管 cnb 的 cron 按 UTC 还是 UTC+8 解释，结果都一致。

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """把 sources/yyzb.txt 里某个分类整段回写到订阅产物 lib/yyzb.php。
 
-用法: python scripts/writeback.py migu|shenma|ipv4
+用法: python scripts/writeback.py ipv4
 
 失败时返回非 0，流水线据此中断提交：此前回写异常被 `set +e` 静默吞掉，
 只提交了 sources/yyzb.txt，订阅文件一直停在旧版本。
@@ -15,13 +15,13 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "sources" / "yyzb.txt"
 DST = ROOT / "lib" / "yyzb.php"
 
-HDR = {"migu": "📡咪咕頻道", "shenma": "📡神马頻道", "ipv4": "📡IPV4频道"}
-LABEL = {"migu": "咪咕更新时间", "shenma": "神马更新时间", "ipv4": "IPV4更新时间"}
+HDR = {"ipv4": "📡IPV4频道"}
+LABEL = {"ipv4": "IPV4更新时间"}
 
 
 def main():
     if len(sys.argv) < 2 or sys.argv[1] not in HDR:
-        print("用法: writeback.py migu|shenma|ipv4")
+        print("用法: writeback.py ipv4")
         return 2
     run = sys.argv[1]
     hdr, label = HDR[run], LABEL[run]

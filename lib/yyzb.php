@@ -1,6 +1,6 @@
 IPV4更新时间 2026/12/29 06:31,
 🇹🇼魔盒IPTV4,#genre#
-IPV4 2026/12/29 03:04,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+2026/12/29 03:04,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 CCTV-1,http://39.77.160.41:4002/rtp/239.253.254.77:8000$山东联通11
 CCTV-1,http://117.9.45.217:4022/rtp/225.1.1.120:5002$天津联通11
 CCTV-1,http://42.237.223.183:8899/rtp/225.1.4.73:1102$河南联通11
@@ -306,7 +306,7 @@ iHOT爱奇谈,http://171.213.211.205:8188/udp/239.94.1.130:5140$四川电信31
 iHOT爱动漫,http://171.213.211.205:8188/udp/239.94.1.141:5140$四川电信31
 
 🇹🇼音樂合集,#genre#
-🎹抖音K歌,
+🎹抖音K歌,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 朴彩英-APT,https://vd3.bdstatic.com/mda-qm6huzfife1qmywr/576p/youjia_clip_normal_sv/1733576017477697961/mda-qm6huzfife1qmywr.mp4
 欧阳耀莹-戒不掉,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0300fg10000cpa5fhvog65hgvocq0vg&ratio=720p&line=0
 陈芯怡-不需要挽留,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0200fg10000cmj9767og65mocrpq5fg&ratio=720p&line=0
@@ -532,7 +532,7 @@ F4-决不能失去你,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0200f
 张芸京-偏爱,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v1e00fgi0000csmuo9fog65j08392110&ratio=720p&line=0
 张韶涵-无名的人,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0200fg10000ctari87og65ksgs0rnpg&ratio=720p&line=0
 
-🎹清风DJ,
+🎹清风DJ,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 女孩DJ,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v1e00fgi0000d2aa0qfog65vmvgg5sjg&ratio=720p&line=0
 gamgamDJ,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0200fg10000cr8r23nog65mnbf3616g&ratio=720p&line=0
 离开我的依赖DJ,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v1e00fgi0000d2hio3nog65lre771jt0&ratio=720p&line=0
@@ -586,7 +586,7 @@ DJ傑少-全粤语Electro音乐谢谢对不起幻想已醒劲爆 DJ串烧,https:
 DJ369-全粤语Electro音乐打造廿四味鬼佬凉茶包房上头串烧,https://mp4.djuu.com/c2/16/2026/9282f410b5437e16.m4a
 恩平DJ基仔-全粤语Electro音乐港式潮流越听越正DJ慢摇串烧,https://mp4.djuu.com/c2/16/2026/ded571d03559a9ae.m4a
 DJVinCent-全粤语Electro港台女声唱K必点粤听粤过瘾DJ串烧,https://mp4.djuu.com/c2/16/2026/b355cd7e4ac8489d.m4a
-🎹欧美music,
+🎹欧美music,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 Nevada,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0300ff30000but4f2452a13sf6temog&ratio=720p&line=0
 Unstoppable,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0200fg10000ce4av3bc77u7mqoje2kg&ratio=720p&line=0
 once upon a time,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0200fg10000cumt1mfog65krksdg31g&ratio=720p&line=0

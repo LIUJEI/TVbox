@@ -306,8 +306,8 @@ iHOT爱奇谈,http://171.213.211.205:8188/udp/239.94.1.130:5140$四川电信31
 iHOT爱动漫,http://171.213.211.205:8188/udp/239.94.1.141:5140$四川电信31
 
 👑音樂合集,#genre#
-2026/12/29 05:01,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
-街道办GDC/欧阳耀莹-春娇与志明,https://vd3.bdstatic.com/mda-nm2jiq3rts9e996m/cae_h264/1670140421381860308/mda-nm2jiq3rts9e996m.mp4
+
+🎊抖音,https://vd3.bdstatic.com/mda-nm2jiq3rts9e996m/cae_h264/1670140421381860308/mda-nm2jiq3rts9e996m.mp4
 朴彩英-APT,https://vd3.bdstatic.com/mda-qm6huzfife1qmywr/576p/youjia_clip_normal_sv/1733576017477697961/mda-qm6huzfife1qmywr.mp4
 欧阳耀莹-戒不掉,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0300fg10000cpa5fhvog65hgvocq0vg&ratio=720p&line=0
 陈芯怡-不需要挽留,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0200fg10000cmj9767og65mocrpq5fg&ratio=720p&line=0

@@ -23,6 +23,12 @@
     "api": "./PY/豆播AI.py"
 },
 {
+    "key": "js_mohezb",
+    "name": "🈴┃魔盒┃直播",
+    "type": 3,
+    "api": "./lib/glzb.js"
+},
+{
     "key": "js_mohe",
     "name": "🈴┃魔盒┃影視",
     "type": 3,

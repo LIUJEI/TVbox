@@ -290,20 +290,6 @@
     "indexs": 0
 },
 {
-    "name": "📡┃哔哩┃Live",
-    "key": "Bilive",
-    "type": 3,
-    "api": "csp_BiliveAmns",
-    "indexs": 0
-},
-{
-    "name": "📡┃虎牙┃Live",
-    "key": "HuyaLive",
-    "type": 3,
-    "api": "csp_HuyaLiveAmns",
-    "indexs": 0
-},
-{
     "name": "🏆┃瓜子┃体育",
     "key": "GuaziLive",
     "type": 3,
@@ -597,20 +583,6 @@
     "type": 3,
     "api": "csp_PushAmns",
     "indexs": 0
-}],
-"lives": [
-{
-    "name": "Kimentanm",
-    "type": 0,
-    "url": "https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
-    "playerType": 2
-},
-{
-    "name": "综合直播",
-    "type": 0,
-    "playerType": 2,
-    "url": "http://193.123.86.190:14888/TV/iptv.php",
-    "ua": "bingcha/1.1 (mianfeifenxiang) "
 }],
 "parses": [
 {

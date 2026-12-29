@@ -23,12 +23,6 @@
     "api": "./PY/豆播AI.py"
 },
 {
-    "key": "js_mohezb",
-    "name": "🈴┃魔盒┃直播",
-    "type": 3,
-    "api": "./lib/glzb.js"
-},
-{
     "key": "js_mohe",
     "name": "🈴┃魔盒┃影視",
     "type": 3,
@@ -856,27 +850,5 @@
 }],
 	
 "flags":["youku","qq","QQ","iqiyi","qiyi","letv","sohu","pptv","PPTV","mgtv","wasu","bilibili","m1905","seven","m78","mtv","sjs","dbs","yds","HNB","JL4K"],
-"lives": [
-{
-    "name": "📺魔盒💓直播测试",
-    "type":0,
-    "url":"https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/ZBTV/main/live/live.txt",
-    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
-    "logo": "https://www.cttv.vip/ys/images/{name}.png"
-},
-{
-    "name": "📺魔盒💓咪咕测试",
-    "type":0,
-    "url":"https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/live/mg.txt",
-    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
-    "logo": "https://www.cttv.vip/ys/images/{name}.png"
-},
-{
-    "name": "📺魔盒💓IPTV测试",
-    "type":0,
-    "url":"https://cnb.cool/my-liuyun/TVbox/-/git/raw/main/lib/yyzb.php",
-    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
-    "logo": "https://www.cttv.vip/ys/images/{name}.png"
-}],
 	
 "ads": ["wan.51img1.com","iqiyi.hbuioo.com","vip.ffzyad.com"]}

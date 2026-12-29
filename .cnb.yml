@@ -1,4 +1,4 @@
-﻿main:
+main:
   # ============ 方向一：cnb 有提交 → 推送 GitHub（失败最多重试 2 次） ============
   push:
     - name: push-to-github
@@ -35,25 +35,6 @@
             done
             echo "❌ 推送 GitHub 连续 3 次失败"; exit 1
 
-  # ============ 方向一（附加）：提交信息带 [refresh:...] 时立即强制刷新 ============
-  #   例：git commit -m "强制刷新 [refresh:ipv4]"  → 推送后立刻跑一轮
-  #   不带该标记的普通推送会直接跳过，不消耗构建
-    - name: force-refresh
-      docker:
-        image: python:3.12
-      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
-      stages:
-        - name: 按提交标记强制刷新
-          script: |
-            MSG=$(git log -1 --pretty=%s)
-            case "$MSG" in
-              *"[refresh:"*) ;;
-              *) echo "非强制刷新提交，跳过"; exit 0 ;;
-            esac
-            RUNS=$(printf '%s' "$MSG" | sed -n 's/.*\[refresh:\([^]]*\)\].*/\1/p')
-            [ -z "$RUNS" ] && RUNS="ipv4"
-            sh scripts/refresh.sh "$RUNS"
-
   # ============ 方向二：每小时 :07 检查 GitHub 是否领先，拉回 cnb ============
   "crontab: 7 * * * *":
     - name: pull-from-github
@@ -87,26 +68,3 @@
               [ "$i" != "3" ] && { echo "⚠️ 第 $i 次失败，15 秒后重试"; sleep 15; }
             done
             echo "❌ 推 cnb 连续 3 次失败"; exit 1
-
-  # ============ 方向三：定时刷新（时间表按北京时间） ============
-  #   IPV4  每天 05:40（单独跑；脚本自带测速，每频道保留最快 10 条）
-  # crontab 负责每小时 :00、:30、:40 各敲一次，具体跑哪一项由 scripts/dispatch.py
-  # 按北京时间分派，这样不管 cnb 的 cron 按 UTC 还是 UTC+8 解释，结果都一致。
-  "crontab: 0,30,40 * * * *":
-    - name: refresh-hourly
-      docker:
-        image: python:3.12
-      imports: https://cnb.cool/my-liuyun/envs/-/blob/main/envs.yml
-      stages:
-        - name: 整点 / 半点分派
-          script: |
-            RUNS=$(python scripts/dispatch.py)
-            if [ -z "$RUNS" ]; then
-              echo "本轮无需刷新"
-              exit 0
-            fi
-            sh scripts/refresh.sh "$RUNS"
-
-
-
-

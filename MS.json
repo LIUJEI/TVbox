@@ -167,7 +167,7 @@
     "key": "csp_南瓜视频",
     "name": "🎃┃南瓜┃APP",
     "type": 3,
-    "api": "csp_AppNanG",
+    "api": "./YS/NanGua.js",
     "ext": {
     "appId": "10003",
     "verCode": 58,

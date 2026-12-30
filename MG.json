@@ -35,6 +35,30 @@
     "api": "./YS/魔盒.js"
 },
 {
+    "key": "mqxhtv",
+    "name": "🈚┃星河┃影視",
+    "type": 3,
+    "api": "./YS/星河.js"
+},
+{
+    "key": "zy4ktv",
+    "name": "🈚┃追忆┃影視",
+    "type": 3,
+    "api": "./YS/追忆.js"
+},
+{
+    "key": "fktv",
+    "name": "🈚┃凡客┃影視",
+    "type": 3,
+    "api": "./YS/凡客.js"
+},
+{
+    "key": "椰子",
+    "name": "🈚┃椰子┃影視",
+    "type": 3,
+    "api": "./YS/椰子.js"
+},
+{
     "key": "dr_小鹿快看",
     "name": "🈚┃小鹿┃影視",
     "type": 3,

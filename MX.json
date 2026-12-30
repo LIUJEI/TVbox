@@ -242,4 +242,86 @@
   "type":0,
   "url":"https://yparse.ik9.cc/index.php?url="
 }],
-"ads": ["wan.51img1.com","iqiyi.hbuioo.com","vip.ffzyad.com"],}
+"ads": ["wan.51img1.com","iqiyi.hbuioo.com","vip.ffzyad.com"],
+"lives": [
+
+{
+  "name":"Ⓜ️咪咕秒播migu",
+  "type":0,
+  "url":"http://www.52top.com.cn:678/downloads/migu.txt",
+  "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
+  "logo":"https://gongdian.top/tv/taibiao/{name}.png"
+},
+{
+  "name":"🪼直播线路-CXS",
+  "type":0,
+  "url":"https://ghfast.top/https://raw.githubusercontent.com/q1017673817/iptvz/refs/heads/main/zubo_all.txt",
+  "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
+  "logo":"https://gongdian.top/tv/taibiao/{name}.png"
+},
+{
+  "name":"🧐直播线路-咕咕",
+  "type":0,
+  "url":"https://ghfast.top/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.txt",
+  "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
+  "logo":"https://gongdian.top/tv/taibiao/{name}.png"
+},
+{
+  "name": "博士•直播",
+  "type": 0,
+  "url": "https://gitee.com/main-stream/tv/raw/master/BOSS.json",
+  "epg": "http://epg.52sw.top:668/?ch={name}&date={date}",
+  "logo": "shturl.cc/3gFCMe8SiIwboe1gRrHxxu{name}.png",
+  "playerType": 2,
+  "timeout": 10
+},
+{
+  "type": 0,
+  "name": "易发•直播",
+  "playerType":2,
+  "ua": "okhttp/3.15",
+  "url": "https://gh-proxy.org/https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt",
+  "epg": "https://diyp4.112114.xyz/?ch={name}&date={date}",
+  "logo": "https://gcore.jsdelivr.net/gh/taksssss/tv/icon/{name}.png"
+},
+{
+	"name": "卡西•直播",
+	"type": 0,
+	"url": "https://kakaxi.indevs.in/iptv.txt",
+	"epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+  "logo": "https://www.cttv.vip/ys/images/{name}.png"
+},
+{
+	"name": "IPTV•live",
+	"type": 0,
+	"url": "https://g.blfrp.cn/https://raw.githubusercontent.com/Supprise0901/TVBox_live/refs/heads/main/live.txt",
+	"epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+  "logo": "https://www.cttv.vip/ys/images/{name}.png"
+},
+{
+	"name": "恒轩•直播",
+	"type": 0,
+	"url": "https://gitee.com/t-v/tt/raw/t/t/k.png",
+	"epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+  "logo": "https://www.cttv.vip/ys/images/{name}.png"
+},
+{
+    "name": "📺魔盒💓咪咕",
+	"type": 0,
+	"url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/mgzb.txt",
+	"epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
+    "logo":"https://gongdian.top/tv/taibiao/{name}.png"
+},
+{
+  "name": "🏵综合•传媒",
+  "type": 0,
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/传媒.php",
+  "epg": "https://epg.112114.eu.org/?ch={name}&date={date}"
+},
+{
+  "name": "🎂经典•珍藏",
+  "type": 0,
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/drpy/珍藏.php",
+  "epg": "https://epg.112114.eu.org/?ch={name}&date={date}"
+}]
+}

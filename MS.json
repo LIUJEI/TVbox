@@ -14,6 +14,12 @@
     "indexs": 0
 },
 {
+    "key": "js_mohezb",
+    "name": "🎬┣电视┫直播",
+    "type": 3,
+    "api": "./lib/glzb.js"
+},
+{
     "key": "csp_热播",
     "name": "🎊┃影視┃热播",
     "type": 3,
@@ -549,8 +555,14 @@
     "type": 1,
     "url": "http://zq0143yimmi.xian.zxtongshuo.cn/qq.php?url="
 }],
-	
+"lives": [
+{
+    "name": "📺魔盒💓直播",
+    "type":0,
+    "url":"https://gh-proxy.com/raw.githubusercontent.com/LIUJEI/ZBTV/raw/refs/heads/main/live/live.txt",
+    "epg":"http://epg.52sw.top:668/?ch={name}&date={date}",
+    "logo":"https://gongdian.top/tv/taibiao/{name}.png"
+}],	
 "flags":["youku","qq","QQ","iqiyi","qiyi","letv","sohu","pptv","PPTV","mgtv","wasu","bilibili","m1905","seven","m78","mtv","sjs","dbs","yds","HNB","JL4K"],
-	
 "ads": ["wan.51img1.com","iqiyi.hbuioo.com","vip.ffzyad.com"]}
 
